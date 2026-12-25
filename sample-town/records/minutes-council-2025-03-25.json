@@ -1,0 +1,82 @@
+{
+ "date": "2025-03-25",
+ "meetings": [
+  {
+   "id": "m-council-2025-03-25",
+   "body": "council",
+   "date": "2025-03-25",
+   "status": "held",
+   "sources": [
+    {
+     "id": "minutes-council-2025-03-25"
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "id": "d-minutes-council-2025-03-25",
+   "date": "2025-03-25",
+   "body": "council",
+   "title": "Grant a special permit for the Hartwell solar field",
+   "plain": "The permit failed, so the solar field can't be built as proposed.",
+   "kind": "zoning",
+   "topic": "zoning",
+   "outcome": "failed",
+   "voteType": "rollcall",
+   "votes": [
+    {
+     "person": "r-okafor",
+     "vote": "yes"
+    },
+    {
+     "person": "l-brandt",
+     "vote": "no"
+    },
+    {
+     "person": "t-ruiz",
+     "vote": "yes"
+    },
+    {
+     "person": "p-hale",
+     "vote": "no"
+    },
+    {
+     "person": "d-whitcomb",
+     "vote": "no"
+    }
+   ],
+   "tally": {
+    "yes": 2,
+    "no": 3
+   },
+   "sources": [
+    {
+     "id": "minutes-council-2025-03-25",
+     "page": 1,
+     "quote": "Motion to grant a special permit for the Hartwell solar field: failed 2-3."
+    }
+   ],
+   "project": "p-solar"
+  }
+ ],
+ "projects": [
+  {
+   "id": "p-solar",
+   "name": "Hartwell solar field",
+   "kind": "utility",
+   "status": "denied",
+   "plain": "A 9-acre solar array on farmland at the town line.",
+   "address": "310 Hartwell Rd",
+   "lat": 42.5215,
+   "lon": -73.188,
+   "size": "9 acres",
+   "applicant": "Hartwell Energy",
+   "sources": [
+    {
+     "id": "minutes-council-2025-03-25"
+    }
+   ]
+  }
+ ]
+}

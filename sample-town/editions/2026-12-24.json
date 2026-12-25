@@ -1,0 +1,32 @@
+{
+ "asOf": "2026-12-24",
+ "decisions": [
+  "d-minutes-council-2026-11-10",
+  "d-minutes-council-2026-10-13",
+  "d-minutes-planning-board-2026-09-07",
+  "d-minutes-council-2026-06-23-2",
+  "d-minutes-council-2026-06-23",
+  "d-minutes-council-2026-05-12",
+  "d-minutes-council-2026-04-14",
+  "d-minutes-planning-board-2026-03-02",
+  "d-minutes-council-2026-01-27",
+  "d-minutes-council-2025-10-28",
+  "d-minutes-zoning-board-2025-09-16",
+  "d-minutes-council-2025-07-22",
+  "d-minutes-council-2025-06-24",
+  "d-minutes-council-2025-04-22",
+  "d-minutes-council-2025-03-25",
+  "d-minutes-planning-board-2025-03-03",
+  "d-minutes-council-2025-02-11"
+ ],
+ "projects": {
+  "p-elm": "complete",
+  "p-solar": "denied",
+  "p-school": "under construction",
+  "p-park": "approved",
+  "p-bridge": "approved",
+  "p-mill": "under review",
+  "p-depot": "proposed",
+  "p-ware": "under review"
+ }
+}

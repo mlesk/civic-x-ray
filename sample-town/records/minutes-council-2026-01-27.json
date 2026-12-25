@@ -1,0 +1,85 @@
+{
+ "date": "2026-01-27",
+ "meetings": [
+  {
+   "id": "m-council-2026-01-27",
+   "body": "council",
+   "date": "2026-01-27",
+   "status": "held",
+   "sources": [
+    {
+     "id": "minutes-council-2026-01-27"
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "id": "d-minutes-council-2026-01-27",
+   "date": "2026-01-27",
+   "body": "council",
+   "title": "Replace the River Road bridge",
+   "plain": "Commits the town to a new bridge with state aid.",
+   "kind": "resolution",
+   "topic": "roads",
+   "outcome": "passed",
+   "voteType": "rollcall",
+   "votes": [
+    {
+     "person": "r-okafor",
+     "vote": "yes"
+    },
+    {
+     "person": "l-brandt",
+     "vote": "yes"
+    },
+    {
+     "person": "t-ruiz",
+     "vote": "yes"
+    },
+    {
+     "person": "p-hale",
+     "vote": "yes"
+    },
+    {
+     "person": "d-whitcomb",
+     "vote": "yes"
+    }
+   ],
+   "tally": {
+    "yes": 5,
+    "no": 0
+   },
+   "sources": [
+    {
+     "id": "minutes-council-2026-01-27",
+     "page": 1,
+     "quote": "Motion to replace the River Road bridge: carried 5-0."
+    }
+   ],
+   "project": "p-bridge",
+   "amount": 6200000
+  }
+ ],
+ "projects": [
+  {
+   "id": "p-bridge",
+   "name": "River Road bridge replacement",
+   "kind": "road",
+   "status": "approved",
+   "plain": "Replaces the 1951 bridge. River Road closes for about eight months.",
+   "address": "River Rd at Alder River",
+   "lat": 42.4985,
+   "lon": -73.213,
+   "size": "$6.2 million",
+   "applicant": "Town of Alder Falls",
+   "nextStep": "Construction bids open",
+   "nextDate": "2027-02-09",
+   "sources": [
+    {
+     "id": "minutes-council-2026-01-27"
+    }
+   ]
+  }
+ ]
+}

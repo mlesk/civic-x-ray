@@ -1,0 +1,63 @@
+{
+ "date": "2026-06-23",
+ "meetings": [
+  {
+   "id": "m-council-2026-06-23",
+   "body": "council",
+   "date": "2026-06-23",
+   "status": "held",
+   "sources": [
+    {
+     "id": "minutes-council-2026-06-23"
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "id": "d-minutes-council-2026-06-23",
+   "date": "2026-06-23",
+   "body": "council",
+   "title": "Cut $250,000 from road paving",
+   "plain": "The amendment failed, so the paving money stayed.",
+   "kind": "budget",
+   "topic": "budget",
+   "outcome": "failed",
+   "voteType": "rollcall",
+   "votes": [
+    {
+     "person": "r-okafor",
+     "vote": "no"
+    },
+    {
+     "person": "l-brandt",
+     "vote": "yes"
+    },
+    {
+     "person": "t-ruiz",
+     "vote": "no"
+    },
+    {
+     "person": "p-hale",
+     "vote": "no"
+    },
+    {
+     "person": "d-whitcomb",
+     "vote": "yes"
+    }
+   ],
+   "tally": {
+    "yes": 2,
+    "no": 3
+   },
+   "sources": [
+    {
+     "id": "minutes-council-2026-06-23",
+     "page": 1,
+     "quote": "Motion to cut $250,000 from road paving: failed 2-3."
+    }
+   ],
+   "amount": 250000
+  }
+ ]
+}

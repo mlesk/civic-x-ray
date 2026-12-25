@@ -1,0 +1,116 @@
+{
+ "name": "Alder Falls",
+ "state": "",
+ "currency": "USD",
+ "distance": "mi",
+ "period": {
+  "from": "2025-01-01",
+  "to": "2027-03-31"
+ },
+ "asOf": "2026-12-24",
+ "headline": "86 homes at the old mill go to a hearing on January 4",
+ "findings": [
+  {
+   "text": "The council passed all three housing measures 3 to 2, with the same two members opposed each time.",
+   "refs": [
+    "d-minutes-council-2025-07-22",
+    "d-minutes-council-2026-04-14",
+    "d-minutes-council-2026-05-12"
+   ]
+  },
+  {
+   "text": "The council turned down the solar field three weeks after its planning board recommended it.",
+   "refs": [
+    "d-minutes-planning-board-2025-03-03",
+    "d-minutes-council-2025-03-25"
+   ]
+  },
+  {
+   "text": "Road spending rose 25% in fiscal 2027, after an attempt to cut paving failed.",
+   "refs": [
+    "d-minutes-council-2026-06-23",
+    "b-2027-adopted-spending-general-fund-roads"
+   ]
+  }
+ ],
+ "gaps": [
+  "Council minutes for August 2025 and zoning board minutes for March 2026 were not posted.",
+  "School board meetings are not covered."
+ ],
+ "center": {
+  "lat": 42.5035,
+  "lon": -73.204
+ },
+ "landmarks": [
+  {
+   "name": "Library",
+   "lat": 42.5049,
+   "lon": -73.205
+  },
+  {
+   "name": "Station",
+   "lat": 42.5044,
+   "lon": -73.197
+  },
+  {
+   "name": "High school",
+   "lat": 42.512,
+   "lon": -73.2
+  }
+ ],
+ "lines": [
+  {
+   "name": "Alder River",
+   "kind": "water",
+   "points": [
+    [
+     42.523,
+     -73.22
+    ],
+    [
+     42.513,
+     -73.2165
+    ],
+    [
+     42.504,
+     -73.21
+    ],
+    [
+     42.4985,
+     -73.2128
+    ],
+    [
+     42.493,
+     -73.205
+    ],
+    [
+     42.486,
+     -73.201
+    ]
+   ]
+  },
+  {
+   "name": "Main Street",
+   "kind": "road",
+   "points": [
+    [
+     42.4985,
+     -73.216
+    ],
+    [
+     42.503,
+     -73.206
+    ],
+    [
+     42.505,
+     -73.196
+    ],
+    [
+     42.511,
+     -73.184
+    ]
+   ]
+  }
+ ],
+ "sample": "Alder Falls is a made-up town. Every person, vote and figure here is sample data."
+}

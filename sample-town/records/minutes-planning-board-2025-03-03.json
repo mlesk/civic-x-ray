@@ -1,0 +1,82 @@
+{
+ "date": "2025-03-03",
+ "meetings": [
+  {
+   "id": "m-planning-board-2025-03-03",
+   "body": "planning-board",
+   "date": "2025-03-03",
+   "status": "held",
+   "sources": [
+    {
+     "id": "minutes-planning-board-2025-03-03"
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "id": "d-minutes-planning-board-2025-03-03",
+   "date": "2025-03-03",
+   "body": "planning-board",
+   "title": "Recommend a special permit for the Hartwell solar field",
+   "plain": "The board advised the council to allow the solar array.",
+   "kind": "zoning",
+   "topic": "zoning",
+   "outcome": "recommended",
+   "voteType": "rollcall",
+   "votes": [
+    {
+     "person": "m-osei",
+     "vote": "yes"
+    },
+    {
+     "person": "j-lind",
+     "vote": "yes"
+    },
+    {
+     "person": "k-abbott",
+     "vote": "no"
+    },
+    {
+     "person": "s-varga",
+     "vote": "yes"
+    },
+    {
+     "person": "n-price",
+     "vote": "no"
+    }
+   ],
+   "tally": {
+    "yes": 3,
+    "no": 2
+   },
+   "sources": [
+    {
+     "id": "minutes-planning-board-2025-03-03",
+     "page": 1,
+     "quote": "Motion to recommend a special permit for the Hartwell solar field: carried 3-2."
+    }
+   ],
+   "project": "p-solar"
+  }
+ ],
+ "projects": [
+  {
+   "id": "p-solar",
+   "name": "Hartwell solar field",
+   "kind": "utility",
+   "status": "denied",
+   "plain": "A 9-acre solar array on farmland at the town line.",
+   "address": "310 Hartwell Rd",
+   "lat": 42.5215,
+   "lon": -73.188,
+   "size": "9 acres",
+   "applicant": "Hartwell Energy",
+   "sources": [
+    {
+     "id": "minutes-planning-board-2025-03-03"
+    }
+   ]
+  }
+ ]
+}

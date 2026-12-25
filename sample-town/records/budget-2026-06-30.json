@@ -1,0 +1,189 @@
+{
+ "date": "2026-06-30",
+ "budget": [
+  {
+   "year": 2027,
+   "stage": "adopted",
+   "fund": "General fund",
+   "flow": "spending",
+   "category": "Schools",
+   "amount": 8420000,
+   "sources": [
+    {
+     "id": "budget-2026-06-30",
+     "quote": "Schools 8,420,000"
+    }
+   ]
+  },
+  {
+   "year": 2027,
+   "stage": "adopted",
+   "fund": "General fund",
+   "flow": "spending",
+   "category": "Police",
+   "amount": 2910000,
+   "sources": [
+    {
+     "id": "budget-2026-06-30",
+     "quote": "Police 2,910,000"
+    }
+   ]
+  },
+  {
+   "year": 2027,
+   "stage": "adopted",
+   "fund": "General fund",
+   "flow": "spending",
+   "category": "Fire",
+   "amount": 1960000,
+   "sources": [
+    {
+     "id": "budget-2026-06-30",
+     "quote": "Fire 1,960,000"
+    }
+   ]
+  },
+  {
+   "year": 2027,
+   "stage": "adopted",
+   "fund": "General fund",
+   "flow": "spending",
+   "category": "Roads",
+   "amount": 2230000,
+   "sources": [
+    {
+     "id": "budget-2026-06-30",
+     "quote": "Roads 2,230,000"
+    }
+   ]
+  },
+  {
+   "year": 2027,
+   "stage": "adopted",
+   "fund": "General fund",
+   "flow": "spending",
+   "category": "Parks and library",
+   "amount": 1010000,
+   "sources": [
+    {
+     "id": "budget-2026-06-30",
+     "quote": "Parks and library 1,010,000"
+    }
+   ]
+  },
+  {
+   "year": 2027,
+   "stage": "adopted",
+   "fund": "General fund",
+   "flow": "spending",
+   "category": "Debt payments",
+   "amount": 1450000,
+   "sources": [
+    {
+     "id": "budget-2026-06-30",
+     "quote": "Debt payments 1,450,000"
+    }
+   ]
+  },
+  {
+   "year": 2027,
+   "stage": "adopted",
+   "fund": "General fund",
+   "flow": "spending",
+   "category": "Administration",
+   "amount": 1450000,
+   "sources": [
+    {
+     "id": "budget-2026-06-30",
+     "quote": "Administration 1,450,000"
+    }
+   ]
+  },
+  {
+   "year": 2027,
+   "stage": "adopted",
+   "fund": "General fund",
+   "flow": "spending",
+   "category": "Total",
+   "amount": 19430000,
+   "sources": [
+    {
+     "id": "budget-2026-06-30",
+     "quote": "Total 19,430,000"
+    }
+   ],
+   "total": true
+  },
+  {
+   "year": 2027,
+   "stage": "adopted",
+   "fund": "General fund",
+   "flow": "revenue",
+   "category": "Property tax",
+   "amount": 13900000,
+   "sources": [
+    {
+     "id": "budget-2026-06-30",
+     "quote": "Property tax 13,900,000"
+    }
+   ]
+  },
+  {
+   "year": 2027,
+   "stage": "adopted",
+   "fund": "General fund",
+   "flow": "revenue",
+   "category": "State aid",
+   "amount": 3520000,
+   "sources": [
+    {
+     "id": "budget-2026-06-30",
+     "quote": "State aid 3,520,000"
+    }
+   ]
+  },
+  {
+   "year": 2027,
+   "stage": "adopted",
+   "fund": "General fund",
+   "flow": "revenue",
+   "category": "Fees and permits",
+   "amount": 1330000,
+   "sources": [
+    {
+     "id": "budget-2026-06-30",
+     "quote": "Fees and permits 1,330,000"
+    }
+   ]
+  },
+  {
+   "year": 2027,
+   "stage": "adopted",
+   "fund": "General fund",
+   "flow": "revenue",
+   "category": "Other",
+   "amount": 680000,
+   "sources": [
+    {
+     "id": "budget-2026-06-30",
+     "quote": "Other 680,000"
+    }
+   ]
+  },
+  {
+   "year": 2027,
+   "stage": "adopted",
+   "fund": "General fund",
+   "flow": "revenue",
+   "category": "Total",
+   "amount": 19430000,
+   "sources": [
+    {
+     "id": "budget-2026-06-30",
+     "quote": "Total 19,430,000"
+    }
+   ],
+   "total": true
+  }
+ ]
+}

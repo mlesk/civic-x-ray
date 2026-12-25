@@ -1,0 +1,84 @@
+{
+ "date": "2026-03-02",
+ "meetings": [
+  {
+   "id": "m-planning-board-2026-03-02",
+   "body": "planning-board",
+   "date": "2026-03-02",
+   "status": "held",
+   "sources": [
+    {
+     "id": "minutes-planning-board-2026-03-02"
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "id": "d-minutes-planning-board-2026-03-02",
+   "date": "2026-03-02",
+   "body": "planning-board",
+   "title": "Recommend rezoning 40 Mill Street to mixed use",
+   "plain": "The board advised the council to allow homes and shops in the mill.",
+   "kind": "zoning",
+   "topic": "housing",
+   "outcome": "recommended",
+   "voteType": "rollcall",
+   "votes": [
+    {
+     "person": "m-osei",
+     "vote": "yes"
+    },
+    {
+     "person": "j-lind",
+     "vote": "yes"
+    },
+    {
+     "person": "k-abbott",
+     "vote": "no"
+    },
+    {
+     "person": "s-varga",
+     "vote": "yes"
+    },
+    {
+     "person": "n-price",
+     "vote": "yes"
+    }
+   ],
+   "tally": {
+    "yes": 4,
+    "no": 1
+   },
+   "sources": [
+    {
+     "id": "minutes-planning-board-2026-03-02",
+     "page": 1,
+     "quote": "Motion to recommend rezoning 40 Mill Street to mixed use: carried 4-1."
+    }
+   ],
+   "project": "p-mill"
+  }
+ ],
+ "projects": [
+  {
+   "id": "p-mill",
+   "name": "40 Mill Street apartments",
+   "kind": "housing",
+   "status": "under review",
+   "plain": "86 apartments and ground-floor shops in the closed mill.",
+   "address": "40 Mill St",
+   "lat": 42.5021,
+   "lon": -73.2075,
+   "size": "86 homes",
+   "applicant": "Millworks LLC",
+   "nextStep": "Site plan hearing",
+   "nextDate": "2027-01-04",
+   "sources": [
+    {
+     "id": "minutes-planning-board-2026-03-02"
+    }
+   ]
+  }
+ ]
+}

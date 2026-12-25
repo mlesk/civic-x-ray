@@ -1,0 +1,85 @@
+{
+ "date": "2025-04-22",
+ "meetings": [
+  {
+   "id": "m-council-2025-04-22",
+   "body": "council",
+   "date": "2025-04-22",
+   "status": "held",
+   "sources": [
+    {
+     "id": "minutes-council-2025-04-22"
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "id": "d-minutes-council-2025-04-22",
+   "date": "2025-04-22",
+   "body": "council",
+   "title": "Approve heat pumps and a new roof for Alder Elementary",
+   "plain": "Starts two summers of work at the school.",
+   "kind": "contract",
+   "topic": "schools",
+   "outcome": "passed",
+   "voteType": "rollcall",
+   "votes": [
+    {
+     "person": "r-okafor",
+     "vote": "yes"
+    },
+    {
+     "person": "l-brandt",
+     "vote": "yes"
+    },
+    {
+     "person": "t-ruiz",
+     "vote": "yes"
+    },
+    {
+     "person": "p-hale",
+     "vote": "yes"
+    },
+    {
+     "person": "d-whitcomb",
+     "vote": "no"
+    }
+   ],
+   "tally": {
+    "yes": 4,
+    "no": 1
+   },
+   "sources": [
+    {
+     "id": "minutes-council-2025-04-22",
+     "page": 1,
+     "quote": "Motion to approve heat pumps and a new roof for Alder Elementary: carried 4-1."
+    }
+   ],
+   "project": "p-school",
+   "amount": 3400000
+  }
+ ],
+ "projects": [
+  {
+   "id": "p-school",
+   "name": "Alder Elementary roof and heating",
+   "kind": "school",
+   "status": "under construction",
+   "plain": "New roof and heat pumps, done in summers.",
+   "address": "12 School St",
+   "lat": 42.5078,
+   "lon": -73.211,
+   "size": "$3.4 million",
+   "applicant": "Town of Alder Falls",
+   "nextStep": "Second phase begins",
+   "nextDate": "2027-06-21",
+   "sources": [
+    {
+     "id": "minutes-council-2025-04-22"
+    }
+   ]
+  }
+ ]
+}

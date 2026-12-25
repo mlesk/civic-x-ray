@@ -1,0 +1,12 @@
+Schools 8,420,000
+Police 2,910,000
+Fire 1,960,000
+Roads 2,230,000
+Parks and library 1,010,000
+Debt payments 1,450,000
+Administration 1,450,000
+Property tax 13,900,000
+State aid 3,520,000
+Fees and permits 1,330,000
+Other 680,000
+Total 19,430,000

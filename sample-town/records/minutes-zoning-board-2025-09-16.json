@@ -1,0 +1,54 @@
+{
+ "date": "2025-09-16",
+ "meetings": [
+  {
+   "id": "m-zoning-board-2025-09-16",
+   "body": "zoning-board",
+   "date": "2025-09-16",
+   "status": "held",
+   "sources": [
+    {
+     "id": "minutes-zoning-board-2025-09-16"
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "id": "d-minutes-zoning-board-2025-09-16",
+   "date": "2025-09-16",
+   "body": "zoning-board",
+   "title": "Grant a side-yard variance on Birch Lane",
+   "plain": "Lets a homeowner build a garage 4 feet closer to the lot line.",
+   "kind": "zoning",
+   "topic": "zoning",
+   "outcome": "passed",
+   "voteType": "rollcall",
+   "votes": [
+    {
+     "person": "e-cole",
+     "vote": "yes"
+    },
+    {
+     "person": "i-moss",
+     "vote": "yes"
+    },
+    {
+     "person": "b-tran",
+     "vote": "no"
+    }
+   ],
+   "tally": {
+    "yes": 2,
+    "no": 1
+   },
+   "sources": [
+    {
+     "id": "minutes-zoning-board-2025-09-16",
+     "page": 1,
+     "quote": "Motion to grant a side-yard variance on Birch Lane: carried 2-1."
+    }
+   ]
+  }
+ ]
+}

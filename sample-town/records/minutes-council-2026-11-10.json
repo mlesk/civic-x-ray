@@ -1,0 +1,63 @@
+{
+ "date": "2026-11-10",
+ "meetings": [
+  {
+   "id": "m-council-2026-11-10",
+   "body": "council",
+   "date": "2026-11-10",
+   "status": "held",
+   "sources": [
+    {
+     "id": "minutes-council-2026-11-10"
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "id": "d-minutes-council-2026-11-10",
+   "date": "2026-11-10",
+   "body": "council",
+   "title": "Buy two police vehicles",
+   "plain": "Replaces two cars from 2014.",
+   "kind": "contract",
+   "topic": "safety",
+   "outcome": "passed",
+   "voteType": "rollcall",
+   "votes": [
+    {
+     "person": "r-okafor",
+     "vote": "yes"
+    },
+    {
+     "person": "l-brandt",
+     "vote": "no"
+    },
+    {
+     "person": "t-ruiz",
+     "vote": "yes"
+    },
+    {
+     "person": "p-hale",
+     "vote": "yes"
+    },
+    {
+     "person": "d-whitcomb",
+     "vote": "yes"
+    }
+   ],
+   "tally": {
+    "yes": 4,
+    "no": 1
+   },
+   "sources": [
+    {
+     "id": "minutes-council-2026-11-10",
+     "page": 1,
+     "quote": "Motion to buy two police vehicles: carried 4-1."
+    }
+   ],
+   "amount": 118000
+  }
+ ]
+}

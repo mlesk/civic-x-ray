@@ -1,0 +1,62 @@
+{
+ "date": "2025-07-22",
+ "meetings": [
+  {
+   "id": "m-council-2025-07-22",
+   "body": "council",
+   "date": "2025-07-22",
+   "status": "held",
+   "sources": [
+    {
+     "id": "minutes-council-2025-07-22"
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "id": "d-minutes-council-2025-07-22",
+   "date": "2025-07-22",
+   "body": "council",
+   "title": "Allow accessory apartments by right",
+   "plain": "Homeowners can add a small second unit without a hearing.",
+   "kind": "ordinance",
+   "topic": "housing",
+   "outcome": "passed",
+   "voteType": "rollcall",
+   "votes": [
+    {
+     "person": "r-okafor",
+     "vote": "yes"
+    },
+    {
+     "person": "l-brandt",
+     "vote": "no"
+    },
+    {
+     "person": "t-ruiz",
+     "vote": "yes"
+    },
+    {
+     "person": "p-hale",
+     "vote": "yes"
+    },
+    {
+     "person": "d-whitcomb",
+     "vote": "no"
+    }
+   ],
+   "tally": {
+    "yes": 3,
+    "no": 2
+   },
+   "sources": [
+    {
+     "id": "minutes-council-2025-07-22",
+     "page": 1,
+     "quote": "Motion to allow accessory apartments by right: carried 3-2."
+    }
+   ]
+  }
+ ]
+}

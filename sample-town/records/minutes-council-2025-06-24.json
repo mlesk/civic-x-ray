@@ -1,0 +1,63 @@
+{
+ "date": "2025-06-24",
+ "meetings": [
+  {
+   "id": "m-council-2025-06-24",
+   "body": "council",
+   "date": "2025-06-24",
+   "status": "held",
+   "sources": [
+    {
+     "id": "minutes-council-2025-06-24"
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "id": "d-minutes-council-2025-06-24",
+   "date": "2025-06-24",
+   "body": "council",
+   "title": "Adopt the fiscal 2026 general fund budget",
+   "plain": "Sets town spending for the year from July 2025.",
+   "kind": "budget",
+   "topic": "budget",
+   "outcome": "passed",
+   "voteType": "rollcall",
+   "votes": [
+    {
+     "person": "r-okafor",
+     "vote": "yes"
+    },
+    {
+     "person": "l-brandt",
+     "vote": "yes"
+    },
+    {
+     "person": "t-ruiz",
+     "vote": "yes"
+    },
+    {
+     "person": "p-hale",
+     "vote": "yes"
+    },
+    {
+     "person": "d-whitcomb",
+     "vote": "no"
+    }
+   ],
+   "tally": {
+    "yes": 4,
+    "no": 1
+   },
+   "sources": [
+    {
+     "id": "minutes-council-2025-06-24",
+     "page": 1,
+     "quote": "Motion to adopt the fiscal 2026 general fund budget: carried 4-1."
+    }
+   ],
+   "amount": 18250000
+  }
+ ]
+}

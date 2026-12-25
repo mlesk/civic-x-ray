@@ -1,0 +1,84 @@
+{
+ "date": "2026-09-07",
+ "meetings": [
+  {
+   "id": "m-planning-board-2026-09-07",
+   "body": "planning-board",
+   "date": "2026-09-07",
+   "status": "held",
+   "sources": [
+    {
+     "id": "minutes-planning-board-2026-09-07"
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "id": "d-minutes-planning-board-2026-09-07",
+   "date": "2026-09-07",
+   "body": "planning-board",
+   "title": "Recommend four-story buildings around Depot Square",
+   "plain": "The board advised the council to raise the height limit.",
+   "kind": "zoning",
+   "topic": "zoning",
+   "outcome": "recommended",
+   "voteType": "rollcall",
+   "votes": [
+    {
+     "person": "m-osei",
+     "vote": "yes"
+    },
+    {
+     "person": "j-lind",
+     "vote": "no"
+    },
+    {
+     "person": "k-abbott",
+     "vote": "yes"
+    },
+    {
+     "person": "s-varga",
+     "vote": "yes"
+    },
+    {
+     "person": "n-price",
+     "vote": "no"
+    }
+   ],
+   "tally": {
+    "yes": 3,
+    "no": 2
+   },
+   "sources": [
+    {
+     "id": "minutes-planning-board-2026-09-07",
+     "page": 1,
+     "quote": "Motion to recommend four-story buildings around Depot Square: carried 3-2."
+    }
+   ],
+   "project": "p-depot"
+  }
+ ],
+ "projects": [
+  {
+   "id": "p-depot",
+   "name": "Depot Square rezoning",
+   "kind": "commercial",
+   "status": "proposed",
+   "plain": "Would allow buildings of four stories near the station, up from two.",
+   "address": "Depot Sq",
+   "lat": 42.5052,
+   "lon": -73.199,
+   "size": "11 acres",
+   "applicant": "Town of Alder Falls",
+   "nextStep": "Council first reading",
+   "nextDate": "2027-01-12",
+   "sources": [
+    {
+     "id": "minutes-planning-board-2026-09-07"
+    }
+   ]
+  }
+ ]
+}

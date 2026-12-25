@@ -1,0 +1,39 @@
+{
+ "date": "2026-12-20",
+ "meetings": [
+  {
+   "id": "m-planning-board-2027-01-04",
+   "body": "planning-board",
+   "date": "2027-01-04",
+   "status": "upcoming",
+   "time": "6:30 pm",
+   "place": "Town Hall",
+   "items": [
+    "Site plan hearing: 40 Mill Street apartments"
+   ],
+   "comment": "Speak in person or write to the board by noon that day",
+   "sources": [
+    {
+     "id": "agenda-2026-12-20"
+    }
+   ]
+  },
+  {
+   "id": "m-council-2027-01-12",
+   "body": "council",
+   "date": "2027-01-12",
+   "status": "upcoming",
+   "time": "7:00 pm",
+   "place": "Town Hall",
+   "items": [
+    "First reading: Depot Square rezoning"
+   ],
+   "comment": "Public comment opens the meeting",
+   "sources": [
+    {
+     "id": "agenda-2026-12-20"
+    }
+   ]
+  }
+ ]
+}

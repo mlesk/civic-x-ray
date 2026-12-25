@@ -1,0 +1,2627 @@
+{
+ "town": {
+  "name": "Alder Falls",
+  "state": "",
+  "currency": "USD",
+  "distance": "mi",
+  "period": {
+   "from": "2025-01-01",
+   "to": "2027-03-31"
+  },
+  "asOf": "2026-12-24",
+  "headline": "86 homes at the old mill go to a hearing on January 4",
+  "findings": [
+   {
+    "text": "The council passed all three housing measures 3 to 2, with the same two members opposed each time.",
+    "refs": [
+     "d-minutes-council-2025-07-22",
+     "d-minutes-council-2026-04-14",
+     "d-minutes-council-2026-05-12"
+    ]
+   },
+   {
+    "text": "The council turned down the solar field three weeks after its planning board recommended it.",
+    "refs": [
+     "d-minutes-planning-board-2025-03-03",
+     "d-minutes-council-2025-03-25"
+    ]
+   },
+   {
+    "text": "Road spending rose 25% in fiscal 2027, after an attempt to cut paving failed.",
+    "refs": [
+     "d-minutes-council-2026-06-23",
+     "b-2027-adopted-spending-general-fund-roads"
+    ]
+   }
+  ],
+  "gaps": [
+   "Council minutes for August 2025 and zoning board minutes for March 2026 were not posted.",
+   "School board meetings are not covered."
+  ],
+  "center": {
+   "lat": 42.5035,
+   "lon": -73.204
+  },
+  "landmarks": [
+   {
+    "name": "Library",
+    "lat": 42.5049,
+    "lon": -73.205
+   },
+   {
+    "name": "Station",
+    "lat": 42.5044,
+    "lon": -73.197
+   },
+   {
+    "name": "High school",
+    "lat": 42.512,
+    "lon": -73.2
+   }
+  ],
+  "lines": [
+   {
+    "name": "Alder River",
+    "kind": "water",
+    "points": [
+     [
+      42.523,
+      -73.22
+     ],
+     [
+      42.513,
+      -73.2165
+     ],
+     [
+      42.504,
+      -73.21
+     ],
+     [
+      42.4985,
+      -73.2128
+     ],
+     [
+      42.493,
+      -73.205
+     ],
+     [
+      42.486,
+      -73.201
+     ]
+    ]
+   },
+   {
+    "name": "Main Street",
+    "kind": "road",
+    "points": [
+     [
+      42.4985,
+      -73.216
+     ],
+     [
+      42.503,
+      -73.206
+     ],
+     [
+      42.505,
+      -73.196
+     ],
+     [
+      42.511,
+      -73.184
+     ]
+    ]
+   }
+  ],
+  "sample": "Alder Falls is a made-up town. Every person, vote and figure here is sample data."
+ },
+ "bodies": [
+  {
+   "id": "council",
+   "name": "Town Council",
+   "kind": "elected",
+   "power": "final",
+   "seats": 5,
+   "decides": [
+    "budget",
+    "local laws",
+    "rezonings"
+   ],
+   "meets": "2nd and 4th Tuesday, 7 pm",
+   "role": "Sets the budget, passes local laws and decides rezonings.",
+   "sources": [
+    {
+     "id": "code-2025-01-01",
+     "quote": "The Town Council adopts the budget, passes ordinances and decides rezonings."
+    }
+   ]
+  },
+  {
+   "id": "zoning-board",
+   "name": "Zoning Board of Appeals",
+   "kind": "appointed",
+   "power": "final",
+   "seats": 3,
+   "meets": "3rd Wednesday",
+   "role": "Grants or refuses exceptions to the zoning rules for one property.",
+   "sources": [
+    {
+     "id": "code-2025-01-01",
+     "quote": "The Zoning Board of Appeals decides variances."
+    }
+   ]
+  },
+  {
+   "id": "planning-board",
+   "name": "Planning Board",
+   "kind": "appointed",
+   "power": "advisory",
+   "reportsTo": "council",
+   "seats": 5,
+   "meets": "1st Monday",
+   "role": "Reviews site plans and advises the council on rezonings.",
+   "sources": [
+    {
+     "id": "code-2025-01-01",
+     "quote": "makes recommendations to the Town Council"
+    }
+   ]
+  },
+  {
+   "id": "manager",
+   "name": "Town Manager",
+   "kind": "staff",
+   "power": "administrative",
+   "reportsTo": "council",
+   "role": "Drafts the budget and runs the departments.",
+   "sources": [
+    {
+     "id": "code-2025-01-01",
+     "quote": "The Town Manager prepares the budget"
+    }
+   ]
+  }
+ ],
+ "people": [
+  {
+   "id": "r-okafor",
+   "name": "Ruth Okafor",
+   "seats": [
+    {
+     "body": "council",
+     "role": "Mayor"
+    }
+   ]
+  },
+  {
+   "id": "l-brandt",
+   "name": "Lena Brandt",
+   "seats": [
+    {
+     "body": "council",
+     "role": "Member"
+    }
+   ]
+  },
+  {
+   "id": "t-ruiz",
+   "name": "Tomas Ruiz",
+   "seats": [
+    {
+     "body": "council",
+     "role": "Member"
+    }
+   ]
+  },
+  {
+   "id": "p-hale",
+   "name": "Priya Hale",
+   "seats": [
+    {
+     "body": "council",
+     "role": "Member"
+    }
+   ]
+  },
+  {
+   "id": "d-whitcomb",
+   "name": "Dale Whitcomb",
+   "seats": [
+    {
+     "body": "council",
+     "role": "Member"
+    }
+   ]
+  },
+  {
+   "id": "m-osei",
+   "name": "Marcus Osei",
+   "seats": [
+    {
+     "body": "planning-board",
+     "role": "Chair"
+    }
+   ]
+  },
+  {
+   "id": "j-lind",
+   "name": "Joan Lind",
+   "seats": [
+    {
+     "body": "planning-board",
+     "role": "Member"
+    }
+   ]
+  },
+  {
+   "id": "k-abbott",
+   "name": "Kit Abbott",
+   "seats": [
+    {
+     "body": "planning-board",
+     "role": "Member"
+    }
+   ]
+  },
+  {
+   "id": "s-varga",
+   "name": "Sam Varga",
+   "seats": [
+    {
+     "body": "planning-board",
+     "role": "Member"
+    }
+   ]
+  },
+  {
+   "id": "n-price",
+   "name": "Nora Price",
+   "seats": [
+    {
+     "body": "planning-board",
+     "role": "Member"
+    }
+   ]
+  },
+  {
+   "id": "e-cole",
+   "name": "Evan Cole",
+   "seats": [
+    {
+     "body": "zoning-board",
+     "role": "Chair"
+    }
+   ]
+  },
+  {
+   "id": "i-moss",
+   "name": "Iris Moss",
+   "seats": [
+    {
+     "body": "zoning-board",
+     "role": "Member"
+    }
+   ]
+  },
+  {
+   "id": "b-tran",
+   "name": "Bao Tran",
+   "seats": [
+    {
+     "body": "zoning-board",
+     "role": "Member"
+    }
+   ]
+  }
+ ],
+ "meetings": [
+  {
+   "id": "m-council-2027-01-12",
+   "body": "council",
+   "date": "2027-01-12",
+   "status": "upcoming",
+   "time": "7:00 pm",
+   "place": "Town Hall",
+   "items": [
+    "First reading: Depot Square rezoning"
+   ],
+   "comment": "Public comment opens the meeting",
+   "sources": [
+    {
+     "id": "agenda-2026-12-20"
+    }
+   ]
+  },
+  {
+   "id": "m-planning-board-2027-01-04",
+   "body": "planning-board",
+   "date": "2027-01-04",
+   "status": "upcoming",
+   "time": "6:30 pm",
+   "place": "Town Hall",
+   "items": [
+    "Site plan hearing: 40 Mill Street apartments"
+   ],
+   "comment": "Speak in person or write to the board by noon that day",
+   "sources": [
+    {
+     "id": "agenda-2026-12-20"
+    }
+   ]
+  },
+  {
+   "id": "m-council-2026-11-10",
+   "body": "council",
+   "date": "2026-11-10",
+   "status": "held",
+   "sources": [
+    {
+     "id": "minutes-council-2026-11-10"
+    }
+   ]
+  },
+  {
+   "id": "m-council-2026-10-13",
+   "body": "council",
+   "date": "2026-10-13",
+   "status": "held",
+   "sources": [
+    {
+     "id": "minutes-council-2026-10-13"
+    }
+   ]
+  },
+  {
+   "id": "m-planning-board-2026-09-07",
+   "body": "planning-board",
+   "date": "2026-09-07",
+   "status": "held",
+   "sources": [
+    {
+     "id": "minutes-planning-board-2026-09-07"
+    }
+   ]
+  },
+  {
+   "id": "m-council-2026-06-23",
+   "body": "council",
+   "date": "2026-06-23",
+   "status": "held",
+   "sources": [
+    {
+     "id": "minutes-council-2026-06-23-2"
+    },
+    {
+     "id": "minutes-council-2026-06-23"
+    }
+   ]
+  },
+  {
+   "id": "m-council-2026-05-12",
+   "body": "council",
+   "date": "2026-05-12",
+   "status": "held",
+   "sources": [
+    {
+     "id": "minutes-council-2026-05-12"
+    }
+   ]
+  },
+  {
+   "id": "m-council-2026-04-14",
+   "body": "council",
+   "date": "2026-04-14",
+   "status": "held",
+   "sources": [
+    {
+     "id": "minutes-council-2026-04-14"
+    }
+   ]
+  },
+  {
+   "id": "m-planning-board-2026-03-02",
+   "body": "planning-board",
+   "date": "2026-03-02",
+   "status": "held",
+   "sources": [
+    {
+     "id": "minutes-planning-board-2026-03-02"
+    }
+   ]
+  },
+  {
+   "id": "m-council-2026-01-27",
+   "body": "council",
+   "date": "2026-01-27",
+   "status": "held",
+   "sources": [
+    {
+     "id": "minutes-council-2026-01-27"
+    }
+   ]
+  },
+  {
+   "id": "m-council-2025-10-28",
+   "body": "council",
+   "date": "2025-10-28",
+   "status": "held",
+   "sources": [
+    {
+     "id": "minutes-council-2025-10-28"
+    }
+   ]
+  },
+  {
+   "id": "m-zoning-board-2025-09-16",
+   "body": "zoning-board",
+   "date": "2025-09-16",
+   "status": "held",
+   "sources": [
+    {
+     "id": "minutes-zoning-board-2025-09-16"
+    }
+   ]
+  },
+  {
+   "id": "m-council-2025-07-22",
+   "body": "council",
+   "date": "2025-07-22",
+   "status": "held",
+   "sources": [
+    {
+     "id": "minutes-council-2025-07-22"
+    }
+   ]
+  },
+  {
+   "id": "m-council-2025-06-24",
+   "body": "council",
+   "date": "2025-06-24",
+   "status": "held",
+   "sources": [
+    {
+     "id": "minutes-council-2025-06-24"
+    }
+   ]
+  },
+  {
+   "id": "m-council-2025-04-22",
+   "body": "council",
+   "date": "2025-04-22",
+   "status": "held",
+   "sources": [
+    {
+     "id": "minutes-council-2025-04-22"
+    }
+   ]
+  },
+  {
+   "id": "m-council-2025-03-25",
+   "body": "council",
+   "date": "2025-03-25",
+   "status": "held",
+   "sources": [
+    {
+     "id": "minutes-council-2025-03-25"
+    }
+   ]
+  },
+  {
+   "id": "m-planning-board-2025-03-03",
+   "body": "planning-board",
+   "date": "2025-03-03",
+   "status": "held",
+   "sources": [
+    {
+     "id": "minutes-planning-board-2025-03-03"
+    }
+   ]
+  },
+  {
+   "id": "m-council-2025-02-11",
+   "body": "council",
+   "date": "2025-02-11",
+   "status": "held",
+   "sources": [
+    {
+     "id": "minutes-council-2025-02-11"
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "id": "d-minutes-council-2026-11-10",
+   "date": "2026-11-10",
+   "body": "council",
+   "title": "Buy two police vehicles",
+   "plain": "Replaces two cars from 2014.",
+   "kind": "contract",
+   "topic": "safety",
+   "outcome": "passed",
+   "voteType": "rollcall",
+   "votes": [
+    {
+     "person": "r-okafor",
+     "vote": "yes"
+    },
+    {
+     "person": "l-brandt",
+     "vote": "no"
+    },
+    {
+     "person": "t-ruiz",
+     "vote": "yes"
+    },
+    {
+     "person": "p-hale",
+     "vote": "yes"
+    },
+    {
+     "person": "d-whitcomb",
+     "vote": "yes"
+    }
+   ],
+   "tally": {
+    "yes": 4,
+    "no": 1
+   },
+   "sources": [
+    {
+     "id": "minutes-council-2026-11-10",
+     "page": 1,
+     "quote": "Motion to buy two police vehicles: carried 4-1."
+    }
+   ],
+   "amount": 118000
+  },
+  {
+   "id": "d-minutes-council-2026-10-13",
+   "date": "2026-10-13",
+   "body": "council",
+   "title": "Require a traffic study for the Quarry Road warehouse",
+   "plain": "The applicant must pay for an independent study.",
+   "kind": "resolution",
+   "topic": "roads",
+   "outcome": "passed",
+   "voteType": "rollcall",
+   "votes": [
+    {
+     "person": "r-okafor",
+     "vote": "yes"
+    },
+    {
+     "person": "l-brandt",
+     "vote": "yes"
+    },
+    {
+     "person": "t-ruiz",
+     "vote": "yes"
+    },
+    {
+     "person": "p-hale",
+     "vote": "yes"
+    },
+    {
+     "person": "d-whitcomb",
+     "vote": "yes"
+    }
+   ],
+   "tally": {
+    "yes": 5,
+    "no": 0
+   },
+   "sources": [
+    {
+     "id": "minutes-council-2026-10-13",
+     "page": 1,
+     "quote": "Motion to require a traffic study for the Quarry Road warehouse: carried 5-0."
+    }
+   ],
+   "project": "p-ware"
+  },
+  {
+   "id": "d-minutes-planning-board-2026-09-07",
+   "date": "2026-09-07",
+   "body": "planning-board",
+   "title": "Recommend four-story buildings around Depot Square",
+   "plain": "The board advised the council to raise the height limit.",
+   "kind": "zoning",
+   "topic": "zoning",
+   "outcome": "recommended",
+   "voteType": "rollcall",
+   "votes": [
+    {
+     "person": "m-osei",
+     "vote": "yes"
+    },
+    {
+     "person": "j-lind",
+     "vote": "no"
+    },
+    {
+     "person": "k-abbott",
+     "vote": "yes"
+    },
+    {
+     "person": "s-varga",
+     "vote": "yes"
+    },
+    {
+     "person": "n-price",
+     "vote": "no"
+    }
+   ],
+   "tally": {
+    "yes": 3,
+    "no": 2
+   },
+   "sources": [
+    {
+     "id": "minutes-planning-board-2026-09-07",
+     "page": 1,
+     "quote": "Motion to recommend four-story buildings around Depot Square: carried 3-2."
+    }
+   ],
+   "project": "p-depot"
+  },
+  {
+   "id": "d-minutes-council-2026-06-23-2",
+   "date": "2026-06-23",
+   "body": "council",
+   "title": "Adopt the fiscal 2027 general fund budget",
+   "plain": "Sets town spending for the year from July 2026.",
+   "kind": "budget",
+   "topic": "budget",
+   "outcome": "passed",
+   "voteType": "rollcall",
+   "votes": [
+    {
+     "person": "r-okafor",
+     "vote": "yes"
+    },
+    {
+     "person": "l-brandt",
+     "vote": "yes"
+    },
+    {
+     "person": "t-ruiz",
+     "vote": "yes"
+    },
+    {
+     "person": "p-hale",
+     "vote": "yes"
+    },
+    {
+     "person": "d-whitcomb",
+     "vote": "no"
+    }
+   ],
+   "tally": {
+    "yes": 4,
+    "no": 1
+   },
+   "sources": [
+    {
+     "id": "minutes-council-2026-06-23-2",
+     "page": 1,
+     "quote": "Motion to adopt the fiscal 2027 general fund budget: carried 4-1."
+    }
+   ],
+   "amount": 19430000
+  },
+  {
+   "id": "d-minutes-council-2026-06-23",
+   "date": "2026-06-23",
+   "body": "council",
+   "title": "Cut $250,000 from road paving",
+   "plain": "The amendment failed, so the paving money stayed.",
+   "kind": "budget",
+   "topic": "budget",
+   "outcome": "failed",
+   "voteType": "rollcall",
+   "votes": [
+    {
+     "person": "r-okafor",
+     "vote": "no"
+    },
+    {
+     "person": "l-brandt",
+     "vote": "yes"
+    },
+    {
+     "person": "t-ruiz",
+     "vote": "no"
+    },
+    {
+     "person": "p-hale",
+     "vote": "no"
+    },
+    {
+     "person": "d-whitcomb",
+     "vote": "yes"
+    }
+   ],
+   "tally": {
+    "yes": 2,
+    "no": 3
+   },
+   "sources": [
+    {
+     "id": "minutes-council-2026-06-23",
+     "page": 1,
+     "quote": "Motion to cut $250,000 from road paving: failed 2-3."
+    }
+   ],
+   "amount": 250000
+  },
+  {
+   "id": "d-minutes-council-2026-05-12",
+   "date": "2026-05-12",
+   "body": "council",
+   "title": "Require one affordable home in ten in large projects",
+   "plain": "Applies to projects with 20 homes or more.",
+   "kind": "ordinance",
+   "topic": "housing",
+   "outcome": "passed",
+   "voteType": "rollcall",
+   "votes": [
+    {
+     "person": "r-okafor",
+     "vote": "yes"
+    },
+    {
+     "person": "l-brandt",
+     "vote": "no"
+    },
+    {
+     "person": "t-ruiz",
+     "vote": "yes"
+    },
+    {
+     "person": "p-hale",
+     "vote": "yes"
+    },
+    {
+     "person": "d-whitcomb",
+     "vote": "no"
+    }
+   ],
+   "tally": {
+    "yes": 3,
+    "no": 2
+   },
+   "sources": [
+    {
+     "id": "minutes-council-2026-05-12",
+     "page": 1,
+     "quote": "Motion to require one affordable home in ten in large projects: carried 3-2."
+    }
+   ]
+  },
+  {
+   "id": "d-minutes-council-2026-04-14",
+   "date": "2026-04-14",
+   "body": "council",
+   "title": "Rezone 40 Mill Street from industrial to mixed use",
+   "plain": "Lets apartments and shops replace the closed mill. The site plan still needs approval.",
+   "kind": "zoning",
+   "topic": "housing",
+   "outcome": "passed",
+   "voteType": "rollcall",
+   "votes": [
+    {
+     "person": "r-okafor",
+     "vote": "yes"
+    },
+    {
+     "person": "l-brandt",
+     "vote": "no"
+    },
+    {
+     "person": "t-ruiz",
+     "vote": "yes"
+    },
+    {
+     "person": "p-hale",
+     "vote": "yes"
+    },
+    {
+     "person": "d-whitcomb",
+     "vote": "no"
+    }
+   ],
+   "tally": {
+    "yes": 3,
+    "no": 2
+   },
+   "sources": [
+    {
+     "id": "minutes-council-2026-04-14",
+     "page": 1,
+     "quote": "Motion to rezone 40 Mill Street from industrial to mixed use: carried 3-2."
+    }
+   ],
+   "project": "p-mill"
+  },
+  {
+   "id": "d-minutes-planning-board-2026-03-02",
+   "date": "2026-03-02",
+   "body": "planning-board",
+   "title": "Recommend rezoning 40 Mill Street to mixed use",
+   "plain": "The board advised the council to allow homes and shops in the mill.",
+   "kind": "zoning",
+   "topic": "housing",
+   "outcome": "recommended",
+   "voteType": "rollcall",
+   "votes": [
+    {
+     "person": "m-osei",
+     "vote": "yes"
+    },
+    {
+     "person": "j-lind",
+     "vote": "yes"
+    },
+    {
+     "person": "k-abbott",
+     "vote": "no"
+    },
+    {
+     "person": "s-varga",
+     "vote": "yes"
+    },
+    {
+     "person": "n-price",
+     "vote": "yes"
+    }
+   ],
+   "tally": {
+    "yes": 4,
+    "no": 1
+   },
+   "sources": [
+    {
+     "id": "minutes-planning-board-2026-03-02",
+     "page": 1,
+     "quote": "Motion to recommend rezoning 40 Mill Street to mixed use: carried 4-1."
+    }
+   ],
+   "project": "p-mill"
+  },
+  {
+   "id": "d-minutes-council-2026-01-27",
+   "date": "2026-01-27",
+   "body": "council",
+   "title": "Replace the River Road bridge",
+   "plain": "Commits the town to a new bridge with state aid.",
+   "kind": "resolution",
+   "topic": "roads",
+   "outcome": "passed",
+   "voteType": "rollcall",
+   "votes": [
+    {
+     "person": "r-okafor",
+     "vote": "yes"
+    },
+    {
+     "person": "l-brandt",
+     "vote": "yes"
+    },
+    {
+     "person": "t-ruiz",
+     "vote": "yes"
+    },
+    {
+     "person": "p-hale",
+     "vote": "yes"
+    },
+    {
+     "person": "d-whitcomb",
+     "vote": "yes"
+    }
+   ],
+   "tally": {
+    "yes": 5,
+    "no": 0
+   },
+   "sources": [
+    {
+     "id": "minutes-council-2026-01-27",
+     "page": 1,
+     "quote": "Motion to replace the River Road bridge: carried 5-0."
+    }
+   ],
+   "project": "p-bridge",
+   "amount": 6200000
+  },
+  {
+   "id": "d-minutes-council-2025-10-28",
+   "date": "2025-10-28",
+   "body": "council",
+   "title": "Buy two acres beside Riverside Park",
+   "plain": "Adds land for a playground and a boat ramp.",
+   "kind": "resolution",
+   "topic": "parks",
+   "outcome": "passed",
+   "voteType": "rollcall",
+   "votes": [
+    {
+     "person": "r-okafor",
+     "vote": "yes"
+    },
+    {
+     "person": "l-brandt",
+     "vote": "yes"
+    },
+    {
+     "person": "t-ruiz",
+     "vote": "yes"
+    },
+    {
+     "person": "p-hale",
+     "vote": "yes"
+    },
+    {
+     "person": "d-whitcomb",
+     "vote": "yes"
+    }
+   ],
+   "tally": {
+    "yes": 5,
+    "no": 0
+   },
+   "sources": [
+    {
+     "id": "minutes-council-2025-10-28",
+     "page": 1,
+     "quote": "Motion to buy two acres beside Riverside Park: carried 5-0."
+    }
+   ],
+   "project": "p-park",
+   "amount": 380000
+  },
+  {
+   "id": "d-minutes-zoning-board-2025-09-16",
+   "date": "2025-09-16",
+   "body": "zoning-board",
+   "title": "Grant a side-yard variance on Birch Lane",
+   "plain": "Lets a homeowner build a garage 4 feet closer to the lot line.",
+   "kind": "zoning",
+   "topic": "zoning",
+   "outcome": "passed",
+   "voteType": "rollcall",
+   "votes": [
+    {
+     "person": "e-cole",
+     "vote": "yes"
+    },
+    {
+     "person": "i-moss",
+     "vote": "yes"
+    },
+    {
+     "person": "b-tran",
+     "vote": "no"
+    }
+   ],
+   "tally": {
+    "yes": 2,
+    "no": 1
+   },
+   "sources": [
+    {
+     "id": "minutes-zoning-board-2025-09-16",
+     "page": 1,
+     "quote": "Motion to grant a side-yard variance on Birch Lane: carried 2-1."
+    }
+   ]
+  },
+  {
+   "id": "d-minutes-council-2025-07-22",
+   "date": "2025-07-22",
+   "body": "council",
+   "title": "Allow accessory apartments by right",
+   "plain": "Homeowners can add a small second unit without a hearing.",
+   "kind": "ordinance",
+   "topic": "housing",
+   "outcome": "passed",
+   "voteType": "rollcall",
+   "votes": [
+    {
+     "person": "r-okafor",
+     "vote": "yes"
+    },
+    {
+     "person": "l-brandt",
+     "vote": "no"
+    },
+    {
+     "person": "t-ruiz",
+     "vote": "yes"
+    },
+    {
+     "person": "p-hale",
+     "vote": "yes"
+    },
+    {
+     "person": "d-whitcomb",
+     "vote": "no"
+    }
+   ],
+   "tally": {
+    "yes": 3,
+    "no": 2
+   },
+   "sources": [
+    {
+     "id": "minutes-council-2025-07-22",
+     "page": 1,
+     "quote": "Motion to allow accessory apartments by right: carried 3-2."
+    }
+   ]
+  },
+  {
+   "id": "d-minutes-council-2025-06-24",
+   "date": "2025-06-24",
+   "body": "council",
+   "title": "Adopt the fiscal 2026 general fund budget",
+   "plain": "Sets town spending for the year from July 2025.",
+   "kind": "budget",
+   "topic": "budget",
+   "outcome": "passed",
+   "voteType": "rollcall",
+   "votes": [
+    {
+     "person": "r-okafor",
+     "vote": "yes"
+    },
+    {
+     "person": "l-brandt",
+     "vote": "yes"
+    },
+    {
+     "person": "t-ruiz",
+     "vote": "yes"
+    },
+    {
+     "person": "p-hale",
+     "vote": "yes"
+    },
+    {
+     "person": "d-whitcomb",
+     "vote": "no"
+    }
+   ],
+   "tally": {
+    "yes": 4,
+    "no": 1
+   },
+   "sources": [
+    {
+     "id": "minutes-council-2025-06-24",
+     "page": 1,
+     "quote": "Motion to adopt the fiscal 2026 general fund budget: carried 4-1."
+    }
+   ],
+   "amount": 18250000
+  },
+  {
+   "id": "d-minutes-council-2025-04-22",
+   "date": "2025-04-22",
+   "body": "council",
+   "title": "Approve heat pumps and a new roof for Alder Elementary",
+   "plain": "Starts two summers of work at the school.",
+   "kind": "contract",
+   "topic": "schools",
+   "outcome": "passed",
+   "voteType": "rollcall",
+   "votes": [
+    {
+     "person": "r-okafor",
+     "vote": "yes"
+    },
+    {
+     "person": "l-brandt",
+     "vote": "yes"
+    },
+    {
+     "person": "t-ruiz",
+     "vote": "yes"
+    },
+    {
+     "person": "p-hale",
+     "vote": "yes"
+    },
+    {
+     "person": "d-whitcomb",
+     "vote": "no"
+    }
+   ],
+   "tally": {
+    "yes": 4,
+    "no": 1
+   },
+   "sources": [
+    {
+     "id": "minutes-council-2025-04-22",
+     "page": 1,
+     "quote": "Motion to approve heat pumps and a new roof for Alder Elementary: carried 4-1."
+    }
+   ],
+   "project": "p-school",
+   "amount": 3400000
+  },
+  {
+   "id": "d-minutes-council-2025-03-25",
+   "date": "2025-03-25",
+   "body": "council",
+   "title": "Grant a special permit for the Hartwell solar field",
+   "plain": "The permit failed, so the solar field can't be built as proposed.",
+   "kind": "zoning",
+   "topic": "zoning",
+   "outcome": "failed",
+   "voteType": "rollcall",
+   "votes": [
+    {
+     "person": "r-okafor",
+     "vote": "yes"
+    },
+    {
+     "person": "l-brandt",
+     "vote": "no"
+    },
+    {
+     "person": "t-ruiz",
+     "vote": "yes"
+    },
+    {
+     "person": "p-hale",
+     "vote": "no"
+    },
+    {
+     "person": "d-whitcomb",
+     "vote": "no"
+    }
+   ],
+   "tally": {
+    "yes": 2,
+    "no": 3
+   },
+   "sources": [
+    {
+     "id": "minutes-council-2025-03-25",
+     "page": 1,
+     "quote": "Motion to grant a special permit for the Hartwell solar field: failed 2-3."
+    }
+   ],
+   "project": "p-solar"
+  },
+  {
+   "id": "d-minutes-planning-board-2025-03-03",
+   "date": "2025-03-03",
+   "body": "planning-board",
+   "title": "Recommend a special permit for the Hartwell solar field",
+   "plain": "The board advised the council to allow the solar array.",
+   "kind": "zoning",
+   "topic": "zoning",
+   "outcome": "recommended",
+   "voteType": "rollcall",
+   "votes": [
+    {
+     "person": "m-osei",
+     "vote": "yes"
+    },
+    {
+     "person": "j-lind",
+     "vote": "yes"
+    },
+    {
+     "person": "k-abbott",
+     "vote": "no"
+    },
+    {
+     "person": "s-varga",
+     "vote": "yes"
+    },
+    {
+     "person": "n-price",
+     "vote": "no"
+    }
+   ],
+   "tally": {
+    "yes": 3,
+    "no": 2
+   },
+   "sources": [
+    {
+     "id": "minutes-planning-board-2025-03-03",
+     "page": 1,
+     "quote": "Motion to recommend a special permit for the Hartwell solar field: carried 3-2."
+    }
+   ],
+   "project": "p-solar"
+  },
+  {
+   "id": "d-minutes-council-2025-02-11",
+   "date": "2025-02-11",
+   "body": "council",
+   "title": "Award the Elm Street sidewalk contract",
+   "plain": "Pays for the sidewalk between the library and the school.",
+   "kind": "contract",
+   "topic": "roads",
+   "outcome": "passed",
+   "voteType": "rollcall",
+   "votes": [
+    {
+     "person": "r-okafor",
+     "vote": "yes"
+    },
+    {
+     "person": "l-brandt",
+     "vote": "yes"
+    },
+    {
+     "person": "t-ruiz",
+     "vote": "yes"
+    },
+    {
+     "person": "p-hale",
+     "vote": "yes"
+    },
+    {
+     "person": "d-whitcomb",
+     "vote": "yes"
+    }
+   ],
+   "tally": {
+    "yes": 5,
+    "no": 0
+   },
+   "sources": [
+    {
+     "id": "minutes-council-2025-02-11",
+     "page": 1,
+     "quote": "Motion to award the Elm Street sidewalk contract: carried 5-0."
+    }
+   ],
+   "project": "p-elm",
+   "amount": 412000
+  }
+ ],
+ "projects": [
+  {
+   "id": "p-elm",
+   "name": "Elm Street sidewalks",
+   "kind": "road",
+   "status": "complete",
+   "plain": "A continuous sidewalk from the library to the school.",
+   "address": "Elm St",
+   "lat": 42.506,
+   "lon": -73.2062,
+   "size": "0.6 miles",
+   "applicant": "Town of Alder Falls",
+   "sources": [
+    {
+     "id": "minutes-council-2025-02-11"
+    }
+   ]
+  },
+  {
+   "id": "p-solar",
+   "name": "Hartwell solar field",
+   "kind": "utility",
+   "status": "denied",
+   "plain": "A 9-acre solar array on farmland at the town line.",
+   "address": "310 Hartwell Rd",
+   "lat": 42.5215,
+   "lon": -73.188,
+   "size": "9 acres",
+   "applicant": "Hartwell Energy",
+   "sources": [
+    {
+     "id": "minutes-planning-board-2025-03-03"
+    },
+    {
+     "id": "minutes-council-2025-03-25"
+    }
+   ]
+  },
+  {
+   "id": "p-school",
+   "name": "Alder Elementary roof and heating",
+   "kind": "school",
+   "status": "under construction",
+   "plain": "New roof and heat pumps, done in summers.",
+   "address": "12 School St",
+   "lat": 42.5078,
+   "lon": -73.211,
+   "size": "$3.4 million",
+   "applicant": "Town of Alder Falls",
+   "nextStep": "Second phase begins",
+   "nextDate": "2027-06-21",
+   "sources": [
+    {
+     "id": "minutes-council-2025-04-22"
+    }
+   ]
+  },
+  {
+   "id": "p-park",
+   "name": "Riverside Park expansion",
+   "kind": "park",
+   "status": "approved",
+   "plain": "Adds two acres, a playground and a boat ramp.",
+   "address": "Riverside Park",
+   "lat": 42.4996,
+   "lon": -73.2065,
+   "size": "2 acres",
+   "applicant": "Town of Alder Falls",
+   "nextStep": "Playground order",
+   "nextDate": "2027-03-09",
+   "sources": [
+    {
+     "id": "minutes-council-2025-10-28"
+    }
+   ]
+  },
+  {
+   "id": "p-bridge",
+   "name": "River Road bridge replacement",
+   "kind": "road",
+   "status": "approved",
+   "plain": "Replaces the 1951 bridge. River Road closes for about eight months.",
+   "address": "River Rd at Alder River",
+   "lat": 42.4985,
+   "lon": -73.213,
+   "size": "$6.2 million",
+   "applicant": "Town of Alder Falls",
+   "nextStep": "Construction bids open",
+   "nextDate": "2027-02-09",
+   "sources": [
+    {
+     "id": "minutes-council-2026-01-27"
+    }
+   ]
+  },
+  {
+   "id": "p-mill",
+   "name": "40 Mill Street apartments",
+   "kind": "housing",
+   "status": "under review",
+   "plain": "86 apartments and ground-floor shops in the closed mill.",
+   "address": "40 Mill St",
+   "lat": 42.5021,
+   "lon": -73.2075,
+   "size": "86 homes",
+   "applicant": "Millworks LLC",
+   "nextStep": "Site plan hearing",
+   "nextDate": "2027-01-04",
+   "sources": [
+    {
+     "id": "minutes-planning-board-2026-03-02"
+    },
+    {
+     "id": "minutes-council-2026-04-14"
+    }
+   ]
+  },
+  {
+   "id": "p-depot",
+   "name": "Depot Square rezoning",
+   "kind": "commercial",
+   "status": "proposed",
+   "plain": "Would allow buildings of four stories near the station, up from two.",
+   "address": "Depot Sq",
+   "lat": 42.5052,
+   "lon": -73.199,
+   "size": "11 acres",
+   "applicant": "Town of Alder Falls",
+   "nextStep": "Council first reading",
+   "nextDate": "2027-01-12",
+   "sources": [
+    {
+     "id": "minutes-planning-board-2026-09-07"
+    }
+   ]
+  },
+  {
+   "id": "p-ware",
+   "name": "Quarry Road warehouse",
+   "kind": "commercial",
+   "status": "under review",
+   "plain": "A 140,000-square-foot warehouse with 22 truck docks.",
+   "address": "88 Quarry Rd",
+   "lat": 42.49,
+   "lon": -73.1935,
+   "size": "140,000 sq ft",
+   "applicant": "Northgate Logistics",
+   "nextStep": "Traffic study review",
+   "nextDate": "2027-02-01",
+   "sources": [
+    {
+     "id": "minutes-council-2026-10-13"
+    }
+   ]
+  }
+ ],
+ "budget": [
+  {
+   "year": 2026,
+   "stage": "adopted",
+   "fund": "General fund",
+   "flow": "spending",
+   "category": "Schools",
+   "amount": 8100000,
+   "sources": [
+    {
+     "id": "budget-2025-06-30",
+     "quote": "Schools 8,100,000"
+    }
+   ],
+   "id": "b-2026-adopted-spending-general-fund-schools"
+  },
+  {
+   "year": 2026,
+   "stage": "adopted",
+   "fund": "General fund",
+   "flow": "spending",
+   "category": "Police",
+   "amount": 2650000,
+   "sources": [
+    {
+     "id": "budget-2025-06-30",
+     "quote": "Police 2,650,000"
+    }
+   ],
+   "id": "b-2026-adopted-spending-general-fund-police"
+  },
+  {
+   "year": 2026,
+   "stage": "adopted",
+   "fund": "General fund",
+   "flow": "spending",
+   "category": "Fire",
+   "amount": 1900000,
+   "sources": [
+    {
+     "id": "budget-2025-06-30",
+     "quote": "Fire 1,900,000"
+    }
+   ],
+   "id": "b-2026-adopted-spending-general-fund-fire"
+  },
+  {
+   "year": 2026,
+   "stage": "adopted",
+   "fund": "General fund",
+   "flow": "spending",
+   "category": "Roads",
+   "amount": 1780000,
+   "sources": [
+    {
+     "id": "budget-2025-06-30",
+     "quote": "Roads 1,780,000"
+    }
+   ],
+   "id": "b-2026-adopted-spending-general-fund-roads"
+  },
+  {
+   "year": 2026,
+   "stage": "adopted",
+   "fund": "General fund",
+   "flow": "spending",
+   "category": "Parks and library",
+   "amount": 940000,
+   "sources": [
+    {
+     "id": "budget-2025-06-30",
+     "quote": "Parks and library 940,000"
+    }
+   ],
+   "id": "b-2026-adopted-spending-general-fund-parks-and-library"
+  },
+  {
+   "year": 2026,
+   "stage": "adopted",
+   "fund": "General fund",
+   "flow": "spending",
+   "category": "Debt payments",
+   "amount": 1480000,
+   "sources": [
+    {
+     "id": "budget-2025-06-30",
+     "quote": "Debt payments 1,480,000"
+    }
+   ],
+   "id": "b-2026-adopted-spending-general-fund-debt-payments"
+  },
+  {
+   "year": 2026,
+   "stage": "adopted",
+   "fund": "General fund",
+   "flow": "spending",
+   "category": "Administration",
+   "amount": 1400000,
+   "sources": [
+    {
+     "id": "budget-2025-06-30",
+     "quote": "Administration 1,400,000"
+    }
+   ],
+   "id": "b-2026-adopted-spending-general-fund-administration"
+  },
+  {
+   "year": 2026,
+   "stage": "adopted",
+   "fund": "General fund",
+   "flow": "spending",
+   "category": "Total",
+   "amount": 18250000,
+   "sources": [
+    {
+     "id": "budget-2025-06-30",
+     "quote": "Total 18,250,000"
+    }
+   ],
+   "total": true,
+   "id": "b-2026-adopted-spending-general-fund-total"
+  },
+  {
+   "year": 2026,
+   "stage": "adopted",
+   "fund": "General fund",
+   "flow": "revenue",
+   "category": "Property tax",
+   "amount": 13100000,
+   "sources": [
+    {
+     "id": "budget-2025-06-30",
+     "quote": "Property tax 13,100,000"
+    }
+   ],
+   "id": "b-2026-adopted-revenue-general-fund-property-tax"
+  },
+  {
+   "year": 2026,
+   "stage": "adopted",
+   "fund": "General fund",
+   "flow": "revenue",
+   "category": "State aid",
+   "amount": 3350000,
+   "sources": [
+    {
+     "id": "budget-2025-06-30",
+     "quote": "State aid 3,350,000"
+    }
+   ],
+   "id": "b-2026-adopted-revenue-general-fund-state-aid"
+  },
+  {
+   "year": 2026,
+   "stage": "adopted",
+   "fund": "General fund",
+   "flow": "revenue",
+   "category": "Fees and permits",
+   "amount": 1150000,
+   "sources": [
+    {
+     "id": "budget-2025-06-30",
+     "quote": "Fees and permits 1,150,000"
+    }
+   ],
+   "id": "b-2026-adopted-revenue-general-fund-fees-and-permits"
+  },
+  {
+   "year": 2026,
+   "stage": "adopted",
+   "fund": "General fund",
+   "flow": "revenue",
+   "category": "Other",
+   "amount": 650000,
+   "sources": [
+    {
+     "id": "budget-2025-06-30",
+     "quote": "Other 650,000"
+    }
+   ],
+   "id": "b-2026-adopted-revenue-general-fund-other"
+  },
+  {
+   "year": 2026,
+   "stage": "adopted",
+   "fund": "General fund",
+   "flow": "revenue",
+   "category": "Total",
+   "amount": 18250000,
+   "sources": [
+    {
+     "id": "budget-2025-06-30",
+     "quote": "Total 18,250,000"
+    }
+   ],
+   "total": true,
+   "id": "b-2026-adopted-revenue-general-fund-total"
+  },
+  {
+   "year": 2027,
+   "stage": "adopted",
+   "fund": "General fund",
+   "flow": "spending",
+   "category": "Schools",
+   "amount": 8420000,
+   "sources": [
+    {
+     "id": "budget-2026-06-30",
+     "quote": "Schools 8,420,000"
+    }
+   ],
+   "id": "b-2027-adopted-spending-general-fund-schools"
+  },
+  {
+   "year": 2027,
+   "stage": "adopted",
+   "fund": "General fund",
+   "flow": "spending",
+   "category": "Police",
+   "amount": 2910000,
+   "sources": [
+    {
+     "id": "budget-2026-06-30",
+     "quote": "Police 2,910,000"
+    }
+   ],
+   "id": "b-2027-adopted-spending-general-fund-police"
+  },
+  {
+   "year": 2027,
+   "stage": "adopted",
+   "fund": "General fund",
+   "flow": "spending",
+   "category": "Fire",
+   "amount": 1960000,
+   "sources": [
+    {
+     "id": "budget-2026-06-30",
+     "quote": "Fire 1,960,000"
+    }
+   ],
+   "id": "b-2027-adopted-spending-general-fund-fire"
+  },
+  {
+   "year": 2027,
+   "stage": "adopted",
+   "fund": "General fund",
+   "flow": "spending",
+   "category": "Roads",
+   "amount": 2230000,
+   "sources": [
+    {
+     "id": "budget-2026-06-30",
+     "quote": "Roads 2,230,000"
+    }
+   ],
+   "id": "b-2027-adopted-spending-general-fund-roads"
+  },
+  {
+   "year": 2027,
+   "stage": "adopted",
+   "fund": "General fund",
+   "flow": "spending",
+   "category": "Parks and library",
+   "amount": 1010000,
+   "sources": [
+    {
+     "id": "budget-2026-06-30",
+     "quote": "Parks and library 1,010,000"
+    }
+   ],
+   "id": "b-2027-adopted-spending-general-fund-parks-and-library"
+  },
+  {
+   "year": 2027,
+   "stage": "adopted",
+   "fund": "General fund",
+   "flow": "spending",
+   "category": "Debt payments",
+   "amount": 1450000,
+   "sources": [
+    {
+     "id": "budget-2026-06-30",
+     "quote": "Debt payments 1,450,000"
+    }
+   ],
+   "id": "b-2027-adopted-spending-general-fund-debt-payments"
+  },
+  {
+   "year": 2027,
+   "stage": "adopted",
+   "fund": "General fund",
+   "flow": "spending",
+   "category": "Administration",
+   "amount": 1450000,
+   "sources": [
+    {
+     "id": "budget-2026-06-30",
+     "quote": "Administration 1,450,000"
+    }
+   ],
+   "id": "b-2027-adopted-spending-general-fund-administration"
+  },
+  {
+   "year": 2027,
+   "stage": "adopted",
+   "fund": "General fund",
+   "flow": "spending",
+   "category": "Total",
+   "amount": 19430000,
+   "sources": [
+    {
+     "id": "budget-2026-06-30",
+     "quote": "Total 19,430,000"
+    }
+   ],
+   "total": true,
+   "id": "b-2027-adopted-spending-general-fund-total"
+  },
+  {
+   "year": 2027,
+   "stage": "adopted",
+   "fund": "General fund",
+   "flow": "revenue",
+   "category": "Property tax",
+   "amount": 13900000,
+   "sources": [
+    {
+     "id": "budget-2026-06-30",
+     "quote": "Property tax 13,900,000"
+    }
+   ],
+   "id": "b-2027-adopted-revenue-general-fund-property-tax"
+  },
+  {
+   "year": 2027,
+   "stage": "adopted",
+   "fund": "General fund",
+   "flow": "revenue",
+   "category": "State aid",
+   "amount": 3520000,
+   "sources": [
+    {
+     "id": "budget-2026-06-30",
+     "quote": "State aid 3,520,000"
+    }
+   ],
+   "id": "b-2027-adopted-revenue-general-fund-state-aid"
+  },
+  {
+   "year": 2027,
+   "stage": "adopted",
+   "fund": "General fund",
+   "flow": "revenue",
+   "category": "Fees and permits",
+   "amount": 1330000,
+   "sources": [
+    {
+     "id": "budget-2026-06-30",
+     "quote": "Fees and permits 1,330,000"
+    }
+   ],
+   "id": "b-2027-adopted-revenue-general-fund-fees-and-permits"
+  },
+  {
+   "year": 2027,
+   "stage": "adopted",
+   "fund": "General fund",
+   "flow": "revenue",
+   "category": "Other",
+   "amount": 680000,
+   "sources": [
+    {
+     "id": "budget-2026-06-30",
+     "quote": "Other 680,000"
+    }
+   ],
+   "id": "b-2027-adopted-revenue-general-fund-other"
+  },
+  {
+   "year": 2027,
+   "stage": "adopted",
+   "fund": "General fund",
+   "flow": "revenue",
+   "category": "Total",
+   "amount": 19430000,
+   "sources": [
+    {
+     "id": "budget-2026-06-30",
+     "quote": "Total 19,430,000"
+    }
+   ],
+   "total": true,
+   "id": "b-2027-adopted-revenue-general-fund-total"
+  }
+ ],
+ "series": [
+  {
+   "id": "s-total",
+   "name": "Whole town budget",
+   "topic": "budget",
+   "unit": "money",
+   "plain": "Adopted budgets, not adjusted for inflation.",
+   "points": [
+    {
+     "year": "2016",
+     "value": 13100000
+    },
+    {
+     "year": "2017",
+     "value": 13400000
+    },
+    {
+     "year": "2018",
+     "value": 13900000
+    },
+    {
+     "year": "2019",
+     "value": 14300000
+    },
+    {
+     "year": "2020",
+     "value": 14800000
+    },
+    {
+     "year": "2021",
+     "value": 15100000
+    },
+    {
+     "year": "2022",
+     "value": 15400000
+    },
+    {
+     "year": "2023",
+     "value": 16200000
+    },
+    {
+     "year": "2024",
+     "value": 16900000
+    },
+    {
+     "year": "2025",
+     "value": 17500000
+    },
+    {
+     "year": "2026",
+     "value": 18250000
+    },
+    {
+     "year": "2027",
+     "value": 19430000
+    }
+   ],
+   "sources": [
+    {
+     "id": "figures-2026-11-30"
+    }
+   ],
+   "chart": "columns",
+   "total": true
+  },
+  {
+   "id": "s-schools",
+   "name": "Schools",
+   "topic": "budget",
+   "unit": "money",
+   "plain": "Adopted budgets, not adjusted for inflation.",
+   "points": [
+    {
+     "year": "2016",
+     "value": 5600000
+    },
+    {
+     "year": "2017",
+     "value": 5800000
+    },
+    {
+     "year": "2018",
+     "value": 6000000
+    },
+    {
+     "year": "2019",
+     "value": 6200000
+    },
+    {
+     "year": "2020",
+     "value": 6450000
+    },
+    {
+     "year": "2021",
+     "value": 6600000
+    },
+    {
+     "year": "2022",
+     "value": 6700000
+    },
+    {
+     "year": "2023",
+     "value": 7000000
+    },
+    {
+     "year": "2024",
+     "value": 7400000
+    },
+    {
+     "year": "2025",
+     "value": 7750000
+    },
+    {
+     "year": "2026",
+     "value": 8100000
+    },
+    {
+     "year": "2027",
+     "value": 8420000
+    }
+   ],
+   "sources": [
+    {
+     "id": "figures-2026-11-30"
+    }
+   ],
+   "chart": "columns",
+   "group": true
+  },
+  {
+   "id": "s-police",
+   "name": "Police",
+   "topic": "budget",
+   "unit": "money",
+   "plain": "Adopted budgets, not adjusted for inflation.",
+   "points": [
+    {
+     "year": "2016",
+     "value": 1800000
+    },
+    {
+     "year": "2017",
+     "value": 1850000
+    },
+    {
+     "year": "2018",
+     "value": 1900000
+    },
+    {
+     "year": "2019",
+     "value": 2000000
+    },
+    {
+     "year": "2020",
+     "value": 2050000
+    },
+    {
+     "year": "2021",
+     "value": 2100000
+    },
+    {
+     "year": "2022",
+     "value": 2200000
+    },
+    {
+     "year": "2023",
+     "value": 2300000
+    },
+    {
+     "year": "2024",
+     "value": 2400000
+    },
+    {
+     "year": "2025",
+     "value": 2500000
+    },
+    {
+     "year": "2026",
+     "value": 2650000
+    },
+    {
+     "year": "2027",
+     "value": 2910000
+    }
+   ],
+   "sources": [
+    {
+     "id": "figures-2026-11-30"
+    }
+   ],
+   "chart": "columns",
+   "group": true
+  },
+  {
+   "id": "s-cost",
+   "name": "Cost per student",
+   "topic": "schools",
+   "unit": "money",
+   "plain": "All school spending divided by the number of students.",
+   "points": [
+    {
+     "year": "2016",
+     "value": 11850
+    },
+    {
+     "year": "2017",
+     "value": 12100
+    },
+    {
+     "year": "2018",
+     "value": 12480
+    },
+    {
+     "year": "2019",
+     "value": 12900
+    },
+    {
+     "year": "2020",
+     "value": 13350
+    },
+    {
+     "year": "2021",
+     "value": 13900
+    },
+    {
+     "year": "2022",
+     "value": 14200
+    },
+    {
+     "year": "2023",
+     "value": 15050
+    },
+    {
+     "year": "2024",
+     "value": 16100
+    },
+    {
+     "year": "2025",
+     "value": 16900
+    },
+    {
+     "year": "2026",
+     "value": 17650
+    }
+   ],
+   "sources": [
+    {
+     "id": "figures-2026-11-30"
+    }
+   ],
+   "chart": "line"
+  },
+  {
+   "id": "s-rate",
+   "name": "Property tax rate",
+   "topic": "taxes",
+   "unit": "rate",
+   "plain": "Dollars of tax for each $1,000 of assessed value. When property values are reset upward, the rate drops.",
+   "points": [
+    {
+     "year": "2016",
+     "value": 17.1
+    },
+    {
+     "year": "2017",
+     "value": 17.45
+    },
+    {
+     "year": "2018",
+     "value": 14.9,
+     "mark": "Property values were reset"
+    },
+    {
+     "year": "2019",
+     "value": 15.2
+    },
+    {
+     "year": "2020",
+     "value": 15.65
+    },
+    {
+     "year": "2021",
+     "value": 13.8,
+     "mark": "Property values were reset"
+    },
+    {
+     "year": "2022",
+     "value": 14.05
+    },
+    {
+     "year": "2023",
+     "value": 14.6
+    },
+    {
+     "year": "2024",
+     "value": 11.95,
+     "mark": "Property values were reset"
+    },
+    {
+     "year": "2025",
+     "value": 12.4
+    },
+    {
+     "year": "2026",
+     "value": 12.85
+    },
+    {
+     "year": "2027",
+     "value": 13.3
+    }
+   ],
+   "sources": [
+    {
+     "id": "figures-2026-11-30"
+    }
+   ],
+   "chart": "line",
+   "breaks": true
+  },
+  {
+   "id": "s-price",
+   "name": "Median sale price of a home",
+   "topic": "homes",
+   "unit": "money",
+   "plain": "Half sold for more and half for less.",
+   "points": [
+    {
+     "year": "2016",
+     "value": 214000
+    },
+    {
+     "year": "2017",
+     "value": 221000
+    },
+    {
+     "year": "2018",
+     "value": 239000
+    },
+    {
+     "year": "2019",
+     "value": 252000
+    },
+    {
+     "year": "2020",
+     "value": 268000
+    },
+    {
+     "year": "2021",
+     "value": 301000
+    },
+    {
+     "year": "2022",
+     "value": 349000
+    },
+    {
+     "year": "2023",
+     "value": 362000
+    },
+    {
+     "year": "2024",
+     "value": 381000
+    },
+    {
+     "year": "2025",
+     "value": 402000
+    },
+    {
+     "year": "2026",
+     "value": 411000
+    }
+   ],
+   "sources": [
+    {
+     "id": "figures-2026-11-30"
+    }
+   ],
+   "chart": "line"
+  },
+  {
+   "id": "s-sales",
+   "name": "Homes sold",
+   "topic": "homes",
+   "unit": "count",
+   "plain": "Homes sold each year.",
+   "points": [
+    {
+     "year": "2016",
+     "value": 88
+    },
+    {
+     "year": "2017",
+     "value": 92
+    },
+    {
+     "year": "2018",
+     "value": 95
+    },
+    {
+     "year": "2019",
+     "value": 90
+    },
+    {
+     "year": "2020",
+     "value": 97
+    },
+    {
+     "year": "2021",
+     "value": 104
+    },
+    {
+     "year": "2022",
+     "value": 83
+    },
+    {
+     "year": "2023",
+     "value": 66
+    },
+    {
+     "year": "2024",
+     "value": 61
+    },
+    {
+     "year": "2025",
+     "value": 70
+    },
+    {
+     "year": "2026",
+     "value": 74
+    }
+   ],
+   "sources": [
+    {
+     "id": "figures-2026-11-30"
+    }
+   ],
+   "chart": "columns"
+  }
+ ],
+ "breakdowns": [
+  {
+   "id": "k-police-2027",
+   "name": "What the police budget pays for",
+   "topic": "police",
+   "year": "2027",
+   "stage": "adopted",
+   "total": 2910000,
+   "compareYear": "2026",
+   "compareLabel": "2026",
+   "compareTotal": 2650000,
+   "plain": "Open a row to see what is inside.",
+   "parts": [
+    {
+     "label": "Pay",
+     "amount": 2010000,
+     "compare": 1840000,
+     "lines": [
+      {
+       "label": "Regular pay",
+       "amount": 1755000
+      },
+      {
+       "label": "Overtime",
+       "amount": 255000
+      }
+     ]
+    },
+    {
+     "label": "Benefits",
+     "amount": 540000,
+     "compare": 500000
+    },
+    {
+     "label": "Cars and fuel",
+     "amount": 170000,
+     "compare": 155000
+    },
+    {
+     "label": "Training and equipment",
+     "amount": 190000,
+     "compare": 155000
+    }
+   ],
+   "sources": [
+    {
+     "id": "figures-2026-11-30"
+    }
+   ]
+  }
+ ],
+ "pathways": [
+  {
+   "id": "w-apartments",
+   "question": "A new apartment building",
+   "steps": [
+    {
+     "body": "planning-board",
+     "does": "Holds a hearing and recommends yes or no"
+    },
+    {
+     "body": "council",
+     "does": "Votes on the rezoning"
+    }
+   ],
+   "say": "Speak at the planning hearing, before the plan is settled, and again at the council vote.",
+   "sources": [
+    {
+     "id": "code-2025-01-01",
+     "quote": "The Planning Board reviews site plans"
+    }
+   ]
+  },
+  {
+   "id": "w-variance",
+   "question": "A neighbor's addition that breaks a zoning rule",
+   "steps": [
+    {
+     "body": "zoning-board",
+     "does": "Hears the case and decides"
+    }
+   ],
+   "say": "Write to the board or attend the hearing. Only a court can change the result.",
+   "sources": [
+    {
+     "id": "code-2025-01-01",
+     "quote": "Its decisions are final unless appealed to court."
+    }
+   ]
+  },
+  {
+   "id": "w-tax",
+   "question": "Town spending and the tax rate",
+   "steps": [
+    {
+     "body": "manager",
+     "does": "Drafts the budget each spring"
+    },
+    {
+     "body": "council",
+     "does": "Holds a hearing, amends and adopts it"
+    }
+   ],
+   "say": "The June budget hearing comes before the vote.",
+   "sources": [
+    {
+     "id": "code-2025-01-01",
+     "quote": "The Town Manager prepares the budget"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "code-2025-01-01",
+   "status": "read",
+   "title": "Town charter and zoning code (sample)",
+   "type": "code",
+   "date": "2025-01-01",
+   "file": "docs/code-2025-01-01.txt",
+   "pages": 1
+  },
+  {
+   "id": "minutes-council-2025-02-11",
+   "status": "read",
+   "title": "Town Council minutes, 2025-02-11 (sample) Award the Elm Street",
+   "type": "minutes",
+   "body": "council",
+   "date": "2025-02-11",
+   "file": "docs/minutes-council-2025-02-11.txt",
+   "pages": 1
+  },
+  {
+   "id": "minutes-planning-board-2025-03-03",
+   "status": "read",
+   "title": "Planning Board minutes, 2025-03-03 (sample) Recommend a special ",
+   "type": "minutes",
+   "body": "planning-board",
+   "date": "2025-03-03",
+   "file": "docs/minutes-planning-board-2025-03-03.txt",
+   "pages": 1
+  },
+  {
+   "id": "minutes-council-2025-03-25",
+   "status": "read",
+   "title": "Town Council minutes, 2025-03-25 (sample) Grant a special perm",
+   "type": "minutes",
+   "body": "council",
+   "date": "2025-03-25",
+   "file": "docs/minutes-council-2025-03-25.txt",
+   "pages": 1
+  },
+  {
+   "id": "minutes-council-2025-04-22",
+   "status": "read",
+   "title": "Town Council minutes, 2025-04-22 (sample) Approve heat pumps a",
+   "type": "minutes",
+   "body": "council",
+   "date": "2025-04-22",
+   "file": "docs/minutes-council-2025-04-22.txt",
+   "pages": 1
+  },
+  {
+   "id": "minutes-council-2025-06-24",
+   "status": "read",
+   "title": "Town Council minutes, 2025-06-24 (sample) Adopt the fiscal 202",
+   "type": "minutes",
+   "body": "council",
+   "date": "2025-06-24",
+   "file": "docs/minutes-council-2025-06-24.txt",
+   "pages": 1
+  },
+  {
+   "id": "minutes-council-2025-07-22",
+   "status": "read",
+   "title": "Town Council minutes, 2025-07-22 (sample) Allow accessory apar",
+   "type": "minutes",
+   "body": "council",
+   "date": "2025-07-22",
+   "file": "docs/minutes-council-2025-07-22.txt",
+   "pages": 1
+  },
+  {
+   "id": "minutes-zoning-board-2025-09-16",
+   "status": "read",
+   "title": "Zoning Board of Appeals minutes, 2025-09-16 (sample) Grant a side-yard va",
+   "type": "minutes",
+   "body": "zoning-board",
+   "date": "2025-09-16",
+   "file": "docs/minutes-zoning-board-2025-09-16.txt",
+   "pages": 1
+  },
+  {
+   "id": "minutes-council-2025-10-28",
+   "status": "read",
+   "title": "Town Council minutes, 2025-10-28 (sample) Buy two acres beside",
+   "type": "minutes",
+   "body": "council",
+   "date": "2025-10-28",
+   "file": "docs/minutes-council-2025-10-28.txt",
+   "pages": 1
+  },
+  {
+   "id": "minutes-council-2026-01-27",
+   "status": "read",
+   "title": "Town Council minutes, 2026-01-27 (sample) Replace the River Ro",
+   "type": "minutes",
+   "body": "council",
+   "date": "2026-01-27",
+   "file": "docs/minutes-council-2026-01-27.txt",
+   "pages": 1
+  },
+  {
+   "id": "minutes-planning-board-2026-03-02",
+   "status": "read",
+   "title": "Planning Board minutes, 2026-03-02 (sample) Recommend rezoning 4",
+   "type": "minutes",
+   "body": "planning-board",
+   "date": "2026-03-02",
+   "file": "docs/minutes-planning-board-2026-03-02.txt",
+   "pages": 1
+  },
+  {
+   "id": "minutes-council-2026-04-14",
+   "status": "read",
+   "title": "Town Council minutes, 2026-04-14 (sample) Rezone 40 Mill Stree",
+   "type": "minutes",
+   "body": "council",
+   "date": "2026-04-14",
+   "file": "docs/minutes-council-2026-04-14.txt",
+   "pages": 1
+  },
+  {
+   "id": "minutes-council-2026-05-12",
+   "status": "read",
+   "title": "Town Council minutes, 2026-05-12 (sample) Require one affordab",
+   "type": "minutes",
+   "body": "council",
+   "date": "2026-05-12",
+   "file": "docs/minutes-council-2026-05-12.txt",
+   "pages": 1
+  },
+  {
+   "id": "minutes-council-2026-06-23",
+   "status": "read",
+   "title": "Town Council minutes, 2026-06-23 (sample) Cut $250,000 from ro",
+   "type": "minutes",
+   "body": "council",
+   "date": "2026-06-23",
+   "file": "docs/minutes-council-2026-06-23.txt",
+   "pages": 1
+  },
+  {
+   "id": "minutes-council-2026-06-23-2",
+   "status": "read",
+   "title": "Town Council minutes, 2026-06-23 (sample) Adopt the fiscal 202",
+   "type": "minutes",
+   "body": "council",
+   "date": "2026-06-23",
+   "file": "docs/minutes-council-2026-06-23-2.txt",
+   "pages": 1
+  },
+  {
+   "id": "minutes-planning-board-2026-09-07",
+   "status": "read",
+   "title": "Planning Board minutes, 2026-09-07 (sample) Recommend four-story",
+   "type": "minutes",
+   "body": "planning-board",
+   "date": "2026-09-07",
+   "file": "docs/minutes-planning-board-2026-09-07.txt",
+   "pages": 1
+  },
+  {
+   "id": "minutes-council-2026-10-13",
+   "status": "read",
+   "title": "Town Council minutes, 2026-10-13 (sample) Require a traffic st",
+   "type": "minutes",
+   "body": "council",
+   "date": "2026-10-13",
+   "file": "docs/minutes-council-2026-10-13.txt",
+   "pages": 1
+  },
+  {
+   "id": "minutes-council-2026-11-10",
+   "status": "read",
+   "title": "Town Council minutes, 2026-11-10 (sample) Buy two police vehic",
+   "type": "minutes",
+   "body": "council",
+   "date": "2026-11-10",
+   "file": "docs/minutes-council-2026-11-10.txt",
+   "pages": 1
+  },
+  {
+   "id": "budget-2025-06-30",
+   "status": "read",
+   "title": "Adopted budget, fiscal 2026 (sample)",
+   "type": "budget",
+   "date": "2025-06-30",
+   "file": "docs/budget-2025-06-30.txt",
+   "pages": 1
+  },
+  {
+   "id": "budget-2026-06-30",
+   "status": "read",
+   "title": "Adopted budget, fiscal 2027 (sample)",
+   "type": "budget",
+   "date": "2026-06-30",
+   "file": "docs/budget-2026-06-30.txt",
+   "pages": 1
+  },
+  {
+   "id": "agenda-2026-12-20",
+   "status": "read",
+   "title": "Meeting calendar, January 2027 (sample)",
+   "type": "agenda",
+   "date": "2026-12-20",
+   "file": "docs/agenda-2026-12-20.txt",
+   "pages": 1
+  },
+  {
+   "id": "minutes-town-council-minutes-august-2025-sample",
+   "status": "missing",
+   "url": "https://example.com/0.32383276483316237",
+   "title": "Town Council minutes, August 2025 (sample)",
+   "type": "minutes",
+   "note": "Not posted by the town"
+  },
+  {
+   "id": "minutes-zoning-board-minutes-march-2026-sample",
+   "status": "missing",
+   "url": "https://example.com/0.15084917392450192",
+   "title": "Zoning Board minutes, March 2026 (sample)",
+   "type": "minutes",
+   "note": "Not posted by the town"
+  },
+  {
+   "id": "figures-2026-11-30",
+   "status": "figures",
+   "title": "Yearly figures (sample)",
+   "type": "statistics",
+   "date": "2026-11-30",
+   "file": "docs/figures-2026-11-30.txt",
+   "pages": 1
+  }
+ ]
+}

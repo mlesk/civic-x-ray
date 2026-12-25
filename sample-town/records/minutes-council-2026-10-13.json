@@ -1,0 +1,84 @@
+{
+ "date": "2026-10-13",
+ "meetings": [
+  {
+   "id": "m-council-2026-10-13",
+   "body": "council",
+   "date": "2026-10-13",
+   "status": "held",
+   "sources": [
+    {
+     "id": "minutes-council-2026-10-13"
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "id": "d-minutes-council-2026-10-13",
+   "date": "2026-10-13",
+   "body": "council",
+   "title": "Require a traffic study for the Quarry Road warehouse",
+   "plain": "The applicant must pay for an independent study.",
+   "kind": "resolution",
+   "topic": "roads",
+   "outcome": "passed",
+   "voteType": "rollcall",
+   "votes": [
+    {
+     "person": "r-okafor",
+     "vote": "yes"
+    },
+    {
+     "person": "l-brandt",
+     "vote": "yes"
+    },
+    {
+     "person": "t-ruiz",
+     "vote": "yes"
+    },
+    {
+     "person": "p-hale",
+     "vote": "yes"
+    },
+    {
+     "person": "d-whitcomb",
+     "vote": "yes"
+    }
+   ],
+   "tally": {
+    "yes": 5,
+    "no": 0
+   },
+   "sources": [
+    {
+     "id": "minutes-council-2026-10-13",
+     "page": 1,
+     "quote": "Motion to require a traffic study for the Quarry Road warehouse: carried 5-0."
+    }
+   ],
+   "project": "p-ware"
+  }
+ ],
+ "projects": [
+  {
+   "id": "p-ware",
+   "name": "Quarry Road warehouse",
+   "kind": "commercial",
+   "status": "under review",
+   "plain": "A 140,000-square-foot warehouse with 22 truck docks.",
+   "address": "88 Quarry Rd",
+   "lat": 42.49,
+   "lon": -73.1935,
+   "size": "140,000 sq ft",
+   "applicant": "Northgate Logistics",
+   "nextStep": "Traffic study review",
+   "nextDate": "2027-02-01",
+   "sources": [
+    {
+     "id": "minutes-council-2026-10-13"
+    }
+   ]
+  }
+ ]
+}

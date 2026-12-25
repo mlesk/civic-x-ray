@@ -1,0 +1,263 @@
+{
+ "date": "2025-01-01",
+ "bodies": [
+  {
+   "id": "council",
+   "name": "Town Council",
+   "kind": "elected",
+   "power": "final",
+   "seats": 5,
+   "decides": [
+    "budget",
+    "local laws",
+    "rezonings"
+   ],
+   "meets": "2nd and 4th Tuesday, 7 pm",
+   "role": "Sets the budget, passes local laws and decides rezonings.",
+   "sources": [
+    {
+     "id": "code-2025-01-01",
+     "quote": "The Town Council adopts the budget, passes ordinances and decides rezonings."
+    }
+   ]
+  },
+  {
+   "id": "zoning-board",
+   "name": "Zoning Board of Appeals",
+   "kind": "appointed",
+   "power": "final",
+   "seats": 3,
+   "meets": "3rd Wednesday",
+   "role": "Grants or refuses exceptions to the zoning rules for one property.",
+   "sources": [
+    {
+     "id": "code-2025-01-01",
+     "quote": "The Zoning Board of Appeals decides variances."
+    }
+   ]
+  },
+  {
+   "id": "planning-board",
+   "name": "Planning Board",
+   "kind": "appointed",
+   "power": "advisory",
+   "reportsTo": "council",
+   "seats": 5,
+   "meets": "1st Monday",
+   "role": "Reviews site plans and advises the council on rezonings.",
+   "sources": [
+    {
+     "id": "code-2025-01-01",
+     "quote": "makes recommendations to the Town Council"
+    }
+   ]
+  },
+  {
+   "id": "manager",
+   "name": "Town Manager",
+   "kind": "staff",
+   "power": "administrative",
+   "reportsTo": "council",
+   "role": "Drafts the budget and runs the departments.",
+   "sources": [
+    {
+     "id": "code-2025-01-01",
+     "quote": "The Town Manager prepares the budget"
+    }
+   ]
+  }
+ ],
+ "people": [
+  {
+   "id": "r-okafor",
+   "name": "Ruth Okafor",
+   "seats": [
+    {
+     "body": "council",
+     "role": "Mayor"
+    }
+   ]
+  },
+  {
+   "id": "l-brandt",
+   "name": "Lena Brandt",
+   "seats": [
+    {
+     "body": "council",
+     "role": "Member"
+    }
+   ]
+  },
+  {
+   "id": "t-ruiz",
+   "name": "Tomas Ruiz",
+   "seats": [
+    {
+     "body": "council",
+     "role": "Member"
+    }
+   ]
+  },
+  {
+   "id": "p-hale",
+   "name": "Priya Hale",
+   "seats": [
+    {
+     "body": "council",
+     "role": "Member"
+    }
+   ]
+  },
+  {
+   "id": "d-whitcomb",
+   "name": "Dale Whitcomb",
+   "seats": [
+    {
+     "body": "council",
+     "role": "Member"
+    }
+   ]
+  },
+  {
+   "id": "m-osei",
+   "name": "Marcus Osei",
+   "seats": [
+    {
+     "body": "planning-board",
+     "role": "Chair"
+    }
+   ]
+  },
+  {
+   "id": "j-lind",
+   "name": "Joan Lind",
+   "seats": [
+    {
+     "body": "planning-board",
+     "role": "Member"
+    }
+   ]
+  },
+  {
+   "id": "k-abbott",
+   "name": "Kit Abbott",
+   "seats": [
+    {
+     "body": "planning-board",
+     "role": "Member"
+    }
+   ]
+  },
+  {
+   "id": "s-varga",
+   "name": "Sam Varga",
+   "seats": [
+    {
+     "body": "planning-board",
+     "role": "Member"
+    }
+   ]
+  },
+  {
+   "id": "n-price",
+   "name": "Nora Price",
+   "seats": [
+    {
+     "body": "planning-board",
+     "role": "Member"
+    }
+   ]
+  },
+  {
+   "id": "e-cole",
+   "name": "Evan Cole",
+   "seats": [
+    {
+     "body": "zoning-board",
+     "role": "Chair"
+    }
+   ]
+  },
+  {
+   "id": "i-moss",
+   "name": "Iris Moss",
+   "seats": [
+    {
+     "body": "zoning-board",
+     "role": "Member"
+    }
+   ]
+  },
+  {
+   "id": "b-tran",
+   "name": "Bao Tran",
+   "seats": [
+    {
+     "body": "zoning-board",
+     "role": "Member"
+    }
+   ]
+  }
+ ],
+ "pathways": [
+  {
+   "id": "w-apartments",
+   "question": "A new apartment building",
+   "steps": [
+    {
+     "body": "planning-board",
+     "does": "Holds a hearing and recommends yes or no"
+    },
+    {
+     "body": "council",
+     "does": "Votes on the rezoning"
+    }
+   ],
+   "say": "Speak at the planning hearing, before the plan is settled, and again at the council vote.",
+   "sources": [
+    {
+     "id": "code-2025-01-01",
+     "quote": "The Planning Board reviews site plans"
+    }
+   ]
+  },
+  {
+   "id": "w-variance",
+   "question": "A neighbor's addition that breaks a zoning rule",
+   "steps": [
+    {
+     "body": "zoning-board",
+     "does": "Hears the case and decides"
+    }
+   ],
+   "say": "Write to the board or attend the hearing. Only a court can change the result.",
+   "sources": [
+    {
+     "id": "code-2025-01-01",
+     "quote": "Its decisions are final unless appealed to court."
+    }
+   ]
+  },
+  {
+   "id": "w-tax",
+   "question": "Town spending and the tax rate",
+   "steps": [
+    {
+     "body": "manager",
+     "does": "Drafts the budget each spring"
+    },
+    {
+     "body": "council",
+     "does": "Holds a hearing, amends and adopts it"
+    }
+   ],
+   "say": "The June budget hearing comes before the vote.",
+   "sources": [
+    {
+     "id": "code-2025-01-01",
+     "quote": "The Town Manager prepares the budget"
+    }
+   ]
+  }
+ ]
+}

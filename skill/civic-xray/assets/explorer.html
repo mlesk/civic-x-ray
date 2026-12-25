@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>__TITLE__</title>
+<meta name="description" content="__ABOUT__">
+<meta property="og:title" content="__TITLE__">
+<meta property="og:description" content="__ABOUT__">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffd21f'/%3E%3Cpath d='M6 26V14l10-8 10 8v12h-7v-8h-6v8z' fill='%2317181c'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Overpass;font-weight:400 800;font-display:swap;src:url(data:font/woff2;base64,__FONT__) format("woff2")}
+:root{color-scheme:light dark;--sign:#ffd21f;--signink:#17181c;--bg:light-dark(#fff,#17181b);--ink:light-dark(#17181c,#f1f1ef);--soft:light-dark(#5a5d66,#a9acb5);
+--panel:light-dark(#f1f2f4,#222428);--road:light-dark(#d3d5da,#4a4d55);--line:light-dark(#d5d7dc,#3a3d44);--act:light-dark(#1757ac,#7db4f5);--actink:light-dark(#fff,#10131a);
+--open:light-dark(#f47230,#e76624);--go:light-dark(#257de0,#338ced);--done:light-dark(#8b8e97,#7d808a);--water:light-dark(#cfe3f3,#24394b);--no:light-dark(#f47230,#e76624);--yes:light-dark(#257de0,#338ced)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,"Highway Gothic",Arial,sans-serif;overflow-x:clip}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+header{background:var(--sign);color:var(--signink)}
+header .in{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px;padding-block:16px 6px}
+h1{font-size:30px;font-weight:800;line-height:1.05;margin:0}
+header p{margin:0;font-size:15px}
+nav{background:var(--sign);position:sticky;top:0;z-index:5;border-bottom:3px solid var(--signink)}
+nav .in{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:var(--signink);text-decoration:none;font-weight:600;padding:11px 12px 8px;min-height:44px;border-radius:6px 6px 0 0}
+nav a[aria-current]{background:var(--signink);color:var(--sign)}
+nav a:first-child{margin-left:-12px}
+main{padding-block:0 64px}
+.lead{background:var(--sign);color:var(--signink)}
+.lead .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;padding-block:28px 32px;align-items:stretch}
+.lead h2{font-size:clamp(30px,3.6vw,46px);line-height:1.05;font-weight:800;margin:0 0 20px;text-wrap:balance}
+.lead .say{display:flex;flex-direction:column;justify-content:space-between}
+h2{font-size:30px;line-height:1.1;font-weight:800;margin:36px 0 6px}
+h3{font-size:19px;line-height:1.2;font-weight:700;margin:26px 0 8px}
+p{max-width:68ch;margin:0 0 12px}.soft{color:var(--soft)}small,.small{font-size:14px}
+button,select,input,textarea{font:inherit;color:inherit;font-size:16px}
+button{cursor:pointer}
+.btn.line{background:none;color:var(--act);box-shadow:inset 0 0 0 1.5px var(--act)}
+.link{background:none;border:0;padding:0;color:var(--act);text-align:left;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+a{color:var(--act)}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}.lead :focus-visible,nav :focus-visible{outline-color:var(--signink)}
+select,input,textarea{background:var(--bg);border:1.5px solid var(--soft);border-radius:6px;min-height:44px;padding:8px 10px;max-width:100%}
+label{font-size:14px;font-weight:600;display:grid;gap:3px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:14px 0}.row .grow{flex:1 1 220px}.row .grow input{width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1.5px solid currentColor;background:none;border-radius:6px;padding:8px 12px;min-height:44px;text-align:left;font-size:15px;line-height:1.25}
+.map{background:var(--panel);color:var(--ink);border-radius:6px;overflow:hidden;position:relative;min-height:340px}
+.map svg{display:block;width:100%;height:100%;position:absolute;inset:0}
+#v-home .map{min-height:clamp(400px,50vw,600px)}
+#v-plans .map{height:clamp(420px,80vh,820px);border:1.5px solid var(--line)}
+svg text{font:600 13px Overpass,Arial,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+svg .pin{cursor:pointer}svg .pin text{stroke:none;fill:#fff;font-size:13px;font-weight:700;text-anchor:middle}
+svg .pin:focus-visible{outline:none}svg .pin:focus-visible .halo,svg .pin:hover .halo{stroke:var(--ink);stroke-width:3}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin:8px 0 0}.key i,.st i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.open i,i.open{background:var(--open);border-radius:50%}.go i,i.go{background:var(--go);border-radius:2px}.done i,i.done{background:none;border:2.5px solid var(--done);border-radius:50%}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px}
+@media(min-width:821px){.stay{position:sticky;top:16px}}
+.wide{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px;align-items:start}
+ul.list{list-style:none;margin:0;padding:0}ul.list>li{border-top:1.5px solid var(--line);padding:13px 0}
+ul.list>li:last-child{border-bottom:1.5px solid var(--line)}
+.num{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:13px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;margin-right:8px;padding:2px 4px 0}
+.big{font-size:18px;font-weight:700;line-height:1.25;text-decoration:none;color:var(--ink)}.big:hover{text-decoration:underline}
+.tag{display:inline-block;font-size:14px;font-weight:700;border-radius:4px;padding:3px 8px 1px;background:var(--panel)}
+.tag.passed{background:var(--yes);color:#fff}.tag.failed{background:none;box-shadow:inset 0 0 0 2px var(--no)}
+.tag.warn{background:var(--sign);color:var(--signink)}
+.date{font-weight:700;font-variant-numeric:tabular-nums}
+.path{display:flex;flex-wrap:wrap;gap:0;margin:16px 0;counter-reset:n}
+.path li{list-style:none;flex:1 1 180px;background:var(--panel);padding:14px 34px 14px 18px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%,18px 50%);padding-left:34px;margin-right:-10px}
+.path li.final{background:var(--sign);color:var(--signink)}.path li.final .link{color:inherit}.path{padding:0}
+.path b{display:block;font-size:18px;line-height:1.2}
+.scroll{overflow-x:auto;margin-block:10px}
+table{border-collapse:separate;border-spacing:2px;font-size:15px}
+th{font-weight:600;text-align:left;vertical-align:bottom;padding:4px 6px;line-height:1.2}
+.grid td{text-align:center;padding:0;width:62px;height:40px;background:var(--panel);font-weight:700}
+.grid .name{text-align:left;min-width:210px;max-width:340px;background:var(--bg);font-weight:400}
+.grid td.y{background:var(--yes);color:#fff}.grid td.n{background:var(--no);color:#17181c}
+.grid td.q{color:var(--soft);font-weight:400;font-size:13px}
+.bars{display:grid;gap:9px;margin:12px 0}
+.bar{display:grid;grid-template-columns:minmax(90px,210px) minmax(0,1fr) minmax(74px,max-content);gap:10px;align-items:center;font-size:15px;line-height:1.2}
+.bar .t{height:22px}.bar .t i{display:block;height:100%;background:var(--go);border-radius:0 4px 4px 0;min-width:2px}
+.bar .v{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}.bar .v span{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.figs{display:flex;flex-wrap:wrap;gap:8px 44px;margin:14px 0}.figs b{display:block;font-size:34px;line-height:1.1;font-weight:800}
+.fig{margin:0 0 34px}.fig h3{margin-bottom:2px}.now2{margin:0 0 6px}.now2 b{font-size:26px;font-weight:800;margin-right:8px}
+.plot{position:relative;margin:10px 0 6px;touch-action:pan-y}.plot svg{display:block;width:100%;height:100%;overflow:visible}.plot svg text{font-size:12.5px;font-weight:400;stroke-width:3px;fill:var(--soft)}
+.plot svg text.end{fill:var(--ink);font-weight:700;font-size:13.5px}.plot .hit{fill:transparent}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:6px;padding:8px 11px 6px;font-size:14px;line-height:1.35;max-width:260px}#tip b{font-size:15px}
+.swatch{display:inline-block;width:16px;height:3px;margin-right:6px;vertical-align:4px;background:var(--go)}.swatch.b{background:var(--open)}.swatch.ring{width:10px;height:10px;border:2.5px solid var(--go);border-radius:50%;background:none;vertical-align:-1px}
+details.part{border-top:1.5px solid var(--line)}details.part>summary,.partrow{display:grid;grid-template-columns:20px minmax(90px,270px) minmax(0,1fr) minmax(84px,max-content) 128px;gap:10px;align-items:center;padding:11px 0;line-height:1.2;list-style:none}
+details.part>summary{cursor:pointer}details.part>summary::-webkit-details-marker{display:none}details.part>summary::before{content:"+";font-weight:800;font-size:20px;color:var(--act);text-align:center}details.part[open]>summary::before{content:"\2212"}
+.partrow{border-top:1.5px solid var(--line)}.partrow::before{content:""}.partrow i,details.part>summary i{display:block;height:16px;background:var(--go);border-radius:0 4px 4px 0;min-width:2px}.partrow b,details.part b{text-align:right;font-variant-numeric:tabular-nums}
+.partrow .c,details.part .c{font-size:13px;color:var(--soft);text-align:right}.sub{margin:0 0 14px 30px;font-size:15px}.sub td{padding:3px 18px 3px 0}.r{text-align:right!important;font-variant-numeric:tabular-nums}
+.facts th,.facts td{padding:8px 18px 7px 0;border-bottom:1.5px solid var(--line);vertical-align:top}.facts{border-spacing:0}.grow td:first-child{min-width:140px}.grow .r{white-space:nowrap}
+.cite{font-size:14px;border:0;background:var(--panel);color:var(--act);border-radius:4px;padding:3px 7px 1px;font-weight:600;max-width:100%;text-align:left}
+dialog{border:0;border-radius:8px;background:var(--bg);color:var(--ink);padding:0;width:min(680px,calc(100vw - 24px));max-height:88vh}
+dialog::backdrop{background:rgb(0 0 0/.55)}
+dialog .top{position:sticky;top:0;background:var(--sign);color:var(--signink);padding:14px 60px 12px 20px;font-weight:700}
+dialog .top button{position:absolute;right:8px;top:4px;width:44px;height:44px;border:0;background:none;color:inherit;font-size:26px}
+dialog .body{padding:18px 20px 24px}dialog h2{font-size:25px;margin:0 0 8px}
+blockquote{margin:6px 0;padding:10px 14px;background:var(--panel);border-radius:6px}
+footer{border-top:3px solid var(--ink);padding-block:18px 40px;font-size:14px}
+@media(max-width:820px){.lead .in,.two,.wide{grid-template-columns:minmax(0,1fr)}.lead .in{padding-block:20px 24px}.path li{clip-path:none;margin:0 0 4px;padding:12px 14px;flex-basis:100%}}
+@media(max-width:600px){.grid .name{position:sticky;left:0;min-width:40vw;max-width:40vw;font-size:14px}.facts th,.facts td{padding-right:12px;font-size:14px}details.part>summary,.partrow{grid-template-columns:20px minmax(0,1fr) max-content;row-gap:5px}details.part>summary>span:nth-of-type(2),.partrow>span:nth-of-type(2){grid-column:2/-1;grid-row:2}.partrow i,details.part>summary i{height:12px}details.part>summary .c,.partrow .c{grid-column:2/-1;grid-row:3;text-align:left}.bar{grid-template-columns:minmax(0,1fr) max-content}.bar .t{grid-column:1/-1;grid-row:2;height:14px}h2{font-size:26px}}
+</style></head><body>
+<header><div class="in"><h1 id="town">Loading the records</h1><p id="scope"></p></div></header>
+<nav aria-label="Sections"><div class="in" id="nav"></div></nav>
+<main id="main"><div class="in"><noscript>This page needs JavaScript to show the records.</noscript></div></main>
+<footer><div class="in" id="foot"></div></footer>
+<dialog id="dlg" aria-labelledby="dlgt"></dialog>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const safeUrl = u => /^https?:\/\//.test(u || '') ? esc(u) : '';
+const VIEWS = [['home', 'Overview'], ['plans', 'What is planned'], ['votes', 'Votes'], ['money', 'Money'], ['homes', 'Homes and taxes'], ['who', 'Who decides'], ['records', 'Records read']];
+const GROUP = {proposed: 'open', 'under review': 'open', approved: 'go', 'under construction': 'go', complete: 'done', denied: 'done', withdrawn: 'done'};
+const POWER = {final: 'Has the final say', advisory: 'Advises only', administrative: 'Carries out decisions'};
+const WORD = {yes: 'Yes', no: 'No', abstain: 'Abstained', absent: 'Absent', recused: 'Recused'};
+let D, by = {}, kind = {};
+const pick = {part: '', home: '', body: '', year: '', path: '', group: '', kind: ''};
+const STAGE = {open: 'Proposed or under review', go: 'Approved or being built', done: 'Finished, denied or withdrawn'};
+
+/* ---------- small helpers ---------- */
+const day = (s, o) => { const [y, m, d] = String(s || '').split('-').map(Number); return y && m && d ? new Date(y, m - 1, d).toLocaleDateString('en-US', o || {month: 'short', day: 'numeric', year: 'numeric'}) : esc(s || 'no date'); };
+const today = () => { const n = new Date(); return [n.getFullYear(), String(n.getMonth() + 1).padStart(2, '0'), String(n.getDate()).padStart(2, '0')].join('-'); };
+const money = n => new Intl.NumberFormat('en-US', {style: 'currency', currency: D.town.currency || 'USD', notation: Math.abs(n) >= 1e5 ? 'compact' : 'standard', maximumFractionDigits: Math.abs(n) >= 1e5 ? 1 : 0}).format(n);
+const nm = id => by[id]?.name || id || '';
+const last = id => nm(id).split(/\s+/).pop();
+const title = x => (kind[x.id] === 'series' && x.title) || x.name || x.title || x.question || (x.category ? `${x.category}, ${x.year}` : kind[x.id] === 'meetings' ? `${nm(x.body)}, ${day(x.date)}` : x.id);
+const go = (id, text, cls = 'link') => `<button type="button" class="${cls}" data-open="${esc(id)}">${esc(text)}</button>`;
+const unit = () => D.town.distance === 'km' ? 'km' : 'mi';
+const tally = d => { const t = {yes: 0, no: 0, abstain: 0}; (d.votes || []).forEach(v => { if (v.vote in t) t[v.vote]++; }); return {...t, ...(d.tally || {})}; };
+// The board to open on: the one whose members' names appear on the most split votes
+const namedSplits = b => D.decisions.filter(d => d.body === b && d.votes?.length && split(d)).length;
+const split = d => { const t = tally(d); return t.no > 0 && t.yes > 0 || (d.votes || []).some(v => v.vote === 'no'); };
+const count = d => { const t = tally(d); return t.yes + t.no ? `${t.yes} to ${t.no}` : d.voteType === 'consent' ? 'consent list' : d.voteType === 'voice' ? 'voice vote' : ''; };
+const statusTag = p => `<span class="st ${GROUP[p.status] || 'open'}"><i></i>${esc(p.status)}</span>`;
+const outTag = d => `<span class="tag ${d.outcome === 'passed' ? 'passed' : d.outcome === 'failed' ? 'failed' : ''}">${esc(d.outcome)}${count(d) ? ' ' + esc(count(d)) : ''}</span>`;
+
+/* ---------- questions the data can answer ---------- */
+const has = (x, text) => { const hay = JSON.stringify(x).toLowerCase(); return text.toLowerCase().split(/\s+/).filter(Boolean).every(w => hay.includes(w)); };
+function find(o = {}) {
+  const c = ['decisions', 'projects', 'meetings', 'people', 'bodies', 'pathways', 'budget', 'series', 'breakdowns'].includes(o.collection) ? o.collection : 'decisions';
+  return D[c].filter(x => (!o.text || has({...x, bodyName: nm(x.body), projectName: nm(x.project)}, String(o.text))) && (!o.body || x.body === o.body || (x.seats || []).some?.(s => s.body === o.body))
+    && (!o.topic || x.topic === o.topic) && (!o.kind || x.kind === o.kind) && (!o.outcome || x.outcome === o.outcome) && (!o.status || x.status === o.status) && (!o.project || x.project === o.project)
+    && (!o.person || (x.votes || []).some(v => v.person === o.person && (!o.vote || v.vote === o.vote))) && (!o.split || split(x)) && (!o.from || (x.date || '') >= o.from) && (!o.to || (x.date || '9') <= o.to));
+}
+function agree(a, b, o = {}) {
+  let same = 0, n = 0; const apart = [];
+  for (const d of find({...o, collection: 'decisions'})) {
+    const v = p => (d.votes || []).find(x => x.person === p)?.vote, x = v(a), y = v(b);
+    if (!['yes', 'no'].includes(x) || !['yes', 'no'].includes(y)) continue;
+    n++; x === y ? same++ : apart.push(d.id);
+  }
+  return {same, votes: n, apart};
+}
+function record(person, o = {}) {
+  const c = {yes: 0, no: 0, abstain: 0, absent: 0, recused: 0}, no = [];
+  for (const d of find({...o, collection: 'decisions', person})) { const v = d.votes.find(x => x.person === person).vote; c[v]++; if (v === 'no') no.push(d.id); }
+  return {...c, votedNoOn: no};
+}
+const members = body => { const s = new Set(); D.decisions.forEach(d => { if (d.body === body) (d.votes || []).forEach(v => s.add(v.person)); }); return [...s].sort((a, b) => last(a).localeCompare(last(b))); };
+const budgetKeys = () => [...new Set(D.budget.map(b => [b.year, b.stage, b.fund || ''].join('|')))].sort().reverse();
+function budget(key, flow) {
+  const [year, stage, fund] = key.split('|');
+  const rows = D.budget.filter(b => String(b.year) === year && b.stage === stage && (b.fund || '') === fund && b.flow === flow);
+  const before = budgetKeys().find(k => { const p = k.split('|'); return +p[0] < +year && p[1] === stage && p[2] === fund; });
+  const old = before ? D.budget.filter(b => String(b.year) === before.split('|')[0] && b.stage === stage && (b.fund || '') === fund && b.flow === flow) : [];
+  const line = r => ({...r, before: old.find(o => o.category === r.category)?.amount});
+  const lines = rows.filter(r => !r.total).sort((a, b) => b.amount - a.amount).map(line), tot = rows.find(r => r.total);
+  return {lines, total: tot ? line(tot) : lines.length ? {amount: lines.reduce((s, r) => s + r.amount, 0)} : null, beforeYear: before?.split('|')[0]};
+}
+const coming = () => [...D.meetings.filter(m => m.status === 'upcoming').map(m => ({date: m.date, id: m.id, name: nm(m.body), what: (m.items || []).join('; '), how: [m.time, m.place, m.comment].filter(Boolean).join('. ')})),
+  ...D.projects.filter(p => p.nextDate && !D.meetings.some(m => m.date === p.nextDate && (m.items || []).length)).map(p => ({date: p.nextDate, id: p.id, name: p.name, what: p.nextStep || ''}))].filter(x => x.date >= today()).sort((a, b) => a.date.localeCompare(b.date));
+const groupOf = p => GROUP[p.status] || 'open';
+const onMap = p => Number.isFinite(p.lat) && Number.isFinite(p.lon);
+// Soonest hearing first, then what is still open, then approved, then closed
+const plans = () => { const order = {open: 0, go: 1, done: 2}, soon = p => p.nextDate >= today() ? p.nextDate : '9';
+  return D.projects.filter(p => (!pick.group || groupOf(p) === pick.group) && (!pick.kind || p.kind === pick.kind))
+    .sort((a, b) => soon(a).localeCompare(soon(b)) || order[groupOf(a)] - order[groupOf(b)] || onMap(b) - onMap(a) || a.name.localeCompare(b.name)); };
+
+/* ---------- figures over time ---------- */
+const bare = (v, u) => u === 'money' ? money(v) : u === 'rate' ? '$' + v.toFixed(2) : u === 'percent' ? v.toFixed(1) + '%' : v.toLocaleString('en-US');
+const change = (a, b) => b && a === b ? 'same' : b ? `${a >= b ? '+' : '−'}${Math.abs((a / b - 1) * 100).toFixed(1)}%` : '';
+const about = topic => D.series.filter(x => (x.topic === topic || x.also === topic) && !x.hidden);
+const span = x => { const a = x.points[0], z = x.points.at(-1), n = +z.year - +a.year; return {a, z, growth: change(z.value, a.value), yearly: n > 0 && a.value > 0 ? ((z.value / a.value) ** (1 / n) - 1) * 100 : null}; };
+const lead = (v, u) => u === 'money' && Math.abs(v) < 1e7 ? full(v, u) : bare(v, u);
+function nowLine(x) {
+  const {a, z} = span(x), prev = x.points.at(-2), pt = x.unit === 'percent', by = (n, o) => pt ? `${Math.abs(n - o).toFixed(1)} points ${n >= o ? 'up' : 'down'}` : n === o ? 'the same as' : `${change(n, o).slice(1)} ${n >= o ? 'up' : 'down'}`;
+  // A quarter is only fair to compare with the same quarter a year before
+  if (/Q/.test(z.year)) { const [y, q] = z.year.split(' '), was = x.points.find(k => k.year === `${y - 1} ${q}`); return `<b>${lead(z.value, x.unit)}</b>${esc(z.year)}${was ? `, ${by(z.value, was.value)} from ${esc(was.year)}` : ''}`; }
+  return `<b>${lead(z.value, x.unit)}</b>${esc(z.year)}${prev ? `, ${by(z.value, prev.value)}${z.value === prev.value ? '' : ' from'} ${esc(prev.year)}` : ''}${x.breaks || !prev ? '' : `, ${by(z.value, a.value)} since ${esc(a.year)}`}`;
+}
+const plot = (id, h, yoy) => `<div class="plot" style="height:${h}px" data-plot="${esc(id)}"${yoy ? ' data-yoy' : ''}></div>`;
+const everyYear = x => `<button type="button" class="link small" data-open="${esc(x.id)}">Every ${/Q/.test(x.points[0].year) ? 'quarter' : 'year'} and its source</button>`;
+const fig = (x, h = 210) => { const w = by[x.with]; return `<figure class="fig"><h3>${esc(title(x))}</h3><p class="now2">${nowLine(x)}</p><p class="small">${esc(x.plain || '')}${x.derived ? ' ' + esc(x.how) : ''}</p>${plot(x.id, h)}
+  ${w ? `<div class="key"><span><i class="swatch"></i>${esc(x.name)}</span><span><i class="swatch b"></i>${esc(w.name)}</span></div>` : ''}${x.breaks ? `<div class="key"><span><i class="swatch ring"></i>${esc(x.points.find(q => q.mark)?.mark || '')} that year</span></div>` : ''}${x.note ? `<p class="small soft">${esc(x.note)}</p>` : ''}${everyYear(x)}</figure>`; };
+function steps(max, n = 4) { const raw = max / n, mag = 10 ** Math.floor(Math.log10(raw)), s = [1, 2, 2.5, 5, 10].find(k => k * mag >= raw) * mag; const out = []; for (let v = 0; v < max + s * .999; v += s) out.push(+v.toPrecision(10)); return out; }
+function drawPlot(el) {
+  const x = by[el.dataset.plot], yoy = 'yoy' in el.dataset, W = el.clientWidth, H = el.clientHeight; if (!x || !W) return;
+  const pts = yoy ? x.points.map((q, i) => ({year: q.year, value: i ? (q.value / x.points[i - 1].value - 1) * 100 : null})) : x.points, w = !yoy && by[x.with], n = pts.length, columns = yoy || x.chart === 'columns';
+  const two = w ? pts.map(q => w.points.find(k => k.year === q.year)?.value) : [], vals = [...pts.map(q => q.value), ...two].filter(Number.isFinite), hi = Math.max(...vals, 0), lo = Math.min(...vals, 0);
+  let ticks = steps(yoy ? Math.max(hi, -lo, 1) : hi, yoy ? 2 : 4); if (yoy) ticks = [...(lo < 0 ? ticks.slice(1, 2).map(v => -v) : []), ...ticks].sort((a, b) => a - b).filter(v => v <= Math.max(hi, 0) + ticks[1] && v >= lo - ticks[1]);
+  const top = Math.max(ticks.at(-1), hi), bot = Math.min(ticks[0], lo), tick = v => yoy ? `${v}%`.replace('-', '−') : x.unit === 'rate' ? '$' + v : x.unit === 'percent' ? v + '%' : bare(v, x.unit).replace('.0', '');
+  const L = Math.max(...ticks.map(v => tick(v).length)) * 7 + 8, R = 6, T = 14, B = yoy ? 6 : 22, X = i => L + (W - L - R) * (i + .5) / n, Y = v => T + (H - T - B) * (top - v) / (top - bot), slot = (W - L - R) / n;
+  let s = ticks.map(v => `<path d="M${L} ${Y(v)}H${W - R}" stroke="${v ? 'var(--line)' : 'var(--soft)'}" stroke-width="1"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${tick(v)}</text>`).join('');
+  const wide = /Q/.test(pts[0].year) ? 58 : 40, every = Math.max(1, Math.ceil(wide / slot));
+  if (!yoy) s += pts.map((q, i) => (n - 1 - i) % every ? '' : `<text x="${i === n - 1 && slot < 34 ? W - R : X(i)}" y="${H - 4}" text-anchor="${i === n - 1 && slot < 34 ? 'end' : 'middle'}">${esc(q.year)}</text>`).join('');
+  if (columns) { const bw = Math.max(3, Math.min(28, slot - Math.max(2, slot * .22))); s += pts.map((q, i) => { if (!Number.isFinite(q.value) || !q.value) return ''; const y0 = Y(0), y1 = Y(q.value), k = Math.min(3, bw / 2, Math.abs(y1 - y0)), d = q.value > 0 ? 1 : -1, l = X(i) - bw / 2;
+    return `<path data-i="${i}" fill="var(--${d < 0 ? 'open' : 'go'})" d="M${l} ${y0}V${y1 + k * d}Q${l} ${y1} ${l + k} ${y1}H${l + bw - k}Q${l + bw} ${y1} ${l + bw} ${y1 + k * d}V${y0}Z"/>`; }).join(''); }
+  else { const path = (list, color, cut) => { let d = '', pen = false; list.forEach((v, i) => { if (!Number.isFinite(v)) { pen = false; return; } d += `${pen && !(cut && pts[i].mark) ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`; pen = true; }); return `<path d="${d}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`; };
+    const dot = (i, v, c, ring) => `<circle cx="${X(i)}" cy="${Y(v)}" r="${ring ? 4.5 : 4}" fill="${ring ? 'var(--bg)' : c}" stroke="${ring ? c : 'var(--bg)'}" stroke-width="${ring ? 2.5 : 2}"/>`;
+    if (w) s += path(two, 'var(--open)') + dot(n - 1, two.at(-1), 'var(--open)');
+    s += path(pts.map(q => q.value), 'var(--go)', x.breaks) + (x.breaks ? pts.map((q, i) => q.mark ? dot(i, q.value, 'var(--go)', true) : '').join('') : '') + dot(n - 1, pts[n - 1].value, 'var(--go)'); }
+  s += `<path class="at" stroke="var(--ink)" stroke-width="1" d=""/><rect class="hit" x="${L}" y="0" width="${W - L}" height="${H}"/>`;
+  const head = `${title(x)}${yoy ? ', change from the year before' : ''}. ${pts[0].year} to ${pts[n - 1].year}. Use the arrow keys to read each year.`;
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" tabindex="0" aria-label="${esc(head)}">${s}</svg>`;
+  const svg = el.firstChild, at = $('.at', svg); let cur = n - 1;
+  const say = i => { cur = i; const q = x.points[i], prev = x.points[i - 1]; at.setAttribute('d', `M${X(i)} ${T}V${H - B}`); let tip = $('#tip'); if (!tip) { tip = document.createElement('div'); tip.id = 'tip'; tip.setAttribute('role', 'status'); document.body.append(tip); } tip.hidden = false;
+    tip.innerHTML = `<b>${esc(q.year)}</b><br>${w ? esc(x.name) + ': ' : ''}${full(q.value, x.unit)}${w && Number.isFinite(two[i]) ? `<br>${esc(w.name)}: ${full(two[i], x.unit)}` : ''}${prev && x.unit !== 'percent' && !(x.breaks && q.mark) && !/Q/.test(q.year) ? `<br>${change(q.value, prev.value)} from ${esc(prev.year)}` : ''}${q.mark ? `<br>${esc(q.mark)}` : ''}${q.note ? `<br>${esc(q.note)}` : ''}`;
+    const r = svg.getBoundingClientRect(), b = tip.getBoundingClientRect(), px = r.left + X(i); tip.style.left = Math.max(6, Math.min(innerWidth - b.width - 6, px + (px > innerWidth / 2 ? -b.width - 12 : 12))) + 'px'; tip.style.top = Math.max(6, r.top + 4) + 'px'; };
+  const hide = () => { at.setAttribute('d', ''); const t = $('#tip'); if (t) t.hidden = true; };
+  svg.onpointermove = svg.onpointerdown = e => say(Math.max(0, Math.min(n - 1, Math.floor((e.clientX - svg.getBoundingClientRect().left - L) / slot))));
+  svg.onpointerleave = svg.onblur = hide; svg.onfocus = () => { if (svg.matches(':focus-visible')) say(cur); };
+  svg.onkeydown = e => { const m = {ArrowLeft: -1, ArrowRight: 1}[e.key]; if (m) { e.preventDefault(); say(Math.max(0, Math.min(n - 1, cur + m))); } if (e.key === 'Escape') hide(); };
+}
+const full = (v, u) => u === 'money' ? (v < 0 ? '−' : '') + '$' + Math.round(Math.abs(v)).toLocaleString('en-US') : bare(v, u);
+function split2(x) { // a budget taken apart, each part opening into its lines
+  const max = Math.max(...x.parts.map(q => q.amount)), later = x.compareYear > x.year;
+  const ch = q => q.compare > 0 && q.amount > 0 ? later ? change(q.compare, q.amount) + ' asked' : change(q.amount, q.compare) : '';
+  const row = q => `<span>${esc(q.label)}</span><span>${q.amount > 0 ? `<i style="width:${q.amount / max * 100}%"></i>` : ''}</span><b>${full(q.amount, 'money')}</b><span class="c">${(q.amount / x.total * 100).toFixed(q.amount / x.total < .01 ? 1 : 0).replace('-', '−')}%${ch(q) ? ', ' + ch(q) : ''}</span>`;
+  return `<h3>${esc(x.name)}, ${esc(x.year)}</h3><p class="now2"><b style="font-size:26px;font-weight:800">${full(x.total, 'money')}</b> ${esc(x.stage)}${x.compareTotal ? `, ${later ? `${change(x.compareTotal, x.total)} ${esc(x.compareLabel.charAt(0).toLowerCase() + x.compareLabel.slice(1))}` : `${change(x.total, x.compareTotal)} from ${esc(x.compareLabel)}`}` : ''}</p><p class="small">${esc(x.plain || '')} The last column is the share of the total${x.compareTotal ? `, then the change ${later ? 'asked for in ' + esc(x.compareYear) : 'from ' + esc(x.compareYear)}` : ''}.</p>
+  ${x.parts.map(q => q.lines?.length ? `<details class="part"><summary>${row(q)}</summary><table class="sub">${q.lines.map(l => `<tr><td>${esc(l.label)}</td><td class="r">${full(l.amount, 'money')}</td></tr>`).join('')}</table></details>` : `<div class="partrow">${row(q)}</div>`).join('')}
+  ${x.related?.length ? `<h3>Paid from other parts of the budget</h3><table class="facts">${x.related.map(q => `<tr><td>${esc(q.label)}, ${esc(q.year)}</td><td class="r"><b>${full(q.amount, 'money')}</b></td></tr>`).join('')}</table>` : ''}${x.relatedNote ? `<p class="small" style="margin-top:8px">${esc(x.relatedNote)}</p>` : ''}${x.note ? `<p class="small soft" style="margin-top:10px">${esc(x.note)}</p>` : ''}<p>${go(x.id, 'Source', 'link small')}</p>`;
+}
+function history() {
+  const all = about('budget'), tot = all.find(x => x.total), groups = all.filter(x => x.group), list = [tot, ...groups].filter(Boolean); if (!list.length) return '';
+  const x = by[pick.part] && list.includes(by[pick.part]) ? by[pick.part] : list[0], a = list[0].points[0].year, z = list[0].points.at(-1).year;
+  const at = (s, y) => s.points.find(q => q.year === y)?.value, share = (s, y) => tot && at(s, y) ? Math.round(at(s, y) / at(tot, y) * 100) + '%' : '';
+  return `<h2 id="j-history">The budget since ${esc(a)}</h2><div class="row"><label>Show<select id="f-part">${list.map(s => `<option value="${esc(s.id)}" ${s === x ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select></label></div>
+  <p class="now2">${nowLine(x).replace('<b>', '<b style="font-size:34px;font-weight:800;margin-right:8px">')}</p><p class="small">${esc(x.plain || '')}</p>${plot(x.id, 240)}<p class="small" style="margin:14px 0 0"><b>Change from the year before</b></p>${plot(x.id, 110, true)}<p>${everyYear(x)}</p>
+  ${groups.length ? `<h3>How each part has grown</h3><div class="scroll"><table class="facts grow"><thead><tr><th></th><th class="r">${esc(a)}</th><th class="r">${esc(z)}</th><th class="r">Growth</th><th class="r">A year, on average</th>${tot ? `<th class="r">Share then and now</th>` : ''}</tr></thead><tbody>${list.map(s => { const g = span(s); return `<tr><td>${s === tot ? `<b>${esc(s.name)}</b>` : esc(s.name)}</td><td class="r">${money(g.a.value)}</td><td class="r">${money(g.z.value)}</td><td class="r"><b>${g.growth}</b></td><td class="r">${g.yearly == null ? '' : g.yearly.toFixed(1) + '%'}</td>${tot ? `<td class="r">${s === tot ? '' : `${share(s, a)} and ${share(s, z)}`}</td>` : ''}</tr>`; }).join('')}</tbody></table></div><p class="small soft">None of these figures are adjusted for inflation, so part of the growth is rising prices.</p>` : ''}`;
+}
+const area = (topic, head) => { const b = D.breakdowns.filter(x => x.topic === topic), l = about(topic); return b.length + l.length ? `<h2 id="j-${topic}">${head}</h2>${b.map(split2).join('')}${l.length ? `<div class="two" style="margin-top:34px">${l.map(x => fig(x)).join('')}</div>` : ''}` : ''; };
+function billFor() {
+  const r = D.series.find(x => x.topic === 'taxes' && x.unit === 'rate'), v = +String(pick.home).replace(/[^\d.]/g, ''), out = $('#homeout'); if (!r || !out) return; const z = r.points.at(-1), p = r.points.at(-2);
+  out.innerHTML = v > 0 ? `<b style="font-size:26px">${full(v * z.value / 1000, 'money')}</b> a year at the ${esc(z.year)} rate of $${z.value.toFixed(2)}${z.mark ? '' : `, ${full(v * (z.value - p.value) / 1000, 'money').replace('−', '')} ${z.value >= p.value ? 'more' : 'less'} than in ${esc(p.year)}`}. Exemptions are not included.` : 'Type an assessed value to see the yearly tax.';
+}
+
+/* ---------- map ---------- */
+function drawMap(el) {
+  const svg = $('svg', el), W = el.clientWidth, H = el.clientHeight; if (!W || !H) return;
+  const list = plans(), pins = list.filter(onMap), marks = D.town.landmarks || [], lines = D.town.lines || [];
+  // The frame is the whole town and stays put when the list is filtered
+  const edge = lines.filter(l => l.kind === 'town' || l.kind === 'boundary').flatMap(l => (l.rings || l.parts || [l.points]).flat()).map(q => ({lat: +q[0], lon: +q[1]}));
+  const all = edge.length ? edge : [...D.projects.filter(onMap), ...marks]; if (!all.length) return;
+  const kx = Math.cos(all[0].lat * Math.PI / 180), perDeg = D.town.distance === 'km' ? 111.32 : 69.17;
+  const x0 = Math.min(...all.map(p => p.lon)), x1 = Math.max(...all.map(p => p.lon)), y0 = Math.min(...all.map(p => p.lat)), y1 = Math.max(...all.map(p => p.lat));
+  const pad = edge.length ? 14 : 38, k = Math.min((W - pad * 2) / Math.max((x1 - x0) * kx, .002), (H - pad * 2 - 20) / Math.max(y1 - y0, .002)), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  const X = p => W / 2 + (p.lon - cx) * kx * k, Y = p => H / 2 - 6 - (p.lat - cy) * k, px = k / perDeg;
+  // A line is points (one stroke), parts (several strokes) or rings (a filled shape)
+  const trace = (pts, end) => 'M' + pts.map(q => X({lon: +q[1]}).toFixed(1) + ' ' + Y({lat: +q[0]}).toFixed(1)).join('L') + end;
+  const LOOK = {town: ['none', 0], water: ['var(--water)', 12], road: ['var(--road)', 4], boundary: ['var(--done)', 1.5], path: ['var(--go)', 1.5]};
+  let s = lines.map(l => { const [color, width] = LOOK[l.kind] || LOOK.road;
+    if (l.rings) return `<path d="${l.rings.map(q => trace(q, 'Z')).join('')}" fill="${l.kind === 'town' ? 'var(--bg)' : color}" fill-rule="evenodd"/>`;
+    return `<path d="${(l.parts || [l.points]).map(q => trace(q, '')).join('')}" fill="none" stroke="${color}" stroke-width="${Math.min(+l.width || width, 14)}" stroke-linejoin="round" stroke-linecap="round" ${l.kind === 'path' ? 'stroke-dasharray="1 4"' : ''}/>`; }).join('');
+  const spots = pins.map(p => ({p, x: X(p), y: Y(p)}));
+  for (let n = 0; n < 40; n++) spots.forEach((a, i) => spots.slice(i + 1).forEach(b => { const dx = b.x - a.x || .5, dy = b.y - a.y || .3, d = Math.hypot(dx, dy); if (d < 27) { const m = (27 - d) / 2 / d; a.x -= dx * m; b.x += dx * m; a.y -= dy * m; b.y += dy * m; } }));
+  const boxes = spots.map(a => [a.x - 14, a.y - 14, a.x + 14, a.y + 14]);
+  const label = (x, y, t, style = '') => { const w = t.length * 7.6; // first free side wins; no free side, no label
+    for (const [dx, dy, an] of [[11, 5, 'start'], [-11, 5, 'end'], [0, -12, 'middle'], [0, 22, 'middle']]) { const l = x + dx - (an === 'end' ? w : an === 'middle' ? w / 2 : 0), q = [l, y + dy - 13, l + w, y + dy + 3];
+      if (q[0] < 4 || q[2] > W - 4 || q[1] < 4 || q[3] > H - 4 || boxes.some(b => q[0] < b[2] && q[2] > b[0] && q[1] < b[3] && q[3] > b[1])) continue; boxes.push(q); return `<text x="${x + dx}" y="${y + dy}" text-anchor="${an}" style="${style}">${esc(t)}</text>`; } return ''; };
+  s += marks.filter(m => X(m) > 0 && X(m) < W && Y(m) > 0 && Y(m) < H).map(m => { boxes.push([X(m) - 6, Y(m) - 6, X(m) + 6, Y(m) + 5]); return `<path d="M${X(m)} ${Y(m) - 6}l6 11h-12z" fill="var(--soft)"/>${label(X(m), Y(m), m.name)}`; }).join('');
+  s += (D.town.lines || []).filter(l => l.name).map(l => { const pts = l.points || l.parts?.[0]; if (!pts) return ''; for (const n of [.5, .8, .2, .65, .35]) { const p = pts[Math.round((pts.length - 1) * n)], t = label(X({lon: p[1]}), Y({lat: p[0]}), l.name, 'fill:var(--soft);font-weight:400'); if (t) return t; } return ''; }).join('');
+  s += (D.town.places || []).map(p => label(X(p), Y(p), p.name, 'fill:var(--soft);font-weight:400;font-style:italic')).join('');
+  s += spots.map(a => { const g = GROUP[a.p.status] || 'open', fill = `var(--${g})`, i = list.indexOf(a.p) + 1;
+    return `<g class="pin" tabindex="0" role="button" data-open="${esc(a.p.id)}" aria-label="${esc(i + ', ' + a.p.name + ', ' + a.p.status)}">` +
+      (g === 'go' ? `<rect class="halo" x="${a.x - 12}" y="${a.y - 12}" width="24" height="24" rx="4" fill="${fill}" stroke="var(--bg)" stroke-width="2"/>` : `<circle class="halo" cx="${a.x}" cy="${a.y}" r="12.5" fill="${g === 'done' ? 'var(--bg)' : fill}" stroke="${g === 'done' ? fill : 'var(--bg)'}" stroke-width="2"/>`) +
+      `<text x="${a.x}" y="${a.y + 5}" style="fill:${g === 'done' ? 'var(--ink)' : g === 'open' ? '#17181c' : '#fff'}">${i}</text></g>`; }).join('');
+  const bar = [.25, .5, 1, 2, 5, 10].find(n => n * px > 50) || 20;
+  s += `<path d="M14 ${H - 14}h${bar * px}" stroke="var(--ink)" stroke-width="3"/><text x="14" y="${H - 21}">${bar} ${unit()}</text>`;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = s;
+}
+const mapHtml = '<div class="map"><svg role="group" aria-label="Map of projects"></svg></div>';
+const keyHtml = `<div class="key">${Object.entries(STAGE).map(([k, n]) => `<span class="${k}"><i></i>${n}</span>`).join('')}</div>`;
+const creditHtml = () => D.town.mapCredit ? `<p class="small soft">${esc(D.town.mapCredit)}</p>` : '';
+
+/* ---------- views ---------- */
+const empty = t => `<p class="soft">${t}</p>`;
+const projectLi = (p, i) => `<li><div style="display:flex;align-items:start"><span class="num">${i + 1}</span>${go(p.id, p.name, 'link big')}</div><div class="small" style="margin-top:4px">${statusTag(p)} &nbsp; ${esc(p.address || 'No single address')}${p.approx ? ' (pin is approximate)' : onMap(p) ? '' : ' (not on the map)'}${p.size ? ' &nbsp; ' + esc(p.size) : ''}</div>${p.nextStep ? `<div class="small"><b>Next:</b> ${esc(p.nextStep)}${p.nextDate ? ', ' + day(p.nextDate) : ''}</div>` : ''}</li>`;
+const decisionLi = d => `<li><div class="small"><span class="date">${day(d.date)}</span> &nbsp; ${esc(nm(d.body))} &nbsp; ${outTag(d)}</div>${go(d.id, d.title, 'link big')}${d.plain ? `<div>${esc(d.plain)}</div>` : ''}</li>`;
+
+// Set by the build script when an earlier edition exists to compare with
+const news = () => D.changes?.items?.length ? `<h2>New since ${day(D.changes.since)}</h2><ul class="list">${D.changes.items.slice(0, 8).map(x => `<li><span class="date">${esc(x.what)}</span> &nbsp; ${go(x.id, title(by[x.id]))}</li>`).join('')}</ul>${D.changes.items.length > 8 ? `<p class="small">And ${D.changes.items.length - 8} more. All of them are under Votes and What is planned.</p>` : ''}` : '';
+const R = {
+  home() {
+    const c = coming(), f = D.town.findings || [], g = D.town.gaps || [];
+    return `<div class="lead"><div class="in"><div class="say"><h2>${esc(D.town.headline || 'What the public record shows')}</h2>${c[0] ? `<p><b>Next: ${day(c[0].date, {weekday: 'long', month: 'long', day: 'numeric'})}, ${esc(c[0].name)}.</b><br>${esc(c[0].what)}</p>` : ''}</div><div>${mapHtml}</div></div></div>
+    <div class="in">${keyHtml}${creditHtml()}<div class="two"><div><h2>What stands out</h2><ul class="list">${f.map(x => `<li><b>${esc(x.text)}</b><div class="chips" style="margin-top:8px">${(x.refs || []).filter(r => by[r]).slice(0, 4).map(r => go(r, title(by[r]).slice(0, 70), 'cite')).join('')}</div></li>`).join('') || '<li>No findings written yet.</li>'}</ul></div>
+    <div>${news()}<h2>Coming up</h2><ul class="list">${c.slice(0, 6).map(x => `<li><span class="date">${day(x.date, {weekday: 'short', month: 'short', day: 'numeric'})}</span> &nbsp; ${go(x.id, x.name)}<div>${esc(x.what)}</div>${x.how ? `<div class="small soft">${esc(x.how)}</div>` : ''}</li>`).join('') || '<li>Nothing dated is ahead in the records read so far.</li>'}</ul>
+    ${g.length ? `<h3>What is missing</h3><ul>${g.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div></div></div>`;
+  },
+  plans() {
+    const list = plans(), kinds = [...new Set(D.projects.map(p => p.kind).filter(Boolean))].sort();
+    const opts = (o, cur) => o.map(([v, n]) => `<option value="${esc(v)}" ${v === cur ? 'selected' : ''}>${esc(n)}</option>`).join('');
+    return `<div class="in"><h2>What is planned across ${esc(D.town.name)}</h2><p>Every project in the records, soonest hearing first. Choose one to see its votes and documents.</p>
+    <div class="row"><label>Stage<select id="f-group">${opts([['', 'All stages'], ...Object.entries(STAGE)], pick.group)}</select></label>
+    <label>Type<select id="f-kind">${opts([['', 'All types'], ...kinds.map(k => [k, k[0].toUpperCase() + k.slice(1)])], pick.kind)}</select></label></div>
+    <div class="wide"><div class="stay">${mapHtml}${keyHtml}${creditHtml()}</div><div><p class="small" role="status">${list.length} of ${D.projects.length} projects</p><ul class="list">${list.map(projectLi).join('') || '<li>No project matches both choices.</li>'}</ul></div></div></div>`;
+  },
+  who() {
+    const w = D.pathways, cur = w.find(x => x.id === pick.path) || w[0];
+    const steps = cur ? `<div class="row"><label>If the question is about<select id="f-path">${w.map(x => `<option value="${esc(x.id)}" ${x === cur ? 'selected' : ''}>${esc(x.question)}</option>`).join('')}</select></label></div>
+      <ol class="path">${cur.steps.map(s => `<li class="${by[s.body]?.power === 'final' ? 'final' : ''}">${go(s.body, nm(s.body), 'link')}<div>${esc(s.does)}</div><div class="small">${esc(POWER[by[s.body]?.power] || '')}</div></li>`).join('')}</ol>${cur.say ? `<p><b>Where to speak up:</b> ${esc(cur.say)}</p>` : ''}${srcs(cur)}` : empty('No decision paths have been recorded.');
+    const order = ['final', 'advisory', 'administrative', undefined];
+    return `<div class="in"><h2>Who decides what</h2>${steps}<div class="two">${order.map(p => { const b = D.bodies.filter(x => x.power === p); return b.length ? `<div><h3>${POWER[p] || 'Role not recorded'}</h3><ul class="list">${b.map(x => `<li>${go(x.id, x.name, 'link big')}${x.role ? `<div>${esc(x.role)}</div>` : ''}<div class="small soft">${[x.kind, x.seats && x.seats + ' seats', x.meets, x.reportsTo && 'reports to ' + nm(x.reportsTo)].filter(Boolean).map(esc).join(' · ')}</div></li>`).join('')}</ul></div>` : ''; }).join('')}</div></div>`;
+  },
+  votes() {
+    const bodies = D.bodies.filter(b => D.decisions.some(d => d.body === b.id)); if (!by[pick.body]) pick.body = [...bodies].sort((a, b) => namedSplits(b.id) - namedSplits(a.id))[0]?.id;
+    const topics = [...new Set(D.decisions.map(d => d.topic).filter(Boolean))].sort();
+    return `<div class="in"><h2>How they voted</h2><div class="row"><label>Board<select id="f-body">${bodies.map(b => `<option value="${esc(b.id)}" ${b.id === pick.body ? 'selected' : ''}>${esc(b.name)}</option>`).join('')}</select></label>
+    <label>Topic<select id="f-topic"><option value="">All topics</option>${topics.map(t => `<option>${esc(t)}</option>`).join('')}</select></label><label>Show<select id="f-split"><option value="1">Split votes</option><option value="">All votes</option></select></label><label class="grow">Search<input id="f-text" type="search" placeholder="Street, name or word"></label></div><div id="voteout"></div></div>`;
+  },
+  money() {
+    const keys = budgetKeys(); if (!keys.length) return `<div class="in"><h2>Where the money goes</h2>${empty('No budget has been read yet.')}</div>`;
+    if (!keys.includes(pick.year)) pick.year = keys.find(k => k.includes('|adopted|')) || keys[0];
+    const part = (flow, head) => { const b = budget(pick.year, flow); if (!b.lines.length) return ''; const max = b.lines[0].amount;
+      const ch = r => r.before === r.amount ? 'same' : r.before ? `${r.amount >= r.before ? '+' : '−'}${Math.abs((r.amount / r.before - 1) * 100).toFixed(1)}%` : '';
+      return `<div><h3>${head}</h3><div class="figs"><div><b>${money(b.total.amount)}</b>${b.total.before ? `${ch(b.total)} from ${esc(b.beforeYear)}` : 'total'}</div></div><div class="bars">${b.lines.map(r => `<div class="bar" title="${esc(r.category + ': ' + r.amount.toLocaleString('en-US'))}"><span>${go(r.id, r.category)}</span><span class="t"><i style="width:${Math.max(0, r.amount / max * 100)}%"></i></span><span class="v">${money(r.amount)}<span>${ch(r)}</span></span></div>`).join('')}</div></div>`; };
+    const jumps = [['now', 'Latest budget'], about('budget').length && ['history', 'Past budgets'], about('schools').length + D.breakdowns.filter(x => x.topic === 'schools').length && ['schools', 'Schools'], about('police').length + D.breakdowns.filter(x => x.topic === 'police').length && ['police', 'Police']].filter(Boolean);
+    const votes = `<h2>Money votes</h2><ul class="list">${D.decisions.filter(d => d.amount || d.kind === 'budget').sort((a, b) => (b.amount || 0) - (a.amount || 0)).slice(0, 12).map(d => decisionLi({...d, plain: [d.amount ? money(d.amount) + '.' : '', d.plain].filter(Boolean).join(' ')})).join('') || '<li>None recorded.</li>'}</ul>`;
+    return `<div class="in">${jumps.length > 1 ? `<div class="chips">${jumps.map(([k, n]) => `<button type="button" class="chip" data-jump="j-${k}">${n}</button>`).join('')}</div>` : ''}${votes}<h2 id="j-now">Where the money goes</h2><div class="row"><label>Budget<select id="f-year">${keys.map(k => { const [y, s, f] = k.split('|'); return `<option value="${esc(k)}" ${k === pick.year ? 'selected' : ''}>${esc([y, s, f && '· ' + f].filter(Boolean).join(' '))}</option>`; }).join('')}</select></label></div>
+    <div class="two">${part('spending', 'Spending')}${part('revenue', 'Income')}</div>
+    ${history()}${area('schools', 'Inside the school budget')}${area('police', 'Inside the police budget')}${area('other', 'Other figures')}</div>`;
+  },
+  homes() {
+    const t = about('taxes'), h = about('homes'), rate = t.find(x => x.unit === 'rate');
+    return `<div class="in">${t.length ? `<h2>Property taxes</h2>${rate ? `<div class="row"><label>Assessed value of a home<input id="f-home" inputmode="numeric" autocomplete="off" value="${esc(pick.home)}" placeholder="750,000"></label></div><p id="homeout" aria-live="polite"></p>` : ''}<div class="two" style="margin-top:28px">${t.map(x => fig(x)).join('')}</div>` : ''}${h.length ? `<h2>Home sales</h2><div class="two" style="margin-top:20px">${h.map(x => fig(x)).join('')}</div>` : ''}</div>`;
+  },
+  records() {
+    const st = {}; D.sources.forEach(s => st[s.status] = (st[s.status] || 0) + 1);
+    const got = (st.read || 0) + (st.motions || 0) + (st.figures || 0) + (st.summarized || 0), names = {read: 'read in full', motions: 'read for every motion and vote, not every word of discussion', figures: 'read for its figures only', summarized: 'read through a summary', fetched: 'downloaded, not read yet', found: 'found, not downloaded', 'needs-ocr': 'scans that need text recognition', failed: 'could not be opened', missing: 'not posted by the town', skipped: 'left out on purpose'};
+    return `<div class="in"><h2>${got} of ${D.sources.length} documents ${st.motions ? 'covered' : 'read'}</h2><p>If something is not here, that does not mean it did not happen. Check the list below.</p><div class="bars">${Object.keys(names).filter(k => st[k]).map(k => `<div class="bar"><span>${names[k]}</span><span class="t"><i style="width:${st[k] / D.sources.length * 100}%"></i></span><span class="v">${st[k]}</span></div>`).join('')}</div>
+    <div class="row"><label class="grow">Find a document<input id="f-src" type="search"></label></div><ul class="list" id="srcout"></ul></div>`;
+  }
+};
+function srcs(x) {
+  return (x.sources || []).map(s => { const r = by[s.id]; if (!r) return ''; const u = safeUrl(r.url), name = esc(r.title || r.id) + (s.page ? `, page ${esc(s.page)}` : '');
+    return `<div class="small" style="margin-top:8px">Source: ${u ? `<a href="${u}${s.page && /\.pdf$/i.test(r.url) ? '#page=' + esc(s.page) : ''}" target="_blank" rel="noopener">${name}</a>` : name}${r.status === 'summarized' ? ' (read through a summary)' : ''}${s.quote ? `<blockquote>${esc(s.quote)}</blockquote>` : ''}</div>`; }).join('');
+}
+function voteOut() {
+  const o = {collection: 'decisions', body: pick.body, topic: $('#f-topic').value, split: $('#f-split').value, text: $('#f-text').value}, list = find(o), ppl = members(pick.body), grid = list.filter(d => d.votes?.length).slice(0, 60);
+  const cell = (d, p) => { const v = d.votes.find(x => x.person === p)?.vote; return `<td class="${v === 'yes' ? 'y' : v === 'no' ? 'n' : 'q'}">${v ? (v === 'yes' ? 'Yes' : v === 'no' ? 'No' : esc(v)) : '–'}</td>`; };
+  const heads = ppl.map(p => `<th scope="col">${go(p, last(p))}</th>`).join('');
+  const all = {body: pick.body, topic: o.topic};
+  $('#voteout').innerHTML = (grid.length ? `<div class="scroll"><table class="grid"><thead><tr><th class="name">${grid.length} ${grid.length === 1 ? 'vote' : 'votes'} by name</th>${heads}</tr></thead><tbody>${grid.map(d => `<tr><th scope="row" class="name">${go(d.id, d.title.length > 80 ? d.title.slice(0, 78) + '…' : d.title)}<div class="small soft">${day(d.date)}, ${esc(d.outcome)}</div></th>${ppl.map(p => cell(d, p)).join('')}</tr>`).join('')}</tbody></table></div>` : empty('No votes by name match. Many boards record only the result.')) +
+    (ppl.length > 1 ? `<h3>How often each pair votes the same way</h3><p class="small soft">Counts every recorded yes or no on this board${o.topic ? ' about ' + esc(o.topic) : ''}, split or not. Few votes make a weak pattern.</p><div class="scroll"><table class="grid"><thead><tr><th class="name"></th>${heads}</tr></thead><tbody>${ppl.map(a => `<tr><th scope="row" class="name">${esc(nm(a))}</th>${ppl.map(b => { if (a === b) return '<td class="q"></td>'; const g = agree(a, b, all); if (!g.votes) return '<td class="q">–</td>'; const r = g.same / g.votes; return `<td title="${g.same} of ${g.votes} votes" style="background:color-mix(in oklab,var(--yes) ${Math.round(r * 100)}%,var(--panel));color:${r > .72 ? '#fff' : 'var(--ink)'}">${Math.round(r * 100)}%<div style="font-size:13px;font-weight:400;line-height:1">of ${g.votes}</div></td>`; }).join('')}</tr>`).join('')}</tbody></table></div>` : '') +
+    `<h3>${list.length} decisions</h3><ul class="list">${list.slice(0, 80).map(decisionLi).join('') || '<li>None match.</li>'}</ul>${list.length > 80 ? empty(`Showing the newest 80 of ${list.length}. Search to narrow it.`) : ''}`;
+}
+function srcOut() { const t = $('#f-src').value, l = D.sources.filter(s => !t || has(s, t)); $('#srcout').innerHTML = l.slice(0, 150).map(s => `<li>${safeUrl(s.url) ? `<a href="${safeUrl(s.url)}" target="_blank" rel="noopener">${esc(s.title || s.id)}</a>` : `<b>${esc(s.title || s.id)}</b>`} <span class="tag ${/read|summ|motions|figures/.test(s.status) ? '' : 'warn'}">${esc(s.status)}</span>${s.note ? `<div class="small soft">${esc(s.note)}</div>` : ''}</li>`).join('') + (l.length > 150 ? `<li>${l.length - 150} more. Search to narrow the list.</li>` : ''); }
+
+/* ---------- one record ---------- */
+function open(id) {
+  const x = by[id], k = kind[id]; if (!x) return; let b = '';
+  const rel = (h, l) => l.length ? `<h3>${h}</h3><ul class="list">${l.slice(0, 30).map(decisionLi).join('')}</ul>` : '';
+  if (k === 'decisions') b = `<p>${outTag(x)} &nbsp; ${day(x.date)}, ${go(x.body, nm(x.body))}</p>${x.plain ? `<p>${esc(x.plain)}</p>` : ''}${x.amount ? `<p><b>${money(x.amount)}</b></p>` : ''}${x.note ? `<p class="small">Note: ${esc(x.note)}</p>` : ''}${x.votes?.length ? `<p>${x.votes.map(v => `${go(v.person, nm(v.person))}: <b>${WORD[v.vote] || esc(v.vote)}</b>`).join('<br>')}</p>` : `<p class="soft">The record does not say who voted which way.</p>`}${by[x.project] ? `<p>Part of ${go(x.project, nm(x.project))}</p>` : ''}`;
+  if (k === 'projects') b = `<p>${statusTag(x)}${x.address ? ' &nbsp; ' + esc(x.address) : ''}</p>${x.plain ? `<p>${esc(x.plain)}</p>` : ''}<p>${[x.size && `<b>Size:</b> ${esc(x.size)}`, x.applicant && `<b>Applicant:</b> ${esc(x.applicant)}`, x.nextStep && `<b>Next:</b> ${esc(x.nextStep)}${x.nextDate ? ', ' + day(x.nextDate) : ''}`].filter(Boolean).join('<br>')}</p>${rel('Every vote on it', D.decisions.filter(d => d.project === id))}`;
+  if (k === 'people') { const r = record(id); b = `<p>${(x.seats || []).map(s => `${esc(s.role || 'Member')}, ${go(s.body, nm(s.body))}${s.until ? `, term to ${esc(s.until)}` : ''}`).join('<br>')}</p><div class="figs"><div><b>${r.yes}</b>yes votes</div><div><b>${r.no}</b>no votes</div><div><b>${r.absent}</b>absences</div></div>${rel('Voted no on', r.votedNoOn.map(i => by[i]))}`; }
+  if (k === 'bodies') b = `<p><b>${esc(POWER[x.power] || '')}</b></p><p>${esc(x.role || '')}</p>${x.decides?.length ? `<p><b>Covers:</b> ${esc(x.decides.join(', '))}</p>` : ''}${x.meets ? `<p><b>Meets:</b> ${esc(x.meets)}</p>` : ''}<p>${D.people.filter(p => (p.seats || []).some(s => s.body === id)).map(p => go(p.id, p.name)).join('<br>')}</p>${rel('Latest decisions', find({body: id}).slice(0, 8))}`;
+  if (k === 'meetings') b = `<p>${day(x.date, {weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'})}${x.time ? ', ' + esc(x.time) : ''}</p>${x.place ? `<p>${esc(x.place)}</p>` : ''}${x.items?.length ? `<ul>${x.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : ''}${x.comment ? `<p><b>To comment:</b> ${esc(x.comment)}</p>` : ''}`;
+  if (k === 'budget') b = `<p><b style="font-size:26px">${money(x.amount)}</b></p><p>${esc([x.year, x.stage, x.flow, x.fund].filter(Boolean).join(', '))}</p>`;
+  if (k === 'series') b = `<p class="now2">${nowLine(x)}</p><p>${esc(x.plain || '')}</p>${x.derived ? `<p>${esc(x.how)}</p>` : ''}${x.note ? `<p>${esc(x.note)}</p>` : ''}<table class="facts"><thead><tr><th>Year</th><th class="r">${esc(by[x.with] ? x.name : 'Figure')}</th><th class="r">Change</th><th>Source</th></tr></thead><tbody>${[...x.points].reverse().map((q, i, l) => { const p = l[i + 1], sc = q.sources || (x.sources || []).map(s => s.id); return `<tr><td><b>${esc(q.year)}</b></td><td class="r">${full(q.value, x.unit)}</td><td class="r">${p && x.unit !== 'percent' && !(x.breaks && q.mark) && !/Q/.test(q.year) ? change(q.value, p.value) : ''}</td><td class="small">${sc.map(i => by[i]).filter(Boolean).map(d => safeUrl(d.url) ? `<a href="${safeUrl(d.url)}" target="_blank" rel="noopener">${esc(d.title)}</a>` : esc(d.title)).join('<br>')}${[q.mark, q.note].filter(Boolean).map(t => `<div class="soft">${esc(t)}</div>`).join('')}</td></tr>`; }).join('')}</tbody></table>${by[x.with] ? `<p>${go(x.with, 'See the same for ' + by[x.with].name)}</p>` : ''}`;
+  if (k === 'breakdowns') b = `<p><b style="font-size:26px">${full(x.total, 'money')}</b> ${esc(x.stage)}, ${esc(x.year)}</p><p>${esc(x.plain || '')}</p><table class="facts">${x.parts.map(q => `<tr><td>${esc(q.label)}</td><td class="r">${full(q.amount, 'money')}</td></tr>`).join('')}</table>${x.note ? `<p class="small">${esc(x.note)}</p>` : ''}`;
+  if (k === 'pathways') b = `<ol>${x.steps.map(s => `<li>${go(s.body, nm(s.body))}: ${esc(s.does)}</li>`).join('')}</ol><p>${esc(x.say || '')}</p>`;
+  if (k === 'sources') b = `<p>${esc(x.note || x.status)}</p>`;
+  const t = k === 'meetings' ? nm(x.body) : title(x), g = $('#dlg');
+  g.innerHTML = `<div class="top">${{decisions: 'Decision', projects: 'Project', people: 'Member', bodies: 'Board', meetings: 'Meeting', budget: 'Budget line', series: 'Figures over time', breakdowns: 'Budget split', pathways: 'How it is decided', sources: 'Document'}[k]}<button type="button" data-close aria-label="Close">×</button></div><div class="body"><h2 id="dlgt">${esc(t)}</h2>${b}${k === 'sources' ? srcs({sources: [{id}]}) : k === 'series' ? '' : srcs(x)}</div>`;
+  if (!g.open) g.showModal(); g.scrollTop = 0;
+}
+
+/* ---------- wiring ---------- */
+let seen = '', maps = new ResizeObserver(l => l.forEach(e => e.target.dataset.plot ? drawPlot(e.target) : drawMap(e.target)));
+function show(v) {
+  const views = VIEWS.filter(x => x[0] !== 'homes' || D.series.some(s => s.topic === 'taxes' || s.topic === 'homes')); v = views.some(x => x[0] === v) ? v : 'home'; maps.disconnect(); if ($('#tip')) $('#tip').hidden = true;
+  $('#nav').innerHTML = views.map(([k, n]) => `<a href="#${k}" ${k === v ? 'aria-current="page"' : ''}>${n}</a>`).join('');
+  $('#main').innerHTML = `<section id="v-${v}">${R[v]()}</section>`; $$('.map,.plot').forEach(m => maps.observe(m)); if (v === 'homes') billFor();
+  if (v === 'votes') voteOut(); if (v === 'records') srcOut();
+  if (v !== seen) scrollTo(0, 0); seen = v;
+  const cur = $('#nav [aria-current]'); $('#nav').scrollLeft = cur.offsetLeft - 60;
+}
+function start(data) {
+  D = data; for (const c of ['bodies', 'people', 'meetings', 'decisions', 'projects', 'budget', 'series', 'breakdowns', 'pathways', 'sources']) (D[c] ||= []).forEach(x => { by[x.id] = x; kind[x.id] = c; });
+  $('#town').textContent = D.town.name + (D.town.state ? ', ' + D.town.state : '');
+  $('#scope').textContent = `${D.town.sample ? 'Sample data for a made-up town. ' : ''}${day(D.town.asOf, {month: 'long', year: 'numeric'})} edition. Public records, ${day(D.town.period.from, {month: 'short', year: 'numeric'})} to ${day(D.town.period.to, {month: 'short', year: 'numeric'})}`;
+  $('#foot').textContent = `${D.town.sample ? D.town.sample + ' ' : ''}Collected ${day(D.town.asOf)}. ${D.town.sample ? '' : `Written with AI from public records. Not made or checked by the government of ${D.town.name}. `}Open the linked document before you rely on a detail.${D.town.contact ? ` Corrections: ${D.town.contact}` : ''}`;
+  addEventListener('hashchange', () => show(location.hash.slice(1)));
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-open],[data-close],[data-jump]');
+    if (e.target === $('#dlg')) return $('#dlg').close();
+    if (!t) return;
+    const s = t.dataset; if (s.jump) { const y = $('#' + s.jump); scrollTo({top: y.getBoundingClientRect().top + scrollY - $('nav').offsetHeight - 14}); } if (s.open) open(s.open); if ('close' in s) $('#dlg').close();
+  });
+  document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('.pin')) { e.preventDefault(); open(e.target.dataset.open); } });
+  document.addEventListener('input', e => { if (e.target.id === 'f-text') voteOut(); if (e.target.id === 'f-src') srcOut(); if (e.target.id === 'f-home') { pick.home = e.target.value; billFor(); } });
+  addEventListener('scroll', () => { if ($('#tip')) $('#tip').hidden = true; }, {passive: true});
+  document.addEventListener('change', e => { const {id, value} = e.target, redo = v => { const y = scrollY; show(v); $('#' + id)?.focus({preventScroll: true}); scrollTo(0, y); };
+    if (id === 'f-group') { pick.group = value; redo('plans'); } if (id === 'f-kind') { pick.kind = value; redo('plans'); }
+    if (id === 'f-path') { pick.path = value; redo('who'); } if (id === 'f-year') { pick.year = value; redo('money'); } if (id === 'f-part') { pick.part = value; redo('money'); }
+    if (id === 'f-body') { pick.body = value; voteOut(); } if (id === 'f-topic' || id === 'f-split') voteOut(); });
+  show(location.hash.slice(1));
+}
+start(JSON.parse($('#data').textContent));
+}
+</script></body></html>

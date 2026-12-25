@@ -1,0 +1,493 @@
+{
+ "date": "2026-11-30",
+ "source": "figures-2026-11-30",
+ "series": [
+  {
+   "id": "s-total",
+   "name": "Whole town budget",
+   "topic": "budget",
+   "unit": "money",
+   "plain": "Adopted budgets, not adjusted for inflation.",
+   "points": [
+    {
+     "year": "2016",
+     "value": 13100000
+    },
+    {
+     "year": "2017",
+     "value": 13400000
+    },
+    {
+     "year": "2018",
+     "value": 13900000
+    },
+    {
+     "year": "2019",
+     "value": 14300000
+    },
+    {
+     "year": "2020",
+     "value": 14800000
+    },
+    {
+     "year": "2021",
+     "value": 15100000
+    },
+    {
+     "year": "2022",
+     "value": 15400000
+    },
+    {
+     "year": "2023",
+     "value": 16200000
+    },
+    {
+     "year": "2024",
+     "value": 16900000
+    },
+    {
+     "year": "2025",
+     "value": 17500000
+    },
+    {
+     "year": "2026",
+     "value": 18250000
+    },
+    {
+     "year": "2027",
+     "value": 19430000
+    }
+   ],
+   "sources": [
+    {
+     "id": "figures-2026-11-30"
+    }
+   ],
+   "chart": "columns",
+   "total": true
+  },
+  {
+   "id": "s-schools",
+   "name": "Schools",
+   "topic": "budget",
+   "unit": "money",
+   "plain": "Adopted budgets, not adjusted for inflation.",
+   "points": [
+    {
+     "year": "2016",
+     "value": 5600000
+    },
+    {
+     "year": "2017",
+     "value": 5800000
+    },
+    {
+     "year": "2018",
+     "value": 6000000
+    },
+    {
+     "year": "2019",
+     "value": 6200000
+    },
+    {
+     "year": "2020",
+     "value": 6450000
+    },
+    {
+     "year": "2021",
+     "value": 6600000
+    },
+    {
+     "year": "2022",
+     "value": 6700000
+    },
+    {
+     "year": "2023",
+     "value": 7000000
+    },
+    {
+     "year": "2024",
+     "value": 7400000
+    },
+    {
+     "year": "2025",
+     "value": 7750000
+    },
+    {
+     "year": "2026",
+     "value": 8100000
+    },
+    {
+     "year": "2027",
+     "value": 8420000
+    }
+   ],
+   "sources": [
+    {
+     "id": "figures-2026-11-30"
+    }
+   ],
+   "chart": "columns",
+   "group": true
+  },
+  {
+   "id": "s-police",
+   "name": "Police",
+   "topic": "budget",
+   "unit": "money",
+   "plain": "Adopted budgets, not adjusted for inflation.",
+   "points": [
+    {
+     "year": "2016",
+     "value": 1800000
+    },
+    {
+     "year": "2017",
+     "value": 1850000
+    },
+    {
+     "year": "2018",
+     "value": 1900000
+    },
+    {
+     "year": "2019",
+     "value": 2000000
+    },
+    {
+     "year": "2020",
+     "value": 2050000
+    },
+    {
+     "year": "2021",
+     "value": 2100000
+    },
+    {
+     "year": "2022",
+     "value": 2200000
+    },
+    {
+     "year": "2023",
+     "value": 2300000
+    },
+    {
+     "year": "2024",
+     "value": 2400000
+    },
+    {
+     "year": "2025",
+     "value": 2500000
+    },
+    {
+     "year": "2026",
+     "value": 2650000
+    },
+    {
+     "year": "2027",
+     "value": 2910000
+    }
+   ],
+   "sources": [
+    {
+     "id": "figures-2026-11-30"
+    }
+   ],
+   "chart": "columns",
+   "group": true
+  },
+  {
+   "id": "s-cost",
+   "name": "Cost per student",
+   "topic": "schools",
+   "unit": "money",
+   "plain": "All school spending divided by the number of students.",
+   "points": [
+    {
+     "year": "2016",
+     "value": 11850
+    },
+    {
+     "year": "2017",
+     "value": 12100
+    },
+    {
+     "year": "2018",
+     "value": 12480
+    },
+    {
+     "year": "2019",
+     "value": 12900
+    },
+    {
+     "year": "2020",
+     "value": 13350
+    },
+    {
+     "year": "2021",
+     "value": 13900
+    },
+    {
+     "year": "2022",
+     "value": 14200
+    },
+    {
+     "year": "2023",
+     "value": 15050
+    },
+    {
+     "year": "2024",
+     "value": 16100
+    },
+    {
+     "year": "2025",
+     "value": 16900
+    },
+    {
+     "year": "2026",
+     "value": 17650
+    }
+   ],
+   "sources": [
+    {
+     "id": "figures-2026-11-30"
+    }
+   ],
+   "chart": "line"
+  },
+  {
+   "id": "s-rate",
+   "name": "Property tax rate",
+   "topic": "taxes",
+   "unit": "rate",
+   "plain": "Dollars of tax for each $1,000 of assessed value. When property values are reset upward, the rate drops.",
+   "points": [
+    {
+     "year": "2016",
+     "value": 17.1
+    },
+    {
+     "year": "2017",
+     "value": 17.45
+    },
+    {
+     "year": "2018",
+     "value": 14.9,
+     "mark": "Property values were reset"
+    },
+    {
+     "year": "2019",
+     "value": 15.2
+    },
+    {
+     "year": "2020",
+     "value": 15.65
+    },
+    {
+     "year": "2021",
+     "value": 13.8,
+     "mark": "Property values were reset"
+    },
+    {
+     "year": "2022",
+     "value": 14.05
+    },
+    {
+     "year": "2023",
+     "value": 14.6
+    },
+    {
+     "year": "2024",
+     "value": 11.95,
+     "mark": "Property values were reset"
+    },
+    {
+     "year": "2025",
+     "value": 12.4
+    },
+    {
+     "year": "2026",
+     "value": 12.85
+    },
+    {
+     "year": "2027",
+     "value": 13.3
+    }
+   ],
+   "sources": [
+    {
+     "id": "figures-2026-11-30"
+    }
+   ],
+   "chart": "line",
+   "breaks": true
+  },
+  {
+   "id": "s-price",
+   "name": "Median sale price of a home",
+   "topic": "homes",
+   "unit": "money",
+   "plain": "Half sold for more and half for less.",
+   "points": [
+    {
+     "year": "2016",
+     "value": 214000
+    },
+    {
+     "year": "2017",
+     "value": 221000
+    },
+    {
+     "year": "2018",
+     "value": 239000
+    },
+    {
+     "year": "2019",
+     "value": 252000
+    },
+    {
+     "year": "2020",
+     "value": 268000
+    },
+    {
+     "year": "2021",
+     "value": 301000
+    },
+    {
+     "year": "2022",
+     "value": 349000
+    },
+    {
+     "year": "2023",
+     "value": 362000
+    },
+    {
+     "year": "2024",
+     "value": 381000
+    },
+    {
+     "year": "2025",
+     "value": 402000
+    },
+    {
+     "year": "2026",
+     "value": 411000
+    }
+   ],
+   "sources": [
+    {
+     "id": "figures-2026-11-30"
+    }
+   ],
+   "chart": "line"
+  },
+  {
+   "id": "s-sales",
+   "name": "Homes sold",
+   "topic": "homes",
+   "unit": "count",
+   "plain": "Homes sold each year.",
+   "points": [
+    {
+     "year": "2016",
+     "value": 88
+    },
+    {
+     "year": "2017",
+     "value": 92
+    },
+    {
+     "year": "2018",
+     "value": 95
+    },
+    {
+     "year": "2019",
+     "value": 90
+    },
+    {
+     "year": "2020",
+     "value": 97
+    },
+    {
+     "year": "2021",
+     "value": 104
+    },
+    {
+     "year": "2022",
+     "value": 83
+    },
+    {
+     "year": "2023",
+     "value": 66
+    },
+    {
+     "year": "2024",
+     "value": 61
+    },
+    {
+     "year": "2025",
+     "value": 70
+    },
+    {
+     "year": "2026",
+     "value": 74
+    }
+   ],
+   "sources": [
+    {
+     "id": "figures-2026-11-30"
+    }
+   ],
+   "chart": "columns"
+  }
+ ],
+ "breakdowns": [
+  {
+   "id": "k-police-2027",
+   "name": "What the police budget pays for",
+   "topic": "police",
+   "year": "2027",
+   "stage": "adopted",
+   "total": 2910000,
+   "compareYear": "2026",
+   "compareLabel": "2026",
+   "compareTotal": 2650000,
+   "plain": "Open a row to see what is inside.",
+   "parts": [
+    {
+     "label": "Pay",
+     "amount": 2010000,
+     "compare": 1840000,
+     "lines": [
+      {
+       "label": "Regular pay",
+       "amount": 1755000
+      },
+      {
+       "label": "Overtime",
+       "amount": 255000
+      }
+     ]
+    },
+    {
+     "label": "Benefits",
+     "amount": 540000,
+     "compare": 500000
+    },
+    {
+     "label": "Cars and fuel",
+     "amount": 170000,
+     "compare": 155000
+    },
+    {
+     "label": "Training and equipment",
+     "amount": 190000,
+     "compare": 155000
+    }
+   ],
+   "sources": [
+    {
+     "id": "figures-2026-11-30"
+    }
+   ]
+  }
+ ]
+}

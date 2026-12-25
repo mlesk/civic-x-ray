@@ -1,0 +1,40 @@
+# civic-x-ray
+
+A Claude skill that turns a town's public records into a website residents can explore: what is planned and where, who decides it, how members voted, where the money goes, and how budgets, taxes and home prices have changed.
+
+It finds the minutes, agendas, budgets and zoning cases, records each fact with its source, checks quotes and figures against the documents, and builds one HTML file that runs on any static host.
+
+## What is here
+
+| Folder | What it holds |
+| --- | --- |
+| `skill/civic-xray/` | The skill: instructions in `SKILL.md`, reference notes, the page template and two Python scripts |
+| `sample-town/` | A finished run for Alder Falls, a made-up town. Open `sample-town/site/index.html` to see the result |
+
+Results for real towns live in repositories of their own, such as `x-ray-ri-barrington`.
+
+## Install the skill
+
+For Claude Code, copy the folder into your skills:
+
+```
+cp -r skill/civic-xray ~/.claude/skills/
+```
+
+For the Claude apps, zip `skill/civic-xray` and upload it where you manage your skills.
+
+## Make a site for a town
+
+Ask Claude: "Make a Civic X-ray of Milltown, Ohio." The skill does the research and builds the page. To put the result in a repository:
+
+```
+python3 skill/civic-xray/scripts/xray.py export WORK_FOLDER ../x-ray-oh-milltown
+```
+
+The export holds the page and the structured records. It leaves out the downloaded documents, because minutes contain the names and addresses of residents who only spoke at a meeting.
+
+## Needs
+
+Python 3 and no extra packages. `pdftotext` or `pypdf` reads PDFs, and `tesseract` reads scans.
+
+The page uses the Overpass font, under the license in `skill/civic-xray/assets/OFL.txt`.

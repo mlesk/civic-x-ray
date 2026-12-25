@@ -1,0 +1,85 @@
+{
+ "date": "2025-10-28",
+ "meetings": [
+  {
+   "id": "m-council-2025-10-28",
+   "body": "council",
+   "date": "2025-10-28",
+   "status": "held",
+   "sources": [
+    {
+     "id": "minutes-council-2025-10-28"
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "id": "d-minutes-council-2025-10-28",
+   "date": "2025-10-28",
+   "body": "council",
+   "title": "Buy two acres beside Riverside Park",
+   "plain": "Adds land for a playground and a boat ramp.",
+   "kind": "resolution",
+   "topic": "parks",
+   "outcome": "passed",
+   "voteType": "rollcall",
+   "votes": [
+    {
+     "person": "r-okafor",
+     "vote": "yes"
+    },
+    {
+     "person": "l-brandt",
+     "vote": "yes"
+    },
+    {
+     "person": "t-ruiz",
+     "vote": "yes"
+    },
+    {
+     "person": "p-hale",
+     "vote": "yes"
+    },
+    {
+     "person": "d-whitcomb",
+     "vote": "yes"
+    }
+   ],
+   "tally": {
+    "yes": 5,
+    "no": 0
+   },
+   "sources": [
+    {
+     "id": "minutes-council-2025-10-28",
+     "page": 1,
+     "quote": "Motion to buy two acres beside Riverside Park: carried 5-0."
+    }
+   ],
+   "project": "p-park",
+   "amount": 380000
+  }
+ ],
+ "projects": [
+  {
+   "id": "p-park",
+   "name": "Riverside Park expansion",
+   "kind": "park",
+   "status": "approved",
+   "plain": "Adds two acres, a playground and a boat ramp.",
+   "address": "Riverside Park",
+   "lat": 42.4996,
+   "lon": -73.2065,
+   "size": "2 acres",
+   "applicant": "Town of Alder Falls",
+   "nextStep": "Playground order",
+   "nextDate": "2027-03-09",
+   "sources": [
+    {
+     "id": "minutes-council-2025-10-28"
+    }
+   ]
+  }
+ ]
+}

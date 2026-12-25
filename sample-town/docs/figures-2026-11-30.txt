@@ -1,0 +1,88 @@
+Whole town budget 2016: 13,100,000
+Whole town budget 2017: 13,400,000
+Whole town budget 2018: 13,900,000
+Whole town budget 2019: 14,300,000
+Whole town budget 2020: 14,800,000
+Whole town budget 2021: 15,100,000
+Whole town budget 2022: 15,400,000
+Whole town budget 2023: 16,200,000
+Whole town budget 2024: 16,900,000
+Whole town budget 2025: 17,500,000
+Whole town budget 2026: 18,250,000
+Whole town budget 2027: 19,430,000
+Schools 2016: 5,600,000
+Schools 2017: 5,800,000
+Schools 2018: 6,000,000
+Schools 2019: 6,200,000
+Schools 2020: 6,450,000
+Schools 2021: 6,600,000
+Schools 2022: 6,700,000
+Schools 2023: 7,000,000
+Schools 2024: 7,400,000
+Schools 2025: 7,750,000
+Schools 2026: 8,100,000
+Schools 2027: 8,420,000
+Police 2016: 1,800,000
+Police 2017: 1,850,000
+Police 2018: 1,900,000
+Police 2019: 2,000,000
+Police 2020: 2,050,000
+Police 2021: 2,100,000
+Police 2022: 2,200,000
+Police 2023: 2,300,000
+Police 2024: 2,400,000
+Police 2025: 2,500,000
+Police 2026: 2,650,000
+Police 2027: 2,910,000
+Cost per student 2016: 11,850
+Cost per student 2017: 12,100
+Cost per student 2018: 12,480
+Cost per student 2019: 12,900
+Cost per student 2020: 13,350
+Cost per student 2021: 13,900
+Cost per student 2022: 14,200
+Cost per student 2023: 15,050
+Cost per student 2024: 16,100
+Cost per student 2025: 16,900
+Cost per student 2026: 17,650
+Property tax rate 2016: 17.1
+Property tax rate 2017: 17.45
+Property tax rate 2018: 14.9
+Property tax rate 2019: 15.2
+Property tax rate 2020: 15.65
+Property tax rate 2021: 13.8
+Property tax rate 2022: 14.05
+Property tax rate 2023: 14.6
+Property tax rate 2024: 11.95
+Property tax rate 2025: 12.4
+Property tax rate 2026: 12.85
+Property tax rate 2027: 13.3
+Median sale price of a home 2016: 214,000
+Median sale price of a home 2017: 221,000
+Median sale price of a home 2018: 239,000
+Median sale price of a home 2019: 252,000
+Median sale price of a home 2020: 268,000
+Median sale price of a home 2021: 301,000
+Median sale price of a home 2022: 349,000
+Median sale price of a home 2023: 362,000
+Median sale price of a home 2024: 381,000
+Median sale price of a home 2025: 402,000
+Median sale price of a home 2026: 411,000
+Homes sold 2016: 88
+Homes sold 2017: 92
+Homes sold 2018: 95
+Homes sold 2019: 90
+Homes sold 2020: 97
+Homes sold 2021: 104
+Homes sold 2022: 83
+Homes sold 2023: 66
+Homes sold 2024: 61
+Homes sold 2025: 70
+Homes sold 2026: 74
+Pay 2,010,000
+Benefits 540,000
+Cars and fuel 170,000
+Training and equipment 190,000
+Regular pay 1,755,000
+Overtime 255,000
+17.10 17.45 14.90 15.20 15.65 13.80 14.05 14.60 11.95 12.40 12.85 13.30

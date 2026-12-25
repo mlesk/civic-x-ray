@@ -1,0 +1,233 @@
+[
+ {
+  "id": "code-2025-01-01",
+  "status": "read",
+  "title": "Town charter and zoning code (sample)",
+  "type": "code",
+  "date": "2025-01-01",
+  "file": "docs/code-2025-01-01.txt",
+  "pages": 1
+ },
+ {
+  "id": "minutes-council-2025-02-11",
+  "status": "read",
+  "title": "Town Council minutes, 2025-02-11 (sample) Award the Elm Street",
+  "type": "minutes",
+  "body": "council",
+  "date": "2025-02-11",
+  "file": "docs/minutes-council-2025-02-11.txt",
+  "pages": 1
+ },
+ {
+  "id": "minutes-planning-board-2025-03-03",
+  "status": "read",
+  "title": "Planning Board minutes, 2025-03-03 (sample) Recommend a special ",
+  "type": "minutes",
+  "body": "planning-board",
+  "date": "2025-03-03",
+  "file": "docs/minutes-planning-board-2025-03-03.txt",
+  "pages": 1
+ },
+ {
+  "id": "minutes-council-2025-03-25",
+  "status": "read",
+  "title": "Town Council minutes, 2025-03-25 (sample) Grant a special perm",
+  "type": "minutes",
+  "body": "council",
+  "date": "2025-03-25",
+  "file": "docs/minutes-council-2025-03-25.txt",
+  "pages": 1
+ },
+ {
+  "id": "minutes-council-2025-04-22",
+  "status": "read",
+  "title": "Town Council minutes, 2025-04-22 (sample) Approve heat pumps a",
+  "type": "minutes",
+  "body": "council",
+  "date": "2025-04-22",
+  "file": "docs/minutes-council-2025-04-22.txt",
+  "pages": 1
+ },
+ {
+  "id": "minutes-council-2025-06-24",
+  "status": "read",
+  "title": "Town Council minutes, 2025-06-24 (sample) Adopt the fiscal 202",
+  "type": "minutes",
+  "body": "council",
+  "date": "2025-06-24",
+  "file": "docs/minutes-council-2025-06-24.txt",
+  "pages": 1
+ },
+ {
+  "id": "minutes-council-2025-07-22",
+  "status": "read",
+  "title": "Town Council minutes, 2025-07-22 (sample) Allow accessory apar",
+  "type": "minutes",
+  "body": "council",
+  "date": "2025-07-22",
+  "file": "docs/minutes-council-2025-07-22.txt",
+  "pages": 1
+ },
+ {
+  "id": "minutes-zoning-board-2025-09-16",
+  "status": "read",
+  "title": "Zoning Board of Appeals minutes, 2025-09-16 (sample) Grant a side-yard va",
+  "type": "minutes",
+  "body": "zoning-board",
+  "date": "2025-09-16",
+  "file": "docs/minutes-zoning-board-2025-09-16.txt",
+  "pages": 1
+ },
+ {
+  "id": "minutes-council-2025-10-28",
+  "status": "read",
+  "title": "Town Council minutes, 2025-10-28 (sample) Buy two acres beside",
+  "type": "minutes",
+  "body": "council",
+  "date": "2025-10-28",
+  "file": "docs/minutes-council-2025-10-28.txt",
+  "pages": 1
+ },
+ {
+  "id": "minutes-council-2026-01-27",
+  "status": "read",
+  "title": "Town Council minutes, 2026-01-27 (sample) Replace the River Ro",
+  "type": "minutes",
+  "body": "council",
+  "date": "2026-01-27",
+  "file": "docs/minutes-council-2026-01-27.txt",
+  "pages": 1
+ },
+ {
+  "id": "minutes-planning-board-2026-03-02",
+  "status": "read",
+  "title": "Planning Board minutes, 2026-03-02 (sample) Recommend rezoning 4",
+  "type": "minutes",
+  "body": "planning-board",
+  "date": "2026-03-02",
+  "file": "docs/minutes-planning-board-2026-03-02.txt",
+  "pages": 1
+ },
+ {
+  "id": "minutes-council-2026-04-14",
+  "status": "read",
+  "title": "Town Council minutes, 2026-04-14 (sample) Rezone 40 Mill Stree",
+  "type": "minutes",
+  "body": "council",
+  "date": "2026-04-14",
+  "file": "docs/minutes-council-2026-04-14.txt",
+  "pages": 1
+ },
+ {
+  "id": "minutes-council-2026-05-12",
+  "status": "read",
+  "title": "Town Council minutes, 2026-05-12 (sample) Require one affordab",
+  "type": "minutes",
+  "body": "council",
+  "date": "2026-05-12",
+  "file": "docs/minutes-council-2026-05-12.txt",
+  "pages": 1
+ },
+ {
+  "id": "minutes-council-2026-06-23",
+  "status": "read",
+  "title": "Town Council minutes, 2026-06-23 (sample) Cut $250,000 from ro",
+  "type": "minutes",
+  "body": "council",
+  "date": "2026-06-23",
+  "file": "docs/minutes-council-2026-06-23.txt",
+  "pages": 1
+ },
+ {
+  "id": "minutes-council-2026-06-23-2",
+  "status": "read",
+  "title": "Town Council minutes, 2026-06-23 (sample) Adopt the fiscal 202",
+  "type": "minutes",
+  "body": "council",
+  "date": "2026-06-23",
+  "file": "docs/minutes-council-2026-06-23-2.txt",
+  "pages": 1
+ },
+ {
+  "id": "minutes-planning-board-2026-09-07",
+  "status": "read",
+  "title": "Planning Board minutes, 2026-09-07 (sample) Recommend four-story",
+  "type": "minutes",
+  "body": "planning-board",
+  "date": "2026-09-07",
+  "file": "docs/minutes-planning-board-2026-09-07.txt",
+  "pages": 1
+ },
+ {
+  "id": "minutes-council-2026-10-13",
+  "status": "read",
+  "title": "Town Council minutes, 2026-10-13 (sample) Require a traffic st",
+  "type": "minutes",
+  "body": "council",
+  "date": "2026-10-13",
+  "file": "docs/minutes-council-2026-10-13.txt",
+  "pages": 1
+ },
+ {
+  "id": "minutes-council-2026-11-10",
+  "status": "read",
+  "title": "Town Council minutes, 2026-11-10 (sample) Buy two police vehic",
+  "type": "minutes",
+  "body": "council",
+  "date": "2026-11-10",
+  "file": "docs/minutes-council-2026-11-10.txt",
+  "pages": 1
+ },
+ {
+  "id": "budget-2025-06-30",
+  "status": "read",
+  "title": "Adopted budget, fiscal 2026 (sample)",
+  "type": "budget",
+  "date": "2025-06-30",
+  "file": "docs/budget-2025-06-30.txt",
+  "pages": 1
+ },
+ {
+  "id": "budget-2026-06-30",
+  "status": "read",
+  "title": "Adopted budget, fiscal 2027 (sample)",
+  "type": "budget",
+  "date": "2026-06-30",
+  "file": "docs/budget-2026-06-30.txt",
+  "pages": 1
+ },
+ {
+  "id": "agenda-2026-12-20",
+  "status": "read",
+  "title": "Meeting calendar, January 2027 (sample)",
+  "type": "agenda",
+  "date": "2026-12-20",
+  "file": "docs/agenda-2026-12-20.txt",
+  "pages": 1
+ },
+ {
+  "id": "minutes-town-council-minutes-august-2025-sample",
+  "status": "missing",
+  "url": "https://example.com/0.32383276483316237",
+  "title": "Town Council minutes, August 2025 (sample)",
+  "type": "minutes",
+  "note": "Not posted by the town"
+ },
+ {
+  "id": "minutes-zoning-board-minutes-march-2026-sample",
+  "status": "missing",
+  "url": "https://example.com/0.15084917392450192",
+  "title": "Zoning Board minutes, March 2026 (sample)",
+  "type": "minutes",
+  "note": "Not posted by the town"
+ },
+ {
+  "id": "figures-2026-11-30",
+  "status": "figures",
+  "title": "Yearly figures (sample)",
+  "type": "statistics",
+  "date": "2026-11-30",
+  "file": "docs/figures-2026-11-30.txt",
+  "pages": 1
+ }
+]
