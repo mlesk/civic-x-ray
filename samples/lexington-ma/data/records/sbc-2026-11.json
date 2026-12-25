@@ -1,0 +1,46 @@
+{
+ "date": "2026-11-02",
+ "source": "sbc-2026-11",
+ "people": [
+  {
+   "id": "k-lenihan",
+   "name": "Kathleen Lenihan",
+   "seats": [
+    {
+     "body": "sbc",
+     "role": "Chair"
+    }
+   ],
+   "sources": [
+    {
+     "id": "sbc-2026-11",
+     "page": 3
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "id": "d-2025-12-08-lhs",
+   "date": "2025-12-08",
+   "body": "voters",
+   "title": "Raise taxes above the usual limit for the new high school",
+   "plain": "About 62% said yes. Payments on the borrowing are added to tax bills until it is paid off, in about 33 years.",
+   "kind": "budget",
+   "topic": "schools",
+   "outcome": "passed",
+   "voteType": "unknown",
+   "project": "p-lhs",
+   "sources": [
+    {
+     "id": "sbc-2026-11",
+     "quote": "On December 8, 2025, approximately 62% of voters approved the debt exclusion for the $659.7 million project",
+     "page": 1
+    },
+    {
+     "id": "ac-2025-stm2"
+    }
+   ]
+  }
+ ]
+}

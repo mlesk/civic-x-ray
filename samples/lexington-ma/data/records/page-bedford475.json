@@ -1,0 +1,24 @@
+{
+ "date": "2026-04-16",
+ "source": "page-bedford475",
+ "decisions": [
+  {
+   "id": "d-2026-04-16-bedford475",
+   "date": "2026-04-16",
+   "body": "planning-board",
+   "title": "Approve 150 homes at 475 Bedford Street",
+   "plain": "Three buildings with 50 homes each. The page says the vote was unanimous.",
+   "kind": "zoning",
+   "topic": "housing",
+   "outcome": "passed",
+   "voteType": "unknown",
+   "project": "p-bedford475",
+   "sources": [
+    {
+     "id": "page-bedford475",
+     "quote": "The Planning Board voted unanimously to close the public hearing and approve the application on April 16, 2026"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "date": "2025-10-27",
+ "source": "ac-2025-stm2",
+ "decisions": [
+  {
+   "id": "d-2025-10-27-lhs",
+   "date": "2025-10-27",
+   "body": "appropriation",
+   "title": "Advice: pay for the new high school",
+   "plain": "",
+   "kind": "other",
+   "topic": "schools",
+   "outcome": "recommended",
+   "voteType": "tally",
+   "tally": {
+    "yes": 9,
+    "no": 0
+   },
+   "sources": [
+    {
+     "id": "ac-2025-stm2",
+     "quote": "$647,921,834 Debt Approve (9-0)"
+    }
+   ],
+   "project": "p-lhs"
+  }
+ ]
+}

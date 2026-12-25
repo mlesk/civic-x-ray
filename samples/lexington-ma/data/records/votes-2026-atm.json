@@ -1,0 +1,1334 @@
+{
+ "date": "2026-05-04",
+ "source": "votes-2026-atm",
+ "decisions": [
+  {
+   "id": "d-2026-04-06-a10c",
+   "date": "2026-04-06",
+   "body": "town-meeting",
+   "file": "Article 10c",
+   "title": "Add money to the Affordable Housing Trust, 2026",
+   "plain": "For 40 affordable homes on Lowell Street, lower prices in new buildings, and accessory apartments.",
+   "kind": "budget",
+   "topic": "housing",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 170,
+    "no": 4,
+    "abstain": 2
+   },
+   "sources": [
+    {
+     "id": "votes-2026-atm",
+     "quote": "4-6-2026 Adopted 170-4-2"
+    },
+    {
+     "id": "evotes-2026-04-06"
+    },
+    {
+     "id": "sb-2026-art10"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ],
+   "amount": 3200000,
+   "project": "p-lowell"
+  },
+  {
+   "id": "d-2026-04-06-a10d",
+   "date": "2026-04-06",
+   "body": "town-meeting",
+   "file": "Article 10d",
+   "title": "Repair 23 LexHAB affordable homes",
+   "plain": "For roofs, doors and paint, and help for the lowest-income tenants.",
+   "kind": "budget",
+   "topic": "housing",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 171,
+    "no": 0,
+    "abstain": 2
+   },
+   "sources": [
+    {
+     "id": "votes-2026-atm",
+     "quote": "4-6-2026 Adopted 171-0-2"
+    },
+    {
+     "id": "evotes-2026-04-06"
+    },
+    {
+     "id": "sb-2026-art10"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ],
+   "amount": 395355
+  },
+  {
+   "id": "d-2026-04-06-a10e",
+   "date": "2026-04-06",
+   "body": "town-meeting",
+   "file": "Article 10e",
+   "title": "Build two grass fields at Harrington",
+   "plain": "For two full-size fields at 146 Maple Street.",
+   "kind": "budget",
+   "topic": "parks",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 160,
+    "no": 4,
+    "abstain": 4
+   },
+   "sources": [
+    {
+     "id": "votes-2026-atm",
+     "quote": "4-6-2026 Adopted 160-4-4"
+    },
+    {
+     "id": "evotes-2026-04-06"
+    },
+    {
+     "id": "sb-2026-art10"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ],
+   "amount": 2630000,
+   "project": "p-harrington"
+  },
+  {
+   "id": "d-2026-04-06-a12b",
+   "date": "2026-04-06",
+   "body": "town-meeting",
+   "file": "Article 12b",
+   "title": "Design a bike and walking route to the new high school",
+   "plain": "From the Minuteman Bikeway to the school.",
+   "kind": "budget",
+   "topic": "roads",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 152,
+    "no": 17,
+    "abstain": 5
+   },
+   "sources": [
+    {
+     "id": "votes-2026-atm",
+     "quote": "4-6-2026 Adopted 152-17-5"
+    },
+    {
+     "id": "evotes-2026-04-06"
+    },
+    {
+     "id": "sb-2026-art12"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ]
+  },
+  {
+   "id": "d-2026-04-08-a12c",
+   "date": "2026-04-08",
+   "body": "town-meeting",
+   "file": "Article 12c",
+   "title": "Small bike and walking safety projects",
+   "plain": "For the fixes ranked first in the town's bicycle and pedestrian plan.",
+   "kind": "budget",
+   "topic": "roads",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 158,
+    "no": 6,
+    "abstain": 2
+   },
+   "sources": [
+    {
+     "id": "votes-2026-atm",
+     "quote": "4-8-2026 Adopted 158-6-2"
+    },
+    {
+     "id": "evotes-2026-04-08"
+    },
+    {
+     "id": "sb-2026-art12"
+    }
+   ],
+   "votes": [
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ],
+   "amount": 100000
+  },
+  {
+   "id": "d-2026-04-08-a12d",
+   "date": "2026-04-08",
+   "body": "town-meeting",
+   "file": "Article 12d",
+   "title": "Buy a fire ladder truck",
+   "plain": "Delivery can take up to four years.",
+   "kind": "budget",
+   "topic": "safety",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 159,
+    "no": 1,
+    "abstain": 2
+   },
+   "sources": [
+    {
+     "id": "votes-2026-atm",
+     "quote": "4-8-2026 Adopted 159-1-2"
+    },
+    {
+     "id": "evotes-2026-04-08"
+    },
+    {
+     "id": "sb-2026-art12"
+    }
+   ],
+   "votes": [
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ],
+   "amount": 2500000
+  },
+  {
+   "id": "d-2026-04-08-a12k",
+   "date": "2026-04-08",
+   "body": "town-meeting",
+   "file": "Article 12k",
+   "title": "Study sidewalks on Burlington and North streets",
+   "plain": "To compare the options before design.",
+   "kind": "budget",
+   "topic": "roads",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 157,
+    "no": 4,
+    "abstain": 4
+   },
+   "sources": [
+    {
+     "id": "votes-2026-atm",
+     "quote": "4-8-2026 Adopted 157-4-4"
+    },
+    {
+     "id": "evotes-2026-04-08"
+    },
+    {
+     "id": "sb-2026-art12"
+    }
+   ],
+   "votes": [
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ],
+   "amount": 60000
+  },
+  {
+   "id": "d-2026-04-08-a25",
+   "date": "2026-04-08",
+   "body": "town-meeting",
+   "file": "Article 25",
+   "title": "Ask the state to allow a fee on large new houses",
+   "plain": "Builders who replace a small house with a bigger one would pay into affordable housing. The state legislature has to agree first. The Select Board opposed it, 2 to 3.",
+   "kind": "resolution",
+   "topic": "housing",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 94,
+    "no": 66,
+    "abstain": 8
+   },
+   "sources": [
+    {
+     "id": "votes-2026-atm",
+     "quote": "4-8-2026 Adopted 94-66-8"
+    },
+    {
+     "id": "evotes-2026-04-08"
+    },
+    {
+     "id": "sb-2026-art25"
+    },
+    {
+     "id": "ac-2026-atm"
+    }
+   ],
+   "votes": [
+    {
+     "person": "v-kumar",
+     "vote": "no"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "no"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ]
+  },
+  {
+   "id": "d-2026-04-08-a28",
+   "date": "2026-04-08",
+   "body": "town-meeting",
+   "file": "Article 28",
+   "title": "Ask for speed humps on Walnut Street",
+   "plain": "A citizen petition after several crashes.",
+   "kind": "resolution",
+   "topic": "roads",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 151,
+    "no": 16,
+    "abstain": 3
+   },
+   "sources": [
+    {
+     "id": "votes-2026-atm",
+     "quote": "4-8-2026 Adopted 151-16-3"
+    },
+    {
+     "id": "evotes-2026-04-08"
+    },
+    {
+     "id": "sb-2026-art28"
+    },
+    {
+     "id": "ac-2026-atm"
+    }
+   ],
+   "votes": [
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ]
+  },
+  {
+   "id": "d-2026-04-13-a23",
+   "date": "2026-04-13",
+   "body": "town-meeting",
+   "file": "Article 23",
+   "title": "Buy trash and recycling carts for every household",
+   "plain": "Collection moves to trucks that lift the carts. The Select Board still has to set cart sizes and rules.",
+   "kind": "budget",
+   "topic": "trash",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 143,
+    "no": 29,
+    "abstain": 9
+   },
+   "sources": [
+    {
+     "id": "votes-2026-atm",
+     "quote": "4-13-2026 Adopted 143-29-9"
+    },
+    {
+     "id": "evotes-2026-04-13"
+    },
+    {
+     "id": "sb-2026-art23"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ],
+   "amount": 1204000,
+   "project": "p-carts"
+  },
+  {
+   "id": "d-2026-04-15-a26",
+   "date": "2026-04-15",
+   "body": "town-meeting",
+   "file": "Article 26",
+   "title": "Add a residents' committee to watch high school spending",
+   "plain": "A citizen petition. The Select Board and the Appropriation Committee said it would repeat the School Building Committee's work.",
+   "kind": "resolution",
+   "topic": "schools",
+   "outcome": "failed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 38,
+    "no": 125,
+    "abstain": 11
+   },
+   "sources": [
+    {
+     "id": "votes-2026-atm",
+     "quote": "4-15-2026 Fails 38-125-11"
+    },
+    {
+     "id": "evotes-2026-04-15"
+    },
+    {
+     "id": "sb-2026-art26"
+    },
+    {
+     "id": "ac-2026-atm"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "no"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "no"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "no"
+    },
+    {
+     "person": "j-pato",
+     "vote": "no"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "no"
+    }
+   ],
+   "project": "p-lhs"
+  },
+  {
+   "id": "d-2026-04-15-a27",
+   "date": "2026-04-15",
+   "body": "town-meeting",
+   "file": "Article 27",
+   "title": "Show the public how big building projects are going",
+   "plain": "It began as $50,000 for software. Amended, it asks staff to find a way and report back. In November the staff proposed a tracker updated every three months.",
+   "kind": "resolution",
+   "topic": "budget",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 162,
+    "no": 11,
+    "abstain": 1
+   },
+   "sources": [
+    {
+     "id": "votes-2026-atm",
+     "quote": "Adopted, as Amended 162-11-1"
+    },
+    {
+     "id": "evotes-2026-04-15"
+    },
+    {
+     "id": "sb-2026-art27"
+    },
+    {
+     "id": "capital-tracker-2026-12"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ]
+  },
+  {
+   "id": "d-2026-04-27-a4",
+   "date": "2026-04-27",
+   "body": "town-meeting",
+   "file": "Article 4",
+   "title": "Town budget for fiscal 2027",
+   "plain": "The yearly operating budget for schools and town departments. Schools get $153,054,248, more than first proposed.",
+   "kind": "budget",
+   "topic": "budget",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 167,
+    "no": 3,
+    "abstain": 7
+   },
+   "sources": [
+    {
+     "id": "votes-2026-atm",
+     "quote": "Adopted, as Amended 167-3-7"
+    },
+    {
+     "id": "evotes-2026-04-27"
+    },
+    {
+     "id": "motion-2026-art4"
+    },
+    {
+     "id": "sb-2026-art4"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ]
+  },
+  {
+   "id": "d-2026-04-27-a8",
+   "date": "2026-04-27",
+   "body": "town-meeting",
+   "file": "Article 8",
+   "title": "Pay for a townwide survey",
+   "plain": "The fourth since 2012, asking residents what they want from the town.",
+   "kind": "budget",
+   "topic": "town meeting",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 94,
+    "no": 47,
+    "abstain": 11
+   },
+   "sources": [
+    {
+     "id": "votes-2026-atm",
+     "quote": "4-27-2026 Adopted 94-47-11"
+    },
+    {
+     "id": "evotes-2026-04-27"
+    },
+    {
+     "id": "sb-2026-art8"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "no"
+    }
+   ]
+  },
+  {
+   "id": "d-2026-04-27-a16d",
+   "date": "2026-04-27",
+   "body": "town-meeting",
+   "file": "Article 16d",
+   "title": "Replace worn-out heating, power and plumbing systems",
+   "plain": "For town and school buildings.",
+   "kind": "budget",
+   "topic": "buildings",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 165,
+    "no": 0,
+    "abstain": 2
+   },
+   "sources": [
+    {
+     "id": "votes-2026-atm",
+     "quote": "4-27-2026 Adopted 165-0-2"
+    },
+    {
+     "id": "evotes-2026-04-27"
+    },
+    {
+     "id": "sb-2026-art16"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ],
+   "amount": 4565000
+  },
+  {
+   "id": "d-2026-04-27-a16e",
+   "date": "2026-04-27",
+   "body": "town-meeting",
+   "file": "Article 16e",
+   "title": "Keep the old high school running",
+   "plain": "To be used only if equipment fails before the new school opens.",
+   "kind": "budget",
+   "topic": "schools",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 169,
+    "no": 2,
+    "abstain": 1
+   },
+   "sources": [
+    {
+     "id": "votes-2026-atm",
+     "quote": "4-27-2026 Adopted 169-2-1"
+    },
+    {
+     "id": "evotes-2026-04-27"
+    },
+    {
+     "id": "sb-2026-art16"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ],
+   "amount": 400000,
+   "project": "p-lhs"
+  },
+  {
+   "id": "d-2026-04-27-a19",
+   "date": "2026-04-27",
+   "body": "town-meeting",
+   "file": "Article 19",
+   "title": "Move money in and out of the town's savings funds",
+   "plain": "Puts $6,580,908 aside for building debt and uses $800,000 to lower this year's tax bills.",
+   "kind": "budget",
+   "topic": "budget",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 172,
+    "no": 0,
+    "abstain": 1
+   },
+   "sources": [
+    {
+     "id": "votes-2026-atm",
+     "quote": "4-27-2026 Adopted 172-0-1"
+    },
+    {
+     "id": "evotes-2026-04-27"
+    },
+    {
+     "id": "sb-2026-art19"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ],
+   "amount": 6580908
+  },
+  {
+   "id": "d-2026-04-29-a10f",
+   "date": "2026-04-29",
+   "body": "town-meeting",
+   "file": "Article 10f",
+   "title": "Fences for the Bridge and Fiske school playgrounds",
+   "plain": "",
+   "kind": "budget",
+   "topic": "schools",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 132,
+    "no": 34,
+    "abstain": 5
+   },
+   "sources": [
+    {
+     "id": "votes-2026-atm",
+     "quote": "4-29-2026 Adopted 132-34-5"
+    },
+    {
+     "id": "evotes-2026-04-29"
+    },
+    {
+     "id": "sb-2026-art10"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "no"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "no"
+    }
+   ],
+   "amount": 100000
+  },
+  {
+   "id": "d-2026-04-29-a31",
+   "date": "2026-04-29",
+   "body": "town-meeting",
+   "file": "Article 31",
+   "title": "Let the Select Board set new trash rules",
+   "plain": "Keeps a basic level of free pickup for every household and lets the board charge for more. The rules themselves are still to come.",
+   "kind": "ordinance",
+   "topic": "trash",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 117,
+    "no": 49,
+    "abstain": 2
+   },
+   "sources": [
+    {
+     "id": "votes-2026-atm",
+     "quote": "4-29-2026 Adopted 117-49-2"
+    },
+    {
+     "id": "evotes-2026-04-29"
+    },
+    {
+     "id": "sb-2026-art31"
+    },
+    {
+     "id": "ac-2026-atm"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ],
+   "project": "p-carts"
+  },
+  {
+   "id": "d-2026-04-29-a34",
+   "date": "2026-04-29",
+   "body": "town-meeting",
+   "file": "Article 34",
+   "title": "Takeout: forks and ketchup only if you ask",
+   "plain": "A citizen petition. Restaurants give out single-use items only on request.",
+   "kind": "ordinance",
+   "topic": "environment",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 159,
+    "no": 13,
+    "abstain": 2
+   },
+   "sources": [
+    {
+     "id": "votes-2026-atm",
+     "quote": "4-29-2026 Adopted 159-13-2"
+    },
+    {
+     "id": "evotes-2026-04-29"
+    },
+    {
+     "id": "sb-2026-art34"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ]
+  },
+  {
+   "id": "d-2026-05-04-a7",
+   "date": "2026-05-04",
+   "body": "town-meeting",
+   "file": "Article 7",
+   "title": "Fast chargers for electric police cars",
+   "plain": "For four chargers in the police station garage.",
+   "kind": "budget",
+   "topic": "police",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 151,
+    "no": 5,
+    "abstain": 1
+   },
+   "sources": [
+    {
+     "id": "votes-2026-atm",
+     "quote": "5-4-2026 Adopted 151-5-1"
+    },
+    {
+     "id": "evotes-2026-05-04"
+    },
+    {
+     "id": "sb-2026-art7"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ],
+   "amount": 463000
+  },
+  {
+   "id": "d-2026-05-04-a11a",
+   "date": "2026-05-04",
+   "body": "town-meeting",
+   "file": "Article 11a",
+   "title": "Buy equipment for the Pine Meadows golf course",
+   "plain": "",
+   "kind": "budget",
+   "topic": "parks",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 120,
+    "no": 27,
+    "abstain": 8
+   },
+   "sources": [
+    {
+     "id": "votes-2026-atm",
+     "quote": "5-4-2026 Adopted 120-27-8"
+    },
+    {
+     "id": "evotes-2026-05-04"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ]
+  },
+  {
+   "id": "d-2026-05-04-a24",
+   "date": "2026-05-04",
+   "body": "town-meeting",
+   "file": "Article 24",
+   "title": "Start a fund to help older and disabled residents with property tax",
+   "plain": "Residents can add a gift when they pay their own tax bill. A committee decides who gets help.",
+   "kind": "other",
+   "topic": "taxes",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 159,
+    "no": 3,
+    "abstain": 3
+   },
+   "sources": [
+    {
+     "id": "votes-2026-atm",
+     "quote": "5-4-2026 Adopted 159-3-3"
+    },
+    {
+     "id": "evotes-2026-05-04"
+    },
+    {
+     "id": "sb-2026-art24"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ]
+  },
+  {
+   "id": "d-2026-05-04-a30",
+   "date": "2026-05-04",
+   "body": "town-meeting",
+   "file": "Article 30",
+   "title": "Hold town elections on the first Tuesday of March",
+   "plain": "",
+   "kind": "ordinance",
+   "topic": "elections",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 163,
+    "no": 3,
+    "abstain": 3
+   },
+   "sources": [
+    {
+     "id": "votes-2026-atm",
+     "quote": "5-4-2026 Adopted 163-3-3"
+    },
+    {
+     "id": "evotes-2026-05-04"
+    },
+    {
+     "id": "sb-2026-art30"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "abstain"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ]
+  },
+  {
+   "id": "d-2026-05-04-a33",
+   "date": "2026-05-04",
+   "body": "town-meeting",
+   "file": "Article 33",
+   "title": "Support homes and buildings that work for all ages and abilities",
+   "plain": "A statement of intent. It changes no rule.",
+   "kind": "resolution",
+   "topic": "housing",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 110,
+    "no": 34,
+    "abstain": 15
+   },
+   "sources": [
+    {
+     "id": "votes-2026-atm",
+     "quote": "5-4-2026 Adopted 110-34-15"
+    },
+    {
+     "id": "evotes-2026-05-04"
+    },
+    {
+     "id": "sb-2026-art33"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ]
+  },
+  {
+   "id": "d-2026-04-27-aconsent",
+   "date": "2026-04-27",
+   "body": "town-meeting",
+   "file": "Consent agenda",
+   "title": "Pass the routine money items in one vote, 2026",
+   "plain": "Items nobody asked to discuss: street and sidewalk repair, water and sewer work, school equipment, retiree health savings and similar.",
+   "kind": "budget",
+   "topic": "budget",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 161,
+    "no": 4,
+    "abstain": 7
+   },
+   "sources": [
+    {
+     "id": "votes-2026-atm",
+     "quote": "4-27-2026 Adopted (CA) 161-4-7"
+    },
+    {
+     "id": "evotes-2026-04-27"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ]
+  }
+ ]
+}

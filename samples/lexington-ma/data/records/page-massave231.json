@@ -1,0 +1,24 @@
+{
+ "date": "2025-05-07",
+ "source": "page-massave231",
+ "decisions": [
+  {
+   "id": "d-2025-05-07-massave231",
+   "date": "2025-05-07",
+   "body": "planning-board",
+   "title": "Approve 44 homes over shops at 231 Massachusetts Avenue",
+   "plain": "A five-story building in East Lexington.",
+   "kind": "zoning",
+   "topic": "housing",
+   "outcome": "passed",
+   "voteType": "unknown",
+   "project": "p-massave231",
+   "sources": [
+    {
+     "id": "page-massave231",
+     "quote": "were approved by the Planning Board on May 7, 2025"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "date": "2026-12-16",
+ "source": "agenda-pb-2026-12-16",
+ "meetings": [
+  {
+   "id": "m-planning-board-2026-12-16",
+   "body": "planning-board",
+   "date": "2026-12-16",
+   "status": "held",
+   "items": [
+    "Advice on the 440 Bedford Street tax agreement"
+   ],
+   "sources": [
+    {
+     "id": "agenda-pb-2026-12-16"
+    }
+   ],
+   "time": "7:00 pm",
+   "place": "Online, on Zoom"
+  }
+ ]
+}

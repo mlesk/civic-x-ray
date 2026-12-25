@@ -488,7 +488,7 @@ def printed(v, raw):
     """Is this number in the document, in any of the ways a table prints it?"""
     n = abs(v)
     forms = {f"{n:,.0f}", f"{n:.0f}"} if n == int(n) else set()
-    forms |= {f"{n:,.2f}", f"{n:.2f}", f"{n:g}"}
+    forms |= {f"{n:,.2f}", f"{n:.2f}", f"{n:g}"} | ({f"{n:,.1f}"} if round(n, 1) == n else set())
     return any(re.search(rf"(?<![\d.,]){re.escape(f)}(?:\.0+)?(?![\d]|,\d|\.\d)", raw) for f in forms)
 
 

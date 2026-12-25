@@ -1,0 +1,27 @@
+{
+ "date": "2025-03-24",
+ "source": "sb-2025-art30",
+ "decisions": [
+  {
+   "id": "d-2025-03-24-sb30",
+   "date": "2025-03-24",
+   "body": "select-board",
+   "title": "Advice: change how affordable homes are counted",
+   "plain": "Three members waited to hear the debate.",
+   "kind": "other",
+   "topic": "housing",
+   "outcome": "recommended",
+   "voteType": "tally",
+   "tally": {
+    "yes": 2,
+    "no": 0
+   },
+   "sources": [
+    {
+     "id": "sb-2025-art30",
+     "quote": "The Select Board has 2 members who support the passage of this article and 3 members who are waiting for town meeting discussion."
+    }
+   ]
+  }
+ ]
+}

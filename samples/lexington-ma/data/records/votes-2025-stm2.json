@@ -1,0 +1,233 @@
+{
+ "date": "2025-11-03",
+ "source": "votes-2025-stm2",
+ "decisions": [
+  {
+   "id": "d-2025-11-03-a8",
+   "date": "2025-11-03",
+   "body": "town-meeting",
+   "file": "Article 8",
+   "title": "Pay for the new high school",
+   "plain": "For design and construction, which brings the project to $659.7 million. It depended on the December vote at the polls.",
+   "kind": "budget",
+   "topic": "schools",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 155,
+    "no": 15,
+    "abstain": 5
+   },
+   "sources": [
+    {
+     "id": "votes-2025-stm2",
+     "quote": "Adopted (2/3) 155-15-5"
+    },
+    {
+     "id": "evotes-2025-11-03"
+    },
+    {
+     "id": "sb-2025-stm2-art8"
+    },
+    {
+     "id": "ac-2025-stm2"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "no"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ],
+   "amount": 647921834,
+   "project": "p-lhs"
+  },
+  {
+   "id": "d-2025-11-03-a9",
+   "date": "2025-11-03",
+   "body": "town-meeting",
+   "file": "Article 9",
+   "title": "Swap playing fields for the high school site",
+   "plain": "The school goes on today's fields. The old school's land becomes fields, and the state legislature is asked to confirm the release.",
+   "kind": "other",
+   "topic": "schools",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 155,
+    "no": 13,
+    "abstain": 4
+   },
+   "sources": [
+    {
+     "id": "votes-2025-stm2",
+     "quote": "Adopted (2/3) 155-13-4"
+    },
+    {
+     "id": "evotes-2025-11-03"
+    },
+    {
+     "id": "sb-2025-stm2-art9"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ],
+   "project": "p-lhs"
+  },
+  {
+   "id": "d-2025-11-03-a3",
+   "date": "2025-11-03",
+   "body": "town-meeting",
+   "file": "Article 3",
+   "title": "Put $934,782 aside for building debt",
+   "plain": "Extra state aid and tax growth go into the savings that will soften high school payments.",
+   "kind": "budget",
+   "topic": "budget",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 158,
+    "no": 0,
+    "abstain": 2
+   },
+   "sources": [
+    {
+     "id": "votes-2025-stm2",
+     "quote": "11-03-2025 Adopted 158-0-2"
+    },
+    {
+     "id": "evotes-2025-11-03"
+    },
+    {
+     "id": "sb-2025-stm2-art3"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ],
+   "amount": 934782
+  },
+  {
+   "id": "d-2025-11-03-a7",
+   "date": "2025-11-03",
+   "body": "town-meeting",
+   "file": "Article 7",
+   "title": "Raise tax breaks for disabled veterans with the cost of living",
+   "plain": "",
+   "kind": "budget",
+   "topic": "taxes",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 150,
+    "no": 1,
+    "abstain": 1
+   },
+   "sources": [
+    {
+     "id": "votes-2025-stm2",
+     "quote": "11-03-2025 Adopted 150-1-1"
+    },
+    {
+     "id": "evotes-2025-11-03"
+    },
+    {
+     "id": "sb-2025-stm2-art7"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ]
+  }
+ ],
+ "meetings": [
+  {
+   "id": "m-town-meeting-2025-11-03",
+   "body": "town-meeting",
+   "date": "2025-11-03",
+   "status": "held",
+   "items": [
+    "Money for the new high school"
+   ],
+   "sources": [
+    {
+     "id": "votes-2025-stm2"
+    }
+   ]
+  }
+ ]
+}

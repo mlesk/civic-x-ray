@@ -1,0 +1,76 @@
+{
+ "date": "2025-03-17",
+ "source": "votes-2025-stm1",
+ "decisions": [
+  {
+   "id": "d-2025-03-17-a2",
+   "date": "2025-03-17",
+   "body": "town-meeting",
+   "file": "Article 2",
+   "title": "Cut back the 2023 multi-family zoning",
+   "plain": "Removes eight of the districts where apartments were allowed by right and sets lower limits on height and size in those that remain. Plans already filed keep the older, looser rules.",
+   "kind": "zoning",
+   "topic": "housing",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 164,
+    "no": 9,
+    "abstain": 5
+   },
+   "sources": [
+    {
+     "id": "votes-2025-stm1",
+     "quote": "3-17-2025 Adopted 164-9-5"
+    },
+    {
+     "id": "evotes-2025-03-17"
+    },
+    {
+     "id": "sb-2025-stm1-art2"
+    },
+    {
+     "id": "pb-2025-stm1"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ]
+  }
+ ],
+ "meetings": [
+  {
+   "id": "m-town-meeting-2025-03-17",
+   "body": "town-meeting",
+   "date": "2025-03-17",
+   "status": "held",
+   "items": [
+    "Cutting back the multi-family zoning"
+   ],
+   "sources": [
+    {
+     "id": "votes-2025-stm1"
+    }
+   ]
+  }
+ ]
+}

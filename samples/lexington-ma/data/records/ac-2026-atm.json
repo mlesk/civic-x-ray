@@ -1,0 +1,133 @@
+{
+ "date": "2026-03-23",
+ "source": "ac-2026-atm",
+ "decisions": [
+  {
+   "id": "d-2026-03-23-a26",
+   "date": "2026-03-23",
+   "body": "appropriation",
+   "title": "Advice: residents' committee on high school spending",
+   "plain": "One member of nine supported it.",
+   "kind": "other",
+   "topic": "schools",
+   "outcome": "not recommended",
+   "voteType": "tally",
+   "tally": {
+    "yes": 1,
+    "no": 8
+   },
+   "sources": [
+    {
+     "id": "ac-2026-atm",
+     "quote": "None N/A Disapprove (1-8)"
+    }
+   ],
+   "project": "p-lhs"
+  },
+  {
+   "id": "d-2026-03-23-a27",
+   "date": "2026-03-23",
+   "body": "appropriation",
+   "title": "Advice: buy an online project tracker",
+   "plain": "The original $50,000 version.",
+   "kind": "other",
+   "topic": "budget",
+   "outcome": "not recommended",
+   "voteType": "tally",
+   "tally": {
+    "yes": 0,
+    "no": 9
+   },
+   "sources": [
+    {
+     "id": "ac-2026-atm",
+     "quote": "$50,000 Free Cash Disapprove (0-9)"
+    }
+   ]
+  },
+  {
+   "id": "d-2026-03-23-a28",
+   "date": "2026-03-23",
+   "body": "appropriation",
+   "title": "Advice: speed humps on Walnut Street",
+   "plain": "Town Meeting passed it anyway.",
+   "kind": "other",
+   "topic": "roads",
+   "outcome": "not recommended",
+   "voteType": "tally",
+   "tally": {
+    "yes": 0,
+    "no": 8,
+    "abstain": 1
+   },
+   "sources": [
+    {
+     "id": "ac-2026-atm",
+     "quote": "None N/A Disapprove (0-8-1)"
+    }
+   ]
+  },
+  {
+   "id": "d-2026-03-23-a25",
+   "date": "2026-03-23",
+   "body": "appropriation",
+   "title": "Advice: ask the state to allow a fee on large new houses",
+   "plain": "The committee backed it, while the Select Board majority did not.",
+   "kind": "other",
+   "topic": "housing",
+   "outcome": "recommended",
+   "voteType": "tally",
+   "tally": {
+    "yes": 9,
+    "no": 0
+   },
+   "sources": [
+    {
+     "id": "ac-2026-atm"
+    }
+   ]
+  },
+  {
+   "id": "d-2026-03-23-a8",
+   "date": "2026-03-23",
+   "body": "appropriation",
+   "title": "Advice: pay for a townwide survey",
+   "plain": "",
+   "kind": "other",
+   "topic": "town meeting",
+   "outcome": "recommended",
+   "voteType": "tally",
+   "tally": {
+    "yes": 8,
+    "no": 1
+   },
+   "sources": [
+    {
+     "id": "ac-2026-atm",
+     "quote": "$75,000 Free Cash Approve (8-1)"
+    }
+   ]
+  },
+  {
+   "id": "d-2026-03-23-a31",
+   "date": "2026-03-23",
+   "body": "appropriation",
+   "title": "Advice: let the Select Board set new trash rules",
+   "plain": "",
+   "kind": "other",
+   "topic": "trash",
+   "outcome": "recommended",
+   "voteType": "tally",
+   "tally": {
+    "yes": 8,
+    "no": 1
+   },
+   "sources": [
+    {
+     "id": "ac-2026-atm"
+    }
+   ],
+   "project": "p-carts"
+  }
+ ]
+}

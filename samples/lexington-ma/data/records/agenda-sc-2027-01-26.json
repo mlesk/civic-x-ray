@@ -1,0 +1,22 @@
+{
+ "date": "2026-12-25",
+ "source": "agenda-sc-2027-01-26",
+ "meetings": [
+  {
+   "id": "m-school-committee-2027-01-26",
+   "body": "school-committee",
+   "date": "2027-01-26",
+   "status": "upcoming",
+   "items": [
+    "Second public hearing on the fiscal 2028 school budget"
+   ],
+   "sources": [
+    {
+     "id": "agenda-sc-2027-01-26"
+    }
+   ],
+   "time": "5:00 pm",
+   "place": "Central Office, 173 Bedford Street, and on Zoom"
+  }
+ ]
+}

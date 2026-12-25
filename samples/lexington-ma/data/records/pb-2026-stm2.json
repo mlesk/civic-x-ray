@@ -1,0 +1,111 @@
+{
+ "date": "2026-12-16",
+ "source": "pb-2026-stm2",
+ "people": [
+  {
+   "id": "r-creech",
+   "name": "Robert Creech",
+   "seats": [
+    {
+     "body": "planning-board",
+     "role": "Chair"
+    }
+   ],
+   "sources": [
+    {
+     "id": "pb-2026-stm2",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "m-thompson",
+   "name": "Melanie Thompson",
+   "seats": [
+    {
+     "body": "planning-board",
+     "role": "Vice chair"
+    }
+   ],
+   "sources": [
+    {
+     "id": "pb-2026-stm2",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "t-mcbride",
+   "name": "Tina McBride",
+   "seats": [
+    {
+     "body": "planning-board",
+     "role": "Clerk"
+    }
+   ],
+   "sources": [
+    {
+     "id": "pb-2026-stm2",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "l-jensen",
+   "name": "Lin Jensen",
+   "seats": [
+    {
+     "body": "planning-board",
+     "role": "Member"
+    }
+   ],
+   "sources": [
+    {
+     "id": "pb-2026-stm2",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "m-schanbacher",
+   "name": "Michael Schanbacher",
+   "seats": [
+    {
+     "body": "planning-board",
+     "role": "Member"
+    }
+   ],
+   "sources": [
+    {
+     "id": "pb-2026-stm2",
+     "page": 1
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "id": "d-2026-12-16-tif",
+   "date": "2026-12-16",
+   "body": "planning-board",
+   "title": "Advice: approve the tax agreement for 440 Bedford Street",
+   "plain": "",
+   "kind": "other",
+   "topic": "taxes",
+   "outcome": "recommended",
+   "voteType": "tally",
+   "tally": {
+    "yes": 5,
+    "no": 0
+   },
+   "sources": [
+    {
+     "id": "pb-2026-stm2",
+     "quote": "the Planning Board voted five (5) in favor and none (0) opposed",
+     "page": 1
+    }
+   ],
+   "project": "p-440"
+  }
+ ]
+}

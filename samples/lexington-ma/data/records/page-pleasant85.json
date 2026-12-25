@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-25",
+ "source": "page-pleasant85",
+ "meetings": [
+  {
+   "id": "m-planning-board-2027-01-27",
+   "body": "planning-board",
+   "date": "2027-01-27",
+   "status": "upcoming",
+   "items": [
+    "41 homes at 85 Pleasant Street: hearing opens"
+   ],
+   "sources": [
+    {
+     "id": "page-pleasant85"
+    }
+   ],
+   "place": "Online, on Zoom"
+  }
+ ]
+}

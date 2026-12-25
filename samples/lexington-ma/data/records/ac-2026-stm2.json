@@ -1,0 +1,27 @@
+{
+ "date": "2026-12-20",
+ "source": "ac-2026-stm2",
+ "decisions": [
+  {
+   "id": "d-2026-12-20-tif",
+   "date": "2026-12-20",
+   "body": "appropriation",
+   "title": "Advice: approve the tax agreement for 440 Bedford Street",
+   "plain": "The committee estimates $10 million in tax savings for the company over 10 years. It could not judge whether the company would come without the deal.",
+   "kind": "other",
+   "topic": "taxes",
+   "outcome": "recommended",
+   "voteType": "tally",
+   "tally": {
+    "yes": 9,
+    "no": 0
+   },
+   "sources": [
+    {
+     "id": "ac-2026-stm2"
+    }
+   ],
+   "project": "p-440"
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "date": "2026-12-25",
+ "source": "agenda-smpac-2027-01-05",
+ "bodies": [
+  {
+   "id": "smpac",
+   "name": "School Master Planning Advisory Committee",
+   "kind": "appointed",
+   "power": "advisory",
+   "role": "Officials and residents who advise the schools on their buildings, now including how to choose a school if one has to close.",
+   "reportsTo": "school-committee",
+   "decides": [
+    "advice on school buildings"
+   ],
+   "sources": [
+    {
+     "id": "agenda-smpac-2027-01-05"
+    }
+   ]
+  }
+ ],
+ "meetings": [
+  {
+   "id": "m-smpac-2027-01-05",
+   "body": "smpac",
+   "date": "2027-01-05",
+   "status": "upcoming",
+   "items": [
+    "What to weigh when choosing a school, if one has to close",
+    "When to decide"
+   ],
+   "sources": [
+    {
+     "id": "agenda-smpac-2027-01-05"
+    }
+   ],
+   "time": "11:30 am",
+   "place": "Central Office, 173 Bedford Street, and on Zoom",
+   "comment": "Public comment is on the agenda"
+  }
+ ],
+ "projects": [
+  {
+   "id": "p-closure",
+   "name": "Rules for closing a school, if it comes to that",
+   "kind": "school",
+   "status": "under review",
+   "plain": "No school has been named and no closure has been decided. A committee is setting the points to weigh, as the number of students falls.",
+   "nextStep": "Committee works on the points to weigh",
+   "nextDate": "2027-01-05",
+   "sources": [
+    {
+     "id": "agenda-smpac-2027-01-05",
+     "quote": "To identify and discuss the criteria that should guide the selection of a school for closure, if and when school closure should occur"
+    },
+    {
+     "id": "budget-fy2027",
+     "page": 61
+    }
+   ]
+  }
+ ]
+}

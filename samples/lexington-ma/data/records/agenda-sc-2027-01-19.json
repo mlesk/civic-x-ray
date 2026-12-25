@@ -1,0 +1,22 @@
+{
+ "date": "2026-12-25",
+ "source": "agenda-sc-2027-01-19",
+ "meetings": [
+  {
+   "id": "m-school-committee-2027-01-19",
+   "body": "school-committee",
+   "date": "2027-01-19",
+   "status": "upcoming",
+   "items": [
+    "Public hearing on the fiscal 2028 school budget"
+   ],
+   "sources": [
+    {
+     "id": "agenda-sc-2027-01-19"
+    }
+   ],
+   "time": "8:00 am",
+   "place": "Online, on Zoom"
+  }
+ ]
+}

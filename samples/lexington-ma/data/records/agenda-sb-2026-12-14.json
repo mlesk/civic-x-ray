@@ -1,0 +1,25 @@
+{
+ "date": "2026-12-14",
+ "source": "agenda-sb-2026-12-14",
+ "meetings": [
+  {
+   "id": "m-select-board-2026-12-14",
+   "body": "select-board",
+   "date": "2026-12-14",
+   "status": "held",
+   "items": [
+    "Water and sewer rate study",
+    "Outside review of fire and police staffing",
+    "First look at articles for the 2027 Town Meeting",
+    "Yearly restaurant and business licenses"
+   ],
+   "sources": [
+    {
+     "id": "agenda-sb-2026-12-14"
+    }
+   ],
+   "time": "6:30 pm",
+   "place": "1625 Massachusetts Avenue and online"
+  }
+ ]
+}

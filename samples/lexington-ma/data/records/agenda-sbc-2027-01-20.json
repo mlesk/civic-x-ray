@@ -1,0 +1,22 @@
+{
+ "date": "2026-12-25",
+ "source": "agenda-sbc-2027-01-20",
+ "meetings": [
+  {
+   "id": "m-sbc-2027-01-20",
+   "body": "sbc",
+   "date": "2027-01-20",
+   "status": "upcoming",
+   "items": [
+    "High school spending, reviewed by the financial oversight subcommittee"
+   ],
+   "sources": [
+    {
+     "id": "agenda-sbc-2027-01-20"
+    }
+   ],
+   "time": "12:00 noon",
+   "place": "Online, on Zoom"
+  }
+ ]
+}

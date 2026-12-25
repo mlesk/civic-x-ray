@@ -1,0 +1,22 @@
+{
+ "date": "2026-12-25",
+ "source": "agenda-concom-2027-01-05",
+ "meetings": [
+  {
+   "id": "m-conservation-2027-01-05",
+   "body": "conservation",
+   "date": "2027-01-05",
+   "status": "upcoming",
+   "items": [
+    "Changes to a permit near wetlands at 21 Valleyfield Street"
+   ],
+   "sources": [
+    {
+     "id": "agenda-concom-2027-01-05"
+    }
+   ],
+   "time": "7:00 pm",
+   "place": "Online, on Zoom"
+  }
+ ]
+}

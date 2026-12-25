@@ -10,8 +10,9 @@ It finds the minutes, agendas, budgets and zoning cases, records each fact with 
 | --- | --- |
 | `skill/civic-xray/` | The skill: instructions in `SKILL.md`, reference notes, the page template and two Python scripts |
 | `sample-town/` | A finished run for Alder Falls, a made-up town. Open `sample-town/site/index.html` to see the result |
+| `samples/lexington-ma/` | A finished run for a real town, Lexington, Massachusetts: [see the page](https://mlesk.github.io/civic-x-ray/samples/lexington-ma/) |
 
-Results for real towns live in repositories of their own, such as `x-ray-ri-barrington`.
+Apart from the Lexington sample, results for real towns live in repositories of their own, such as `x-ray-ri-barrington`. The sample is a snapshot from December 2026 and is not kept up to date.
 
 ## Install the skill
 

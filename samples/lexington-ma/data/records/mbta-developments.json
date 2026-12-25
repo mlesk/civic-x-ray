@@ -1,0 +1,627 @@
+{
+ "date": "2026-11-18",
+ "source": "mbta-developments",
+ "projects": [
+  {
+   "id": "p-piper",
+   "name": "5 to 7 Piper Road homes",
+   "kind": "housing",
+   "status": "approved",
+   "plain": "The builder has asked for a foundation permit. An earlier plan had 46 homes.",
+   "address": "5-7 Piper Road",
+   "lat": 42.4207,
+   "lon": -71.229279,
+   "size": "40 homes, 6 affordable",
+   "nextStep": "Foundation permit",
+   "sources": [
+    {
+     "id": "mbta-developments"
+    },
+    {
+     "id": "page-piper"
+    }
+   ]
+  },
+  {
+   "id": "p-bedford89",
+   "name": "91 and 93 Bedford Street homes",
+   "kind": "housing",
+   "status": "complete",
+   "plain": "Homes for sale. The town expected people to move in during summer 2026.",
+   "address": "89 Bedford Street",
+   "lat": 42.455307,
+   "lon": -71.23336,
+   "size": "30 homes, 4 affordable",
+   "sources": [
+    {
+     "id": "mbta-developments"
+    },
+    {
+     "id": "pb-2026-atm"
+    }
+   ]
+  },
+  {
+   "id": "p-bedford231",
+   "name": "231 Bedford Street homes",
+   "kind": "housing",
+   "status": "withdrawn",
+   "plain": "Approved by the Planning Board, then withdrawn at the Conservation Commission. The town lists it as not going forward.",
+   "address": "231 Bedford Street",
+   "lat": 42.4617,
+   "lon": -71.239273,
+   "size": "7 homes",
+   "sources": [
+    {
+     "id": "mbta-developments"
+    }
+   ]
+  },
+  {
+   "id": "p-concord331",
+   "name": "331 Concord Avenue apartments",
+   "kind": "housing",
+   "status": "approved",
+   "plain": "Two linked sections, up to six levels, with a parking garage and some shop space.",
+   "address": "331 Concord Avenue",
+   "lat": 42.41843,
+   "lon": -71.228737,
+   "size": "184 homes, 28 affordable",
+   "nextStep": "Building permit",
+   "sources": [
+    {
+     "id": "mbta-developments"
+    },
+    {
+     "id": "page-concord331"
+    }
+   ]
+  },
+  {
+   "id": "p-hartwell17",
+   "name": "17 Hartwell Avenue apartments",
+   "kind": "housing",
+   "status": "under construction",
+   "plain": "The largest of the new buildings, with a shop building. The lottery for its affordable homes is open until February 5, 2027.",
+   "address": "17 Hartwell Avenue",
+   "lat": 42.474876,
+   "lon": -71.254837,
+   "size": "312 homes, 47 affordable",
+   "nextStep": "Lottery for affordable homes closes",
+   "nextDate": "2027-02-05",
+   "sources": [
+    {
+     "id": "mbta-developments"
+    },
+    {
+     "id": "page-hartwell17"
+    }
+   ]
+  },
+  {
+   "id": "p-massave231",
+   "name": "231 Massachusetts Avenue apartments",
+   "kind": "housing",
+   "status": "under construction",
+   "plain": "Five stories in East Lexington with shops on the ground floor.",
+   "address": "217-241 Massachusetts Avenue",
+   "lat": 42.426517,
+   "lon": -71.196991,
+   "size": "44 homes, 6 affordable",
+   "sources": [
+    {
+     "id": "mbta-developments"
+    },
+    {
+     "id": "page-massave231"
+    },
+    {
+     "id": "pb-2026-atm"
+    }
+   ]
+  },
+  {
+   "id": "p-militia",
+   "name": "Militia Drive apartments",
+   "kind": "housing",
+   "status": "under construction",
+   "plain": "Near Lexington Center. The building permit came on May 29, 2026.",
+   "address": "3-5 Militia Drive",
+   "lat": 42.452312,
+   "lon": -71.236687,
+   "size": "292 homes, 44 affordable",
+   "sources": [
+    {
+     "id": "mbta-developments"
+    },
+    {
+     "id": "page-militia"
+    }
+   ]
+  },
+  {
+   "id": "p-bedford185",
+   "name": "185 to 189 Bedford Street homes",
+   "kind": "housing",
+   "status": "under construction",
+   "plain": "Demolition and foundation permits came in November 2026.",
+   "address": "185-189 Bedford Street",
+   "lat": 42.459614,
+   "lon": -71.237808,
+   "size": "25 homes, 3 affordable",
+   "sources": [
+    {
+     "id": "mbta-developments"
+    }
+   ]
+  },
+  {
+   "id": "p-hartwell7",
+   "name": "7 Hartwell Avenue apartments",
+   "kind": "housing",
+   "status": "under construction",
+   "plain": "Building permit issued April 21, 2026.",
+   "address": "7 Hartwell Avenue",
+   "lat": 42.476089,
+   "lon": -71.253235,
+   "size": "130 homes, 20 affordable",
+   "sources": [
+    {
+     "id": "mbta-developments"
+    },
+    {
+     "id": "page-hartwell7"
+    }
+   ]
+  },
+  {
+   "id": "p-waltham952",
+   "name": "952 Waltham Street homes",
+   "kind": "housing",
+   "status": "approved",
+   "plain": "The builder asked for a building permit in October 2026.",
+   "address": "952 Waltham Street",
+   "lat": 42.417065,
+   "lon": -71.231194,
+   "size": "8 homes",
+   "nextStep": "Building permit",
+   "sources": [
+    {
+     "id": "mbta-developments"
+    }
+   ]
+  },
+  {
+   "id": "p-clarke16",
+   "name": "16 Clarke Street homes",
+   "kind": "housing",
+   "status": "approved",
+   "plain": "In the Battle Green Historic District. Two boards had to approve it, and both did in July 2026.",
+   "address": "16 Clarke Street",
+   "lat": 42.447414,
+   "lon": -71.230637,
+   "size": "49 homes, 7 affordable",
+   "nextStep": "Building permit",
+   "sources": [
+    {
+     "id": "mbta-developments"
+    },
+    {
+     "id": "page-clarke16"
+    }
+   ]
+  },
+  {
+   "id": "p-bedford475",
+   "name": "475 Bedford Street homes",
+   "kind": "housing",
+   "status": "under construction",
+   "plain": "Three buildings with 50 homes each and a path to the Simonds Brook trail. Demolition began after permits in September 2026.",
+   "address": "475 Bedford Street",
+   "lat": 42.476997,
+   "lon": -71.249886,
+   "size": "150 homes, 22 affordable",
+   "sources": [
+    {
+     "id": "mbta-developments"
+    },
+    {
+     "id": "page-bedford475"
+    }
+   ]
+  },
+  {
+   "id": "p-hartwell131",
+   "name": "131 Hartwell Avenue apartments",
+   "kind": "housing",
+   "status": "approved",
+   "plain": "Rental homes around a parking garage.",
+   "address": "131 Hartwell Avenue",
+   "lat": 42.46249,
+   "lon": -71.267967,
+   "size": "290 homes, 44 affordable",
+   "nextStep": "Building permit",
+   "sources": [
+    {
+     "id": "mbta-developments"
+    },
+    {
+     "id": "page-hartwell131"
+    }
+   ]
+  },
+  {
+   "id": "p-marrett419",
+   "name": "419 Marrett Road homes",
+   "kind": "housing",
+   "status": "under construction",
+   "plain": "The historic house was moved and foundations were permitted in August 2026.",
+   "address": "419 Marrett Road",
+   "lat": 42.434566,
+   "lon": -71.24176,
+   "size": "9 homes",
+   "sources": [
+    {
+     "id": "mbta-developments"
+    }
+   ]
+  },
+  {
+   "id": "p-marrett439",
+   "name": "439 Marrett Road homes",
+   "kind": "housing",
+   "status": "under construction",
+   "plain": "A demolition permit came on December 21, 2026.",
+   "address": "439 Marrett Road",
+   "lat": 42.434788,
+   "lon": -71.242912,
+   "size": "13 homes, 1 affordable",
+   "sources": [
+    {
+     "id": "mbta-developments"
+    }
+   ]
+  },
+  {
+   "id": "p-bedford80",
+   "name": "80 Bedford Street homes",
+   "kind": "housing",
+   "status": "approved",
+   "plain": "Six buildings. The historic house moves and a barn comes down.",
+   "address": "80 Bedford Street",
+   "lat": 42.454292,
+   "lon": -71.234291,
+   "size": "31 homes, 4 affordable",
+   "nextStep": "Building permit",
+   "sources": [
+    {
+     "id": "mbta-developments"
+    },
+    {
+     "id": "page-bedford80"
+    }
+   ]
+  },
+  {
+   "id": "p-spring5",
+   "name": "5 to 7 Spring Street homes",
+   "kind": "housing",
+   "status": "under construction",
+   "plain": "Demolition permits came on November 6, 2026.",
+   "address": "5-7 Spring Street",
+   "lat": 42.433819,
+   "lon": -71.242325,
+   "size": "6 homes",
+   "sources": [
+    {
+     "id": "mbta-developments"
+    }
+   ]
+  },
+  {
+   "id": "p-meriam",
+   "name": "28 Meriam Street and 32 Edgewood Road homes",
+   "kind": "housing",
+   "status": "complete",
+   "plain": "The first plan built under the special residential rules. People moved in during fall 2025.",
+   "address": "28 Meriam Street",
+   "lat": 42.452293,
+   "lon": -71.225769,
+   "size": "10 homes, 1 affordable",
+   "sources": [
+    {
+     "id": "mbta-developments"
+    },
+    {
+     "id": "pb-2026-atm"
+    }
+   ]
+  },
+  {
+   "id": "p-waltham287",
+   "name": "287 to 295 Waltham Street homes",
+   "kind": "housing",
+   "status": "approved",
+   "plain": "A demolition permit came on July 14, 2026.",
+   "address": "287 Waltham Street",
+   "lat": 42.439167,
+   "lon": -71.233948,
+   "size": "15 homes, 2 affordable",
+   "nextStep": "Building permit",
+   "sources": [
+    {
+     "id": "mbta-developments"
+    },
+    {
+     "id": "pb-2026-atm"
+    }
+   ]
+  },
+  {
+   "id": "p-wood114",
+   "name": "114 Wood Street homes",
+   "kind": "housing",
+   "status": "approved",
+   "plain": "",
+   "address": "114 Wood Street",
+   "lat": 42.450867,
+   "lon": -71.261734,
+   "size": "15 homes, 2 affordable",
+   "nextStep": "Building permit",
+   "sources": [
+    {
+     "id": "mbta-developments"
+    }
+   ]
+  },
+  {
+   "id": "p-pleasant85",
+   "name": "85 Pleasant Street homes",
+   "kind": "housing",
+   "status": "under review",
+   "plain": "19 two-family buildings, and three homes in the renovated historic house. No board has voted yet.",
+   "address": "85 Pleasant Street",
+   "lat": 42.42181,
+   "lon": -71.211426,
+   "size": "41 homes, 7 affordable",
+   "nextStep": "Planning Board hearing opens",
+   "nextDate": "2027-01-27",
+   "sources": [
+    {
+     "id": "mbta-developments"
+    },
+    {
+     "id": "page-pleasant85"
+    }
+   ]
+  },
+  {
+   "id": "p-maple25",
+   "name": "25 Maple Street, split into two lots",
+   "kind": "housing",
+   "status": "under review",
+   "plain": "One property in a one-family zone would become two lots with a turnaround.",
+   "address": "25 Maple Street",
+   "lat": 42.436211,
+   "lon": -71.207748,
+   "size": "2 lots",
+   "nextStep": "Planning Board hearing continues",
+   "nextDate": "2027-01-13",
+   "sources": [
+    {
+     "id": "page-maple25"
+    }
+   ]
+  },
+  {
+   "id": "p-vine",
+   "name": "116 Vine Street affordable homes",
+   "kind": "housing",
+   "status": "proposed",
+   "plain": "Town land set aside for homes that are all affordable. The town first has to ask builders for proposals.",
+   "address": "116 Vine Street",
+   "lat": 42.448364,
+   "lon": -71.215393,
+   "nextStep": "Request for proposals",
+   "sources": [
+    {
+     "id": "sb-2025-art23"
+    },
+    {
+     "id": "votes-2025-atm"
+    }
+   ]
+  },
+  {
+   "id": "p-lowell",
+   "name": "Lowell Street affordable homes",
+   "kind": "housing",
+   "status": "proposed",
+   "plain": "About 40 affordable homes on town parcel 68-44. The Housing Trust's money may support it.",
+   "address": "Lowell Street, parcel 68-44",
+   "size": "40 homes, all affordable",
+   "sources": [
+    {
+     "id": "sb-2026-art10",
+     "quote": "Support creation of 40 units of 100% Affordable Housing on Lowell Street Parcel 68-44",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "id": "p-lhs",
+   "name": "New Lexington High School",
+   "kind": "school",
+   "status": "under construction",
+   "plain": "A new building on today's playing fields, next to the old school, which stays open until the new one is done. The state is expected to pay about $121 million of the $659.7 million cost.",
+   "address": "251 Waltham Street",
+   "lat": 42.443371,
+   "lon": -71.23307,
+   "size": "About 507,000 square feet",
+   "nextStep": "Students move in, planned for September 2029",
+   "sources": [
+    {
+     "id": "sbc-2026-11",
+     "quote": "The project remains on track for substantial completion in mid-July 2029, with a September 2029 move-in date being planned",
+     "page": 1
+    },
+    {
+     "id": "ac-2025-stm2",
+     "page": 11
+    },
+    {
+     "id": "budget-fy2027"
+    }
+   ]
+  },
+  {
+   "id": "p-harrington",
+   "name": "Harrington playing fields",
+   "kind": "park",
+   "status": "approved",
+   "plain": "Two full-size grass fields where the old school offices stand. The offices come down first.",
+   "address": "146 Maple Street",
+   "lat": 42.444569,
+   "lon": -71.199356,
+   "size": "2 fields",
+   "sources": [
+    {
+     "id": "sb-2026-art10"
+    },
+    {
+     "id": "sb-2025-art16"
+    }
+   ]
+  },
+  {
+   "id": "p-440",
+   "name": "440 Bedford Street laboratory",
+   "kind": "commercial",
+   "status": "proposed",
+   "plain": "Finished outside in 2024 and empty since. PharmaEssentia plans its North American head office there, with more than 700 jobs, in exchange for a tax break.",
+   "address": "440 Bedford Street",
+   "lat": 42.4732,
+   "lon": -71.2499,
+   "size": "At least $125 million investment",
+   "nextStep": "Select Board vote on the final tax agreement",
+   "sources": [
+    {
+     "id": "sb-2026-stm2-art2"
+    },
+    {
+     "id": "pb-2026-stm2"
+    },
+    {
+     "id": "ac-2026-stm2"
+    }
+   ],
+   "approx": true
+  },
+  {
+   "id": "p-carts",
+   "name": "Trash carts and automated pickup",
+   "kind": "trash",
+   "status": "approved",
+   "plain": "Every household gets wheeled carts. The Select Board still has to choose the sizes and rules.",
+   "size": "All households",
+   "nextStep": "Select Board vote on the program",
+   "sources": [
+    {
+     "id": "sb-2026-art23"
+    },
+    {
+     "id": "sb-2026-art31"
+    }
+   ]
+  },
+  {
+   "id": "p-zoning27",
+   "name": "Seven zoning changes for spring 2027",
+   "kind": "zoning",
+   "status": "proposed",
+   "plain": "The Planning Board wants Town Meeting to vote on data centers and a pause on them, distribution centers, storage buildings, smaller limits for special residential developments, and fixes.",
+   "nextStep": "Planning Board hearings begin in February 2027",
+   "sources": [
+    {
+     "id": "page-zoning2027",
+     "quote": "The Planning Board has requested seven zoning amendment articles for the 2027 Annual Town Meeting"
+    }
+   ]
+  },
+  {
+   "id": "p-munroe",
+   "name": "Munroe Center for the Arts addition",
+   "kind": "arts",
+   "status": "proposed",
+   "plain": "Three floors on a footprint of about 1,000 square feet, with an elevator and an outdoor stage area.",
+   "address": "1403 Massachusetts Avenue",
+   "lat": 42.443218,
+   "lon": -71.218048,
+   "size": "About 1,000 square feet on the ground",
+   "sources": [
+    {
+     "id": "page-munroe"
+    }
+   ]
+  },
+  {
+   "id": "p-fairland",
+   "name": "Fairland Street water booster pump",
+   "kind": "utility",
+   "status": "complete",
+   "plain": "Raises water pressure for some homes on Fairland Street, Eastern Avenue and Deering Avenue. It is due to switch on January 5, 2027.",
+   "address": "Fairland Street",
+   "lat": 42.443558,
+   "lon": -71.248589,
+   "nextStep": "Pump switches on",
+   "nextDate": "2027-01-05",
+   "sources": [
+    {
+     "id": "page-engineering",
+     "quote": "The station is scheduled to be activated on January 5th, 2027"
+    }
+   ],
+   "approx": true
+  },
+  {
+   "id": "p-grove",
+   "name": "Grove Street culvert",
+   "kind": "road",
+   "status": "complete",
+   "plain": "The pipe under the road was lined instead of dug up. Planting follows in spring.",
+   "address": "Grove Street, near I-95",
+   "sources": [
+    {
+     "id": "page-engineering",
+     "quote": "The culvert lining work on Grove Street near the Interstate 95 bridge has been completed"
+    }
+   ]
+  },
+  {
+   "id": "p-marrett-bridge",
+   "name": "Marrett Road bridge over I-95",
+   "kind": "road",
+   "status": "under construction",
+   "plain": "A state project, nearly finished, with new roundabouts. Small fixes follow in spring.",
+   "address": "Marrett Road at I-95",
+   "sources": [
+    {
+     "id": "page-engineering"
+    }
+   ]
+  },
+  {
+   "id": "p-beacons",
+   "name": "Flashing lights where the bikeway crosses streets",
+   "kind": "road",
+   "status": "under construction",
+   "plain": "Working at five crossings. Fottler Avenue and Bow Street are next.",
+   "address": "Minuteman Bikeway",
+   "sources": [
+    {
+     "id": "page-engineering"
+    }
+   ]
+  }
+ ]
+}

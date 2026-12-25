@@ -1,0 +1,337 @@
+{
+ "date": "2026-12-25",
+ "source": "page-officials",
+ "bodies": [
+  {
+   "id": "town-meeting",
+   "name": "Town Meeting",
+   "kind": "elected",
+   "power": "final",
+   "role": "The town's legislature. About 190 elected members, from nine precincts, plus a few officials who are members by office. It has the last word on the budget, borrowing, town bylaws and zoning.",
+   "decides": [
+    "budget",
+    "borrowing",
+    "bylaws",
+    "zoning"
+   ],
+   "sources": [
+    {
+     "id": "votes-2026-atm"
+    }
+   ],
+   "meets": "Annual session from late March, plus special sessions in the fall"
+  },
+  {
+   "id": "select-board",
+   "name": "Select Board",
+   "kind": "elected",
+   "power": "final",
+   "role": "Five members run the town between Town Meetings: contracts, licenses, tax rates by class, land sales Town Meeting has allowed. It also advises Town Meeting on each article.",
+   "decides": [
+    "contracts",
+    "licenses",
+    "business tax rate",
+    "town policy"
+   ],
+   "sources": [
+    {
+     "id": "page-officials"
+    }
+   ],
+   "meets": "Most Mondays, evening",
+   "seats": 5
+  },
+  {
+   "id": "planning-board",
+   "name": "Planning Board",
+   "kind": "elected",
+   "power": "final",
+   "role": "Decides large site plans and subdivisions. On zoning changes it only advises Town Meeting.",
+   "decides": [
+    "site plans",
+    "subdivisions",
+    "advice on zoning"
+   ],
+   "sources": [
+    {
+     "id": "page-officials"
+    }
+   ],
+   "meets": "Two or three Wednesdays a month, 6 pm, online",
+   "seats": 5
+  },
+  {
+   "id": "school-committee",
+   "name": "School Committee",
+   "kind": "elected",
+   "power": "final",
+   "role": "Runs the school district and decides how the school budget is split. Town Meeting sets the total.",
+   "decides": [
+    "school policy",
+    "school spending"
+   ],
+   "sources": [
+    {
+     "id": "page-officials"
+    },
+    {
+     "id": "sb-2026-art4"
+    }
+   ],
+   "meets": "Tuesdays, evening"
+  },
+  {
+   "id": "zoning-board",
+   "name": "Zoning Board of Appeals",
+   "kind": "appointed",
+   "power": "final",
+   "role": "Decides exceptions to the zoning rules, one property at a time.",
+   "decides": [
+    "variances",
+    "special permits"
+   ],
+   "sources": [
+    {
+     "id": "agenda-zba-2027-01-14"
+    }
+   ],
+   "meets": "Thursdays, evening"
+  },
+  {
+   "id": "conservation",
+   "name": "Conservation Commission",
+   "kind": "appointed",
+   "power": "final",
+   "role": "Decides work near wetlands and streams under state and town rules.",
+   "decides": [
+    "wetlands permits"
+   ],
+   "sources": [
+    {
+     "id": "agenda-concom-2027-01-05"
+    }
+   ],
+   "meets": "Tuesdays, evening"
+  },
+  {
+   "id": "historic",
+   "name": "Historic Districts Commission",
+   "kind": "appointed",
+   "power": "final",
+   "role": "Decides changes to the outside of buildings in the historic districts.",
+   "decides": [
+    "historic district permits"
+   ],
+   "sources": [
+    {
+     "id": "page-clarke16"
+    }
+   ],
+   "meets": "Thursdays, evening"
+  },
+  {
+   "id": "appropriation",
+   "name": "Appropriation Committee",
+   "kind": "appointed",
+   "power": "advisory",
+   "role": "Nine residents who study the budget and tell Town Meeting how they would vote on anything that costs money.",
+   "decides": [
+    "advice on spending"
+   ],
+   "sources": [
+    {
+     "id": "ac-2026-atm"
+    }
+   ],
+   "seats": 9,
+   "reportsTo": "town-meeting"
+  },
+  {
+   "id": "sbc",
+   "name": "School Building Committee",
+   "kind": "appointed",
+   "power": "advisory",
+   "role": "Oversees the new high school: design, schedule and spending.",
+   "decides": [
+    "high school project"
+   ],
+   "sources": [
+    {
+     "id": "sbc-2026-11"
+    }
+   ],
+   "meets": "Usually the third Monday, noon",
+   "reportsTo": "select-board"
+  },
+  {
+   "id": "voters",
+   "name": "Town voters",
+   "kind": "elected",
+   "power": "final",
+   "role": "Voters elect the boards, and decide at the polls whether a big project may raise taxes above the usual limit.",
+   "decides": [
+    "elections",
+    "debt outside the tax limit"
+   ],
+   "sources": [
+    {
+     "id": "sb-2026-art30"
+    },
+    {
+     "id": "ac-2025-stm2"
+    }
+   ],
+   "meets": "First Tuesday of March"
+  }
+ ],
+ "pathways": [
+  {
+   "id": "w-apartments",
+   "question": "New apartments in a village district",
+   "steps": [
+    {
+     "body": "planning-board",
+     "does": "Reviews the site plan. The use is already allowed, so the review is about the details"
+    },
+    {
+     "body": "conservation",
+     "does": "Votes too if the site is near wetlands"
+    },
+    {
+     "body": "historic",
+     "does": "Votes too if it is in a historic district"
+    }
+   ],
+   "say": "Write to planning@lexingtonma.gov before the hearing, or speak at it. Town Meeting has no vote on a single building.",
+   "sources": [
+    {
+     "id": "page-clarke16"
+    },
+    {
+     "id": "page-bedford475"
+    },
+    {
+     "id": "mbta-developments"
+    }
+   ]
+  },
+  {
+   "id": "w-zoning",
+   "question": "A change to the zoning rules",
+   "steps": [
+    {
+     "body": "planning-board",
+     "does": "Holds hearings and gives advice"
+    },
+    {
+     "body": "select-board",
+     "does": "Gives its own advice"
+    },
+    {
+     "body": "town-meeting",
+     "does": "Decides. Most changes need two thirds"
+    }
+   ],
+   "say": "Speak at the Planning Board hearings in February and March, and write to your precinct's Town Meeting members.",
+   "sources": [
+    {
+     "id": "page-zoning2027"
+    },
+    {
+     "id": "pb-2025-stm1"
+    }
+   ]
+  },
+  {
+   "id": "w-budget",
+   "question": "The town and school budget",
+   "steps": [
+    {
+     "body": "school-committee",
+     "does": "Votes the school request and decides the lines inside it"
+    },
+    {
+     "body": "select-board",
+     "does": "Votes the whole recommended budget, on February 8 this winter"
+    },
+    {
+     "body": "appropriation",
+     "does": "Advises Town Meeting"
+    },
+    {
+     "body": "town-meeting",
+     "does": "Adopts it, from late March"
+    }
+   ],
+   "say": "Speak at a budget hearing in January, or write to your precinct's Town Meeting members before late March.",
+   "sources": [
+    {
+     "id": "page-fy2028"
+    },
+    {
+     "id": "sb-2026-art4"
+    }
+   ]
+  },
+  {
+   "id": "w-big-building",
+   "question": "A big building that raises taxes, like the high school",
+   "steps": [
+    {
+     "body": "town-meeting",
+     "does": "Approves the borrowing by two thirds"
+    },
+    {
+     "body": "voters",
+     "does": "Decide at the polls whether the payments may go above the usual tax limit"
+    }
+   ],
+   "say": "You vote on this one yourself, by secret ballot.",
+   "sources": [
+    {
+     "id": "ac-2025-stm2",
+     "page": 10
+    }
+   ]
+  },
+  {
+   "id": "w-article",
+   "question": "An idea of your own",
+   "steps": [
+    {
+     "body": "select-board",
+     "does": "Puts a citizen petition on the list for Town Meeting and gives advice"
+    },
+    {
+     "body": "town-meeting",
+     "does": "Debates and votes"
+    }
+   ],
+   "say": "Citizen petitions passed even when the Select Board majority was against them, as with the 2026 fee on large new houses.",
+   "sources": [
+    {
+     "id": "votes-2026-atm"
+    },
+    {
+     "id": "sb-2026-art25"
+    }
+   ]
+  },
+  {
+   "id": "w-addition",
+   "question": "An addition or garage that breaks a zoning rule",
+   "steps": [
+    {
+     "body": "zoning-board",
+     "does": "Holds a hearing and votes"
+    }
+   ],
+   "say": "Neighbors can write or speak at the hearing.",
+   "sources": [
+    {
+     "id": "agenda-zba-2027-01-14"
+    }
+   ]
+  }
+ ]
+}

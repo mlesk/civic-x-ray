@@ -1,0 +1,178 @@
+{
+ "date": "2026-11-09",
+ "source": "votes-2026-stm1",
+ "decisions": [
+  {
+   "id": "d-2026-11-09-a3",
+   "date": "2026-11-09",
+   "body": "town-meeting",
+   "file": "Article 3",
+   "title": "Use $2.5 million of savings to lower tax bills",
+   "plain": "Together with $800,000 voted in April, $3.3 million of savings goes against the first high school payments this year.",
+   "kind": "budget",
+   "topic": "taxes",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 146,
+    "no": 0,
+    "abstain": 1
+   },
+   "sources": [
+    {
+     "id": "votes-2026-stm1",
+     "quote": "11-09-2026 Adopted Unanimously 146-0-1"
+    },
+    {
+     "id": "evotes-2026-11-09"
+    },
+    {
+     "id": "sb-2026-stm1-art3"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ],
+   "amount": 2500000,
+   "project": "p-lhs"
+  },
+  {
+   "id": "d-2026-11-09-a4",
+   "date": "2026-11-09",
+   "body": "town-meeting",
+   "file": "Article 4",
+   "title": "Adjust the fiscal 2027 budget",
+   "plain": "Small changes, mostly lower insurance and water costs.",
+   "kind": "budget",
+   "topic": "budget",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 146,
+    "no": 0,
+    "abstain": 1
+   },
+   "sources": [
+    {
+     "id": "votes-2026-stm1",
+     "quote": "11-09-2026 Adopted Unanimously 146-0-1"
+    },
+    {
+     "id": "evotes-2026-11-09"
+    },
+    {
+     "id": "sb-2026-stm1-art4"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ]
+  },
+  {
+   "id": "d-2026-11-09-a6",
+   "date": "2026-11-09",
+   "body": "town-meeting",
+   "file": "Article 6",
+   "title": "Pay for mattress and bulky item pickup from fees",
+   "plain": "Up to $175,000 a year from the fees residents pay.",
+   "kind": "budget",
+   "topic": "trash",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 143,
+    "no": 0,
+    "abstain": 2
+   },
+   "sources": [
+    {
+     "id": "votes-2026-stm1",
+     "quote": "143-0-2"
+    },
+    {
+     "id": "evotes-2026-11-09"
+    },
+    {
+     "id": "sb-2026-stm1-art6"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ],
+   "amount": 175000
+  }
+ ],
+ "meetings": [
+  {
+   "id": "m-town-meeting-2026-11-09",
+   "body": "town-meeting",
+   "date": "2026-11-09",
+   "status": "held",
+   "items": [
+    "Savings used to lower tax bills"
+   ],
+   "sources": [
+    {
+     "id": "votes-2026-stm1"
+    }
+   ]
+  }
+ ]
+}

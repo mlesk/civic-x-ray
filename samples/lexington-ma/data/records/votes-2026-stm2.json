@@ -1,0 +1,80 @@
+{
+ "date": "2026-12-21",
+ "source": "votes-2026-stm2",
+ "decisions": [
+  {
+   "id": "d-2026-12-21-a2",
+   "date": "2026-12-21",
+   "body": "town-meeting",
+   "file": "Article 2",
+   "title": "Tax break for a drug company at 440 Bedford Street",
+   "plain": "Lets the Select Board sign a 10-year deal with PharmaEssentia. The company must invest at least $125 million, and its savings are capped at 8% of that. The Select Board still has to approve the final agreement.",
+   "kind": "contract",
+   "topic": "taxes",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 160,
+    "no": 0,
+    "abstain": 1
+   },
+   "sources": [
+    {
+     "id": "votes-2026-stm2",
+     "quote": "12-21-2026 Adopted 160-0-1"
+    },
+    {
+     "id": "evotes-2026-12-21"
+    },
+    {
+     "id": "sb-2026-stm2-art2"
+    },
+    {
+     "id": "ac-2026-stm2"
+    },
+    {
+     "id": "pb-2026-stm2"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ],
+   "project": "p-440"
+  }
+ ],
+ "meetings": [
+  {
+   "id": "m-town-meeting-2026-12-21",
+   "body": "town-meeting",
+   "date": "2026-12-21",
+   "status": "held",
+   "items": [
+    "Tax agreement for 440 Bedford Street"
+   ],
+   "sources": [
+    {
+     "id": "votes-2026-stm2"
+    }
+   ]
+  }
+ ]
+}

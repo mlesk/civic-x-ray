@@ -1,0 +1,42 @@
+{
+ "date": "2026-12-09",
+ "source": "page-maple25",
+ "decisions": [
+  {
+   "id": "d-2026-12-09-maple25",
+   "date": "2026-12-09",
+   "body": "planning-board",
+   "title": "Put off a decision on splitting 25 Maple Street",
+   "plain": "Talks go on January 13. Written comments are due by 4:30 pm on January 7.",
+   "kind": "zoning",
+   "topic": "housing",
+   "outcome": "tabled",
+   "voteType": "unknown",
+   "project": "p-maple25",
+   "sources": [
+    {
+     "id": "page-maple25",
+     "quote": "On Wednesday, December 9, 2026, the Planning Board voted to continue the discussion to Wednesday, January 13"
+    }
+   ]
+  }
+ ],
+ "meetings": [
+  {
+   "id": "m-planning-board-2027-01-13",
+   "body": "planning-board",
+   "date": "2027-01-13",
+   "status": "upcoming",
+   "items": [
+    "Splitting 25 Maple Street into two lots"
+   ],
+   "sources": [
+    {
+     "id": "page-maple25"
+    }
+   ],
+   "place": "Online, on Zoom",
+   "comment": "Written comments to planning@lexingtonma.gov by 4:30 pm on Thursday, January 7"
+  }
+ ]
+}

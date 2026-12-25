@@ -1,0 +1,413 @@
+{
+ "date": "2026-02-26",
+ "source": "budget-fy2027",
+ "budget": [
+  {
+   "year": 2027,
+   "stage": "adopted",
+   "flow": "spending",
+   "fund": "Operating budget",
+   "category": "Lexington Public Schools",
+   "amount": 153054248,
+   "sources": [
+    {
+     "id": "motion-2026-art4"
+    }
+   ]
+  },
+  {
+   "year": 2027,
+   "stage": "adopted",
+   "flow": "spending",
+   "fund": "Operating budget",
+   "category": "Minuteman vocational school",
+   "amount": 4095846,
+   "sources": [
+    {
+     "id": "motion-2026-art4"
+    }
+   ]
+  },
+  {
+   "year": 2027,
+   "stage": "adopted",
+   "flow": "spending",
+   "fund": "Operating budget",
+   "category": "Health insurance, pensions and other benefits",
+   "amount": 57371680,
+   "sources": [
+    {
+     "id": "motion-2026-art4"
+    }
+   ]
+  },
+  {
+   "year": 2027,
+   "stage": "adopted",
+   "flow": "spending",
+   "fund": "Operating budget",
+   "category": "Property insurance and solar payments",
+   "amount": 2043542,
+   "sources": [
+    {
+     "id": "motion-2026-art4"
+    }
+   ]
+  },
+  {
+   "year": 2027,
+   "stage": "adopted",
+   "flow": "spending",
+   "fund": "Operating budget",
+   "category": "Debt payments within the tax limit",
+   "amount": 6274815,
+   "sources": [
+    {
+     "id": "motion-2026-art4"
+    }
+   ]
+  },
+  {
+   "year": 2027,
+   "stage": "adopted",
+   "flow": "spending",
+   "fund": "Operating budget",
+   "category": "Reserve fund",
+   "amount": 1000000,
+   "sources": [
+    {
+     "id": "motion-2026-art4"
+    }
+   ]
+  },
+  {
+   "year": 2027,
+   "stage": "adopted",
+   "flow": "spending",
+   "fund": "Operating budget",
+   "category": "Building upkeep",
+   "amount": 15530142,
+   "sources": [
+    {
+     "id": "motion-2026-art4"
+    }
+   ]
+  },
+  {
+   "year": 2027,
+   "stage": "adopted",
+   "flow": "spending",
+   "fund": "Operating budget",
+   "category": "Public works",
+   "amount": 14849883,
+   "sources": [
+    {
+     "id": "motion-2026-art4"
+    }
+   ]
+  },
+  {
+   "year": 2027,
+   "stage": "adopted",
+   "flow": "spending",
+   "fund": "Operating budget",
+   "category": "Police",
+   "amount": 9701473,
+   "sources": [
+    {
+     "id": "motion-2026-art4"
+    }
+   ]
+  },
+  {
+   "year": 2027,
+   "stage": "adopted",
+   "flow": "spending",
+   "fund": "Operating budget",
+   "category": "Fire",
+   "amount": 9481822,
+   "sources": [
+    {
+     "id": "motion-2026-art4"
+    }
+   ]
+  },
+  {
+   "year": 2027,
+   "stage": "adopted",
+   "flow": "spending",
+   "fund": "Operating budget",
+   "category": "Library",
+   "amount": 3762283,
+   "sources": [
+    {
+     "id": "motion-2026-art4"
+    }
+   ]
+  },
+  {
+   "year": 2027,
+   "stage": "adopted",
+   "flow": "spending",
+   "fund": "Operating budget",
+   "category": "Human services and health",
+   "amount": 2388856,
+   "sources": [
+    {
+     "id": "motion-2026-art4"
+    }
+   ]
+  },
+  {
+   "year": 2027,
+   "stage": "adopted",
+   "flow": "spending",
+   "fund": "Operating budget",
+   "category": "Planning, housing and building permits",
+   "amount": 2542629,
+   "sources": [
+    {
+     "id": "motion-2026-art4"
+    }
+   ]
+  },
+  {
+   "year": 2027,
+   "stage": "adopted",
+   "flow": "spending",
+   "fund": "Operating budget",
+   "category": "Town offices and technology",
+   "amount": 10377593,
+   "sources": [
+    {
+     "id": "motion-2026-art4"
+    }
+   ]
+  },
+  {
+   "year": 2027,
+   "stage": "adopted",
+   "flow": "spending",
+   "fund": "Operating budget",
+   "category": "Total",
+   "amount": 292474812,
+   "total": true,
+   "sources": [
+    {
+     "id": "motion-2026-art4"
+    }
+   ]
+  },
+  {
+   "year": 2026,
+   "stage": "adopted",
+   "flow": "spending",
+   "fund": "Operating budget",
+   "category": "Lexington Public Schools",
+   "amount": 146033333,
+   "sources": [
+    {
+     "id": "budget-fy2027",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "year": 2026,
+   "stage": "adopted",
+   "flow": "spending",
+   "fund": "Operating budget",
+   "category": "Minuteman vocational school",
+   "amount": 3569482,
+   "sources": [
+    {
+     "id": "budget-fy2027",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "year": 2026,
+   "stage": "adopted",
+   "flow": "spending",
+   "fund": "Operating budget",
+   "category": "Health insurance, pensions and other benefits",
+   "amount": 53368693,
+   "sources": [
+    {
+     "id": "budget-fy2027",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "year": 2026,
+   "stage": "adopted",
+   "flow": "spending",
+   "fund": "Operating budget",
+   "category": "Property insurance and solar payments",
+   "amount": 1867696,
+   "sources": [
+    {
+     "id": "budget-fy2027",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "year": 2026,
+   "stage": "adopted",
+   "flow": "spending",
+   "fund": "Operating budget",
+   "category": "Debt payments within the tax limit",
+   "amount": 5983068,
+   "sources": [
+    {
+     "id": "budget-fy2027",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "year": 2026,
+   "stage": "adopted",
+   "flow": "spending",
+   "fund": "Operating budget",
+   "category": "Reserve fund",
+   "amount": 850000,
+   "sources": [
+    {
+     "id": "budget-fy2027",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "year": 2026,
+   "stage": "adopted",
+   "flow": "spending",
+   "fund": "Operating budget",
+   "category": "Building upkeep",
+   "amount": 15189172,
+   "sources": [
+    {
+     "id": "budget-fy2027",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "year": 2026,
+   "stage": "adopted",
+   "flow": "spending",
+   "fund": "Operating budget",
+   "category": "Public works",
+   "amount": 14083928,
+   "sources": [
+    {
+     "id": "budget-fy2027",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "year": 2026,
+   "stage": "adopted",
+   "flow": "spending",
+   "fund": "Operating budget",
+   "category": "Police",
+   "amount": 9745978,
+   "sources": [
+    {
+     "id": "budget-fy2027",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "year": 2026,
+   "stage": "adopted",
+   "flow": "spending",
+   "fund": "Operating budget",
+   "category": "Fire",
+   "amount": 9458988,
+   "sources": [
+    {
+     "id": "budget-fy2027",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "year": 2026,
+   "stage": "adopted",
+   "flow": "spending",
+   "fund": "Operating budget",
+   "category": "Library",
+   "amount": 3691461,
+   "sources": [
+    {
+     "id": "budget-fy2027",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "year": 2026,
+   "stage": "adopted",
+   "flow": "spending",
+   "fund": "Operating budget",
+   "category": "Human services and health",
+   "amount": 2264621,
+   "sources": [
+    {
+     "id": "budget-fy2027",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "year": 2026,
+   "stage": "adopted",
+   "flow": "spending",
+   "fund": "Operating budget",
+   "category": "Planning, housing and building permits",
+   "amount": 2465236,
+   "sources": [
+    {
+     "id": "budget-fy2027",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "year": 2026,
+   "stage": "adopted",
+   "flow": "spending",
+   "fund": "Operating budget",
+   "category": "Town offices and technology",
+   "amount": 9397192,
+   "sources": [
+    {
+     "id": "budget-fy2027",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "year": 2026,
+   "stage": "adopted",
+   "flow": "spending",
+   "fund": "Operating budget",
+   "category": "Total",
+   "amount": 277968848,
+   "total": true,
+   "sources": [
+    {
+     "id": "budget-fy2027",
+     "page": 34
+    }
+   ]
+  }
+ ]
+}

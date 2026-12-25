@@ -393,6 +393,8 @@ function start(data) {
   $('#town').textContent = D.town.name + (D.town.state ? ', ' + D.town.state : '');
   $('#scope').textContent = `${D.town.sample ? 'Sample data for a made-up town. ' : ''}${day(D.town.asOf, {month: 'long', year: 'numeric'})} edition. Public records, ${day(D.town.period.from, {month: 'short', year: 'numeric'})} to ${day(D.town.period.to, {month: 'short', year: 'numeric'})}`;
   $('#foot').textContent = `${D.town.sample ? D.town.sample + ' ' : ''}Collected ${day(D.town.asOf)}. ${D.town.sample ? '' : `Written with AI from public records. Not made or checked by the government of ${D.town.name}. `}Open the linked document before you rely on a detail.${D.town.contact ? ` Corrections: ${D.town.contact}` : ''}`;
+  const made = D.town.madeWith; // the project that made this page
+  if (made && safeUrl(made.url)) $('#scope').insertAdjacentHTML('beforeend', `. <a href="${safeUrl(made.url)}" style="color:inherit">Made with ${esc(made.name || made.url)}</a>`), $('#foot').insertAdjacentHTML('beforeend', ` Made with <a href="${safeUrl(made.url)}">${esc(made.name || made.url)}</a>${made.does ? `, ${esc(made.does)}` : ''}.`);
   addEventListener('hashchange', () => show(location.hash.slice(1)));
   document.addEventListener('click', e => {
     const t = e.target.closest('[data-open],[data-close],[data-jump]');

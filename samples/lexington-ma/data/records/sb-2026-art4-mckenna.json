@@ -1,0 +1,27 @@
+{
+ "date": "2026-04-27",
+ "source": "sb-2026-art4-mckenna",
+ "decisions": [
+  {
+   "id": "d-2026-04-27-sb4m",
+   "date": "2026-04-27",
+   "body": "select-board",
+   "title": "Advice: add one-time money to the school budget",
+   "plain": "All five were against using one-time savings for school pay. Town Meeting still raised the school budget by $375,000 beyond the proposal and the new reading curriculum.",
+   "kind": "other",
+   "topic": "schools",
+   "outcome": "not recommended",
+   "voteType": "tally",
+   "tally": {
+    "yes": 0,
+    "no": 5
+   },
+   "sources": [
+    {
+     "id": "sb-2026-art4-mckenna",
+     "quote": "The Select Board is unanimously opposed to the amendment."
+    }
+   ]
+  }
+ ]
+}

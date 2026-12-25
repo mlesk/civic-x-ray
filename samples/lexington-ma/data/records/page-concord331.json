@@ -1,0 +1,24 @@
+{
+ "date": "2026-04-28",
+ "source": "page-concord331",
+ "decisions": [
+  {
+   "id": "d-2026-04-28-concord331",
+   "date": "2026-04-28",
+   "body": "planning-board",
+   "title": "Approve a new design with 184 homes at 331 Concord Avenue",
+   "plain": "The plan has shrunk from 200 homes in 2024 to 187 and now 184, with a taller rear section.",
+   "kind": "zoning",
+   "topic": "housing",
+   "outcome": "passed",
+   "voteType": "unknown",
+   "project": "p-concord331",
+   "sources": [
+    {
+     "id": "page-concord331",
+     "quote": "changing the number of dwelling units from 187 to 184"
+    }
+   ]
+  }
+ ]
+}

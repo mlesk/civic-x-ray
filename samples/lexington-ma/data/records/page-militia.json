@@ -1,0 +1,24 @@
+{
+ "date": "2025-03-12",
+ "source": "page-militia",
+ "decisions": [
+  {
+   "id": "d-2025-03-12-militia",
+   "date": "2025-03-12",
+   "body": "planning-board",
+   "title": "Approve 292 homes at 3 to 5 Militia Drive",
+   "plain": "The page says the vote was unanimous.",
+   "kind": "zoning",
+   "topic": "housing",
+   "outcome": "passed",
+   "voteType": "unknown",
+   "project": "p-militia",
+   "sources": [
+    {
+     "id": "page-militia",
+     "quote": "voted unanimously on March 12, 2025 to approve the site plan review proposal"
+    }
+   ]
+  }
+ ]
+}

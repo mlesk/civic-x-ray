@@ -1,0 +1,24 @@
+{
+ "date": "2026-09-16",
+ "source": "page-bedford80",
+ "decisions": [
+  {
+   "id": "d-2026-09-16-bedford80",
+   "date": "2026-09-16",
+   "body": "planning-board",
+   "title": "Approve 31 homes at 80 Bedford Street",
+   "plain": "The historic house is moved and a barn comes down.",
+   "kind": "zoning",
+   "topic": "housing",
+   "outcome": "passed",
+   "voteType": "unknown",
+   "project": "p-bedford80",
+   "sources": [
+    {
+     "id": "page-bedford80",
+     "quote": "The Planning Board voted to approve this application on September 16, 2026"
+    }
+   ]
+  }
+ ]
+}

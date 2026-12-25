@@ -1,0 +1,24 @@
+{
+ "date": "2025-04-17",
+ "source": "page-hartwell7",
+ "decisions": [
+  {
+   "id": "d-2025-04-17-hartwell7",
+   "date": "2025-04-17",
+   "body": "planning-board",
+   "title": "Approve 130 homes at 7 Hartwell Avenue",
+   "plain": "The page says the vote was unanimous.",
+   "kind": "zoning",
+   "topic": "housing",
+   "outcome": "passed",
+   "voteType": "unknown",
+   "project": "p-hartwell7",
+   "sources": [
+    {
+     "id": "page-hartwell7",
+     "quote": "unanimously voted to approve this application, two (2) waivers, and special permit on April 17, 2025"
+    }
+   ]
+  }
+ ]
+}

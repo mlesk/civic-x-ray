@@ -1,0 +1,62 @@
+{
+ "date": "2026-12-25",
+ "source": "page-fy2028",
+ "meetings": [
+  {
+   "id": "m-school-committee-2027-01-12",
+   "body": "school-committee",
+   "date": "2027-01-12",
+   "status": "upcoming",
+   "items": [
+    "Superintendent presents the fiscal 2028 school budget"
+   ],
+   "sources": [
+    {
+     "id": "page-fy2028"
+    }
+   ]
+  },
+  {
+   "id": "m-select-board-2027-01-22",
+   "body": "select-board",
+   "date": "2027-01-22",
+   "status": "upcoming",
+   "items": [
+    "Town manager presents the first fiscal 2028 budget"
+   ],
+   "sources": [
+    {
+     "id": "page-fy2028"
+    }
+   ]
+  },
+  {
+   "id": "m-select-board-2027-01-27",
+   "body": "select-board",
+   "date": "2027-01-27",
+   "status": "upcoming",
+   "items": [
+    "Budget Summit V: the town manager's preliminary budget"
+   ],
+   "sources": [
+    {
+     "id": "page-fy2028"
+    }
+   ]
+  },
+  {
+   "id": "m-select-board-2027-01-06",
+   "body": "select-board",
+   "date": "2027-01-06",
+   "status": "upcoming",
+   "items": [
+    "Budget Summit IV with the School, Appropriation and Capital committees"
+   ],
+   "sources": [
+    {
+     "id": "page-fy2028"
+    }
+   ]
+  }
+ ]
+}

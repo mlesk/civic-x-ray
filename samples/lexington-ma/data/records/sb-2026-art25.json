@@ -1,0 +1,49 @@
+{
+ "date": "2026-04-08",
+ "source": "sb-2026-art25",
+ "decisions": [
+  {
+   "id": "d-2026-04-08-sb25",
+   "date": "2026-04-08",
+   "body": "select-board",
+   "title": "Advice: ask the state to allow a fee on large new houses",
+   "plain": "Town Meeting passed it against the board's majority.",
+   "kind": "other",
+   "topic": "housing",
+   "outcome": "not recommended",
+   "voteType": "tally",
+   "tally": {
+    "yes": 2,
+    "no": 3
+   },
+   "sources": [
+    {
+     "id": "sb-2026-art25",
+     "quote": "The Select Board has 2 members in support (Pato and Sandeen) of the article and 3 members against (Hai, Lucente, and Kumar)."
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    },
+    {
+     "person": "j-hai",
+     "vote": "no"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "no"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "no"
+    }
+   ]
+  }
+ ]
+}

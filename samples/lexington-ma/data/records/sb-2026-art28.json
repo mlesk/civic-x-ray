@@ -1,0 +1,27 @@
+{
+ "date": "2026-04-08",
+ "source": "sb-2026-art28",
+ "decisions": [
+  {
+   "id": "d-2026-04-08-sb28",
+   "date": "2026-04-08",
+   "body": "select-board",
+   "title": "Advice: speed humps on Walnut Street",
+   "plain": "A fifth member waited to hear the debate. The statement gives no names.",
+   "kind": "other",
+   "topic": "roads",
+   "outcome": "recommended",
+   "voteType": "tally",
+   "tally": {
+    "yes": 3,
+    "no": 1
+   },
+   "sources": [
+    {
+     "id": "sb-2026-art28",
+     "quote": "the Select Board has 3 members that support its passage, 1 member who oppose it and 1 member waiting for town meeting discussion."
+    }
+   ]
+  }
+ ]
+}

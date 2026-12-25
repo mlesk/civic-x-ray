@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-25",
+ "source": "agenda-zba-2027-01-14",
+ "meetings": [
+  {
+   "id": "m-zoning-board-2027-01-14",
+   "body": "zoning-board",
+   "date": "2027-01-14",
+   "status": "upcoming",
+   "items": [
+    "A larger accessory apartment at 27 Sanderson Road"
+   ],
+   "sources": [
+    {
+     "id": "agenda-zba-2027-01-14"
+    }
+   ],
+   "time": "7:00 pm",
+   "place": "Online, on Zoom",
+   "comment": "Written comments to zoning@lexingtonma.gov by 4:30 pm on Thursday, January 7"
+  }
+ ]
+}

@@ -1,0 +1,924 @@
+{
+ "date": "2025-04-14",
+ "source": "votes-2025-atm",
+ "decisions": [
+  {
+   "id": "d-2025-04-14-a30",
+   "date": "2025-04-14",
+   "body": "town-meeting",
+   "file": "Article 30",
+   "title": "Change how affordable homes are counted in some developments",
+   "plain": "Special residential developments now count their affordable share from the space they really build, not the most the lot could hold. Town Meeting first voted on March 24, reopened it, and raised the minimum share to 17.6%.",
+   "kind": "zoning",
+   "topic": "housing",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 139,
+    "no": 23,
+    "abstain": 2
+   },
+   "sources": [
+    {
+     "id": "votes-2025-atm",
+     "quote": "3-24-2025 Adopted, as Amended (2/3) 139-23-2"
+    },
+    {
+     "id": "evotes-2025-04-14"
+    },
+    {
+     "id": "sb-2025-art30"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ]
+  },
+  {
+   "id": "d-2025-03-24-a31",
+   "date": "2025-03-24",
+   "body": "town-meeting",
+   "file": "Article 31",
+   "title": "Update the flood zone map",
+   "plain": "Brings the zoning map in line with new federal flood maps.",
+   "kind": "zoning",
+   "topic": "zoning",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 174,
+    "no": 0,
+    "abstain": 3
+   },
+   "sources": [
+    {
+     "id": "votes-2025-atm",
+     "quote": "3-24-2025 Adopted (2/3) 174-0-3"
+    },
+    {
+     "id": "evotes-2025-03-24"
+    },
+    {
+     "id": "sb-2025-art31"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ]
+  },
+  {
+   "id": "d-2025-03-24-a33",
+   "date": "2025-03-24",
+   "body": "town-meeting",
+   "file": "Article 33",
+   "title": "Zoning staff no longer check every other town law",
+   "plain": "Removes a phrase that made zoning approval depend on all other bylaws.",
+   "kind": "zoning",
+   "topic": "zoning",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 160,
+    "no": 5,
+    "abstain": 7
+   },
+   "sources": [
+    {
+     "id": "votes-2025-atm",
+     "quote": "3-24-2025 Adopted (2/3) 160-5-7"
+    },
+    {
+     "id": "evotes-2025-03-24"
+    },
+    {
+     "id": "sb-2025-art33"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ]
+  },
+  {
+   "id": "d-2025-03-24-a25b",
+   "date": "2025-03-24",
+   "body": "town-meeting",
+   "file": "Article 25B",
+   "title": "Require two thirds to end a Town Meeting debate",
+   "plain": "Section 2 of a citizen petition, as amended. Until then a simple majority could end debate.",
+   "kind": "ordinance",
+   "topic": "town meeting",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 99,
+    "no": 62,
+    "abstain": 4
+   },
+   "sources": [
+    {
+     "id": "votes-2025-atm",
+     "quote": "99-62-4"
+    },
+    {
+     "id": "evotes-2025-03-24"
+    },
+    {
+     "id": "sb-2025-art25"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "no"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "no"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ]
+  },
+  {
+   "id": "d-2025-03-26-a24",
+   "date": "2025-03-26",
+   "body": "town-meeting",
+   "file": "Article 24",
+   "title": "Ask the state to let Lexington restrict certain rat poisons",
+   "plain": "A citizen petition about long-lasting rodent poisons. The state legislature has to agree first.",
+   "kind": "resolution",
+   "topic": "environment",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 166,
+    "no": 3,
+    "abstain": 2
+   },
+   "sources": [
+    {
+     "id": "votes-2025-atm",
+     "quote": "3-26-2025 Adopted 166-3-2"
+    },
+    {
+     "id": "evotes-2025-03-26"
+    },
+    {
+     "id": "sb-2025-art24"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    }
+   ]
+  },
+  {
+   "id": "d-2025-03-26-a26",
+   "date": "2025-03-26",
+   "body": "town-meeting",
+   "file": "Article 26",
+   "title": "Ask the state to let permanent residents vote in town elections",
+   "plain": "A citizen petition, passed by five votes. It takes effect only if the state legislature agrees.",
+   "kind": "resolution",
+   "topic": "elections",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 84,
+    "no": 79,
+    "abstain": 7
+   },
+   "sources": [
+    {
+     "id": "votes-2025-atm",
+     "quote": "3-26-2025 Adopted 84-79-7"
+    },
+    {
+     "id": "evotes-2025-03-26"
+    },
+    {
+     "id": "sb-2025-art26"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "abstain"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ]
+  },
+  {
+   "id": "d-2025-03-26-a27",
+   "date": "2025-03-26",
+   "body": "town-meeting",
+   "file": "Article 27",
+   "title": "Ask the state to let 16-year-olds vote in town elections",
+   "plain": "A citizen petition. The Select Board backed it unanimously, and Town Meeting turned it down.",
+   "kind": "resolution",
+   "topic": "elections",
+   "outcome": "failed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 76,
+    "no": 91,
+    "abstain": 2
+   },
+   "sources": [
+    {
+     "id": "votes-2025-atm",
+     "quote": "3-26-2025 Failed 76-91-2"
+    },
+    {
+     "id": "evotes-2025-03-26"
+    },
+    {
+     "id": "sb-2025-art27"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ]
+  },
+  {
+   "id": "d-2025-04-02-a10a",
+   "date": "2025-04-02",
+   "body": "town-meeting",
+   "file": "Article 10a",
+   "title": "Design a trail from Cotton Farm to the Community Center",
+   "plain": "For survey, design and permits. The trail would open a way to more than 200 acres of conservation land.",
+   "kind": "budget",
+   "topic": "parks",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 117,
+    "no": 57,
+    "abstain": 6
+   },
+   "sources": [
+    {
+     "id": "votes-2025-atm",
+     "quote": "4-2-2025 Adopted 117-57-6"
+    },
+    {
+     "id": "evotes-2025-04-02"
+    },
+    {
+     "id": "sb-2025-art10"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ],
+   "amount": 300000
+  },
+  {
+   "id": "d-2025-04-02-a10e",
+   "date": "2025-04-02",
+   "body": "town-meeting",
+   "file": "Article 10e",
+   "title": "Add money to the Affordable Housing Trust, 2025",
+   "plain": "From Community Preservation funds.",
+   "kind": "budget",
+   "topic": "housing",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 160,
+    "no": 3,
+    "abstain": 3
+   },
+   "sources": [
+    {
+     "id": "votes-2025-atm",
+     "quote": "4-2-2025 Adopted 160-3-3"
+    },
+    {
+     "id": "evotes-2025-04-02"
+    },
+    {
+     "id": "sb-2025-art10"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ]
+  },
+  {
+   "id": "d-2025-04-02-a10f",
+   "date": "2025-04-02",
+   "body": "town-meeting",
+   "file": "Article 10f",
+   "title": "Repair LexHAB's affordable homes",
+   "plain": "From Community Preservation funds.",
+   "kind": "budget",
+   "topic": "housing",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 163,
+    "no": 0,
+    "abstain": 2
+   },
+   "sources": [
+    {
+     "id": "votes-2025-atm",
+     "quote": "4-2-2025 Adopted 163-0-2"
+    },
+    {
+     "id": "evotes-2025-04-02"
+    },
+    {
+     "id": "sb-2025-art10"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ]
+  },
+  {
+   "id": "d-2025-04-07-a4",
+   "date": "2025-04-07",
+   "body": "town-meeting",
+   "file": "Article 4",
+   "title": "Town budget for fiscal 2026",
+   "plain": "The yearly operating budget for schools and town departments.",
+   "kind": "budget",
+   "topic": "budget",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 154,
+    "no": 7,
+    "abstain": 12
+   },
+   "sources": [
+    {
+     "id": "votes-2025-atm",
+     "quote": "4-7-2025 Adopted 154-7-12"
+    },
+    {
+     "id": "sb-2025-art4"
+    }
+   ]
+  },
+  {
+   "id": "d-2025-04-07-a28",
+   "date": "2025-04-07",
+   "body": "town-meeting",
+   "file": "Article 28",
+   "title": "Ask for balanced wording on lithium-ion batteries",
+   "plain": "A citizen petition. It was a statement of opinion and would not have bound the town.",
+   "kind": "resolution",
+   "topic": "environment",
+   "outcome": "failed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 56,
+    "no": 79,
+    "abstain": 16
+   },
+   "sources": [
+    {
+     "id": "votes-2025-atm",
+     "quote": "4-7-2025 Failed 56-79-16"
+    },
+    {
+     "id": "sb-2025-art28"
+    }
+   ]
+  },
+  {
+   "id": "d-2025-04-09-a10h",
+   "date": "2025-04-09",
+   "body": "town-meeting",
+   "file": "Article 10h",
+   "title": "New playing fields at Harrington, first phase",
+   "plain": "Fields planned at 146 Maple Street, where the old school offices stand.",
+   "kind": "budget",
+   "topic": "parks",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 150,
+    "no": 12,
+    "abstain": 4
+   },
+   "sources": [
+    {
+     "id": "votes-2025-atm",
+     "quote": "4-9-2025 Adopted 150-12-4"
+    },
+    {
+     "id": "evotes-2025-04-09"
+    },
+    {
+     "id": "sb-2025-art10"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ],
+   "project": "p-harrington"
+  },
+  {
+   "id": "d-2025-04-09-a12b",
+   "date": "2025-04-09",
+   "body": "town-meeting",
+   "file": "Article 12b",
+   "title": "Buy a fire pumper truck",
+   "plain": "To replace a 2004 reserve truck.",
+   "kind": "budget",
+   "topic": "safety",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 168,
+    "no": 1,
+    "abstain": 3
+   },
+   "sources": [
+    {
+     "id": "votes-2025-atm",
+     "quote": "4-9-2025 Adopted 168-1-3"
+    },
+    {
+     "id": "evotes-2025-04-09"
+    },
+    {
+     "id": "sb-2025-art12"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ],
+   "amount": 1100000
+  },
+  {
+   "id": "d-2025-04-09-a12k",
+   "date": "2025-04-09",
+   "body": "town-meeting",
+   "file": "Article 12k",
+   "title": "Design the Lincoln Park parking lot",
+   "plain": "The closest money vote of the 2025 session.",
+   "kind": "budget",
+   "topic": "parks",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 103,
+    "no": 65,
+    "abstain": 7
+   },
+   "sources": [
+    {
+     "id": "votes-2025-atm",
+     "quote": "4-9-2025 Adopted 103-65-7"
+    },
+    {
+     "id": "evotes-2025-04-09"
+    },
+    {
+     "id": "sb-2025-art12"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ]
+  },
+  {
+   "id": "d-2025-04-09-a16e",
+   "date": "2025-04-09",
+   "body": "town-meeting",
+   "file": "Article 16e",
+   "title": "Tear down the old Harrington school offices",
+   "plain": "To demolish the building at 146 Maple Street and make room for playing fields.",
+   "kind": "budget",
+   "topic": "schools",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 114,
+    "no": 42,
+    "abstain": 11
+   },
+   "sources": [
+    {
+     "id": "votes-2025-atm",
+     "quote": "4-9-2025 Adopted 114-42-11"
+    },
+    {
+     "id": "evotes-2025-04-09"
+    },
+    {
+     "id": "sb-2025-art16"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ],
+   "amount": 3550000,
+   "project": "p-harrington"
+  },
+  {
+   "id": "d-2025-04-14-a23",
+   "date": "2025-04-14",
+   "body": "town-meeting",
+   "file": "Article 23",
+   "title": "Allow 116 Vine Street to be used for affordable housing",
+   "plain": "Lets the Select Board sell or lease this town land. Every home built there has to be affordable.",
+   "kind": "other",
+   "topic": "housing",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 132,
+    "no": 36,
+    "abstain": 8
+   },
+   "sources": [
+    {
+     "id": "votes-2025-atm",
+     "quote": "4-14-2025 Adopted (2/3) 132-36-8"
+    },
+    {
+     "id": "evotes-2025-04-14"
+    },
+    {
+     "id": "sb-2025-art23"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "no"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ],
+   "project": "p-vine"
+  },
+  {
+   "id": "d-2025-04-14-a34",
+   "date": "2025-04-14",
+   "body": "town-meeting",
+   "file": "Article 34",
+   "title": "Tighten the multi-family zoning again",
+   "plain": "Deeper front yards and more screening for mixed-use buildings, on top of the March cutback.",
+   "kind": "zoning",
+   "topic": "housing",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 154,
+    "no": 14,
+    "abstain": 5
+   },
+   "sources": [
+    {
+     "id": "votes-2025-atm",
+     "quote": "4-14-2025 Adopted (2/3) 154-14-5"
+    },
+    {
+     "id": "evotes-2025-04-14"
+    },
+    {
+     "id": "sb-2025-art34"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "abstain"
+    }
+   ]
+  },
+  {
+   "id": "d-2025-04-02-aconsent",
+   "date": "2025-04-02",
+   "body": "town-meeting",
+   "file": "Consent agenda",
+   "title": "Pass the routine money items in one vote, 2025",
+   "plain": "Items nobody asked to discuss: street and sidewalk repair, water and sewer work, school equipment, retiree health savings and similar.",
+   "kind": "budget",
+   "topic": "budget",
+   "outcome": "passed",
+   "voteType": "tally",
+   "tally": {
+    "yes": 173,
+    "no": 2,
+    "abstain": 4
+   },
+   "sources": [
+    {
+     "id": "votes-2025-atm",
+     "quote": "4-2-2025 CA Adopted (2/3) 173-2-4"
+    },
+    {
+     "id": "evotes-2025-04-02"
+    }
+   ],
+   "votes": [
+    {
+     "person": "j-hai",
+     "vote": "yes"
+    },
+    {
+     "person": "v-kumar",
+     "vote": "yes"
+    },
+    {
+     "person": "d-lucente",
+     "vote": "yes"
+    },
+    {
+     "person": "j-pato",
+     "vote": "yes"
+    },
+    {
+     "person": "m-sandeen",
+     "vote": "yes"
+    }
+   ]
+  }
+ ]
+}

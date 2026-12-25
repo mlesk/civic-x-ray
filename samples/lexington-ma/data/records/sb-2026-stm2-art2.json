@@ -1,0 +1,120 @@
+{
+ "date": "2026-12-21",
+ "source": "sb-2026-stm2-art2",
+ "people": [
+  {
+   "id": "j-hai",
+   "name": "Jill Hai",
+   "seats": [
+    {
+     "body": "select-board",
+     "role": "Member"
+    }
+   ],
+   "sources": [
+    {
+     "id": "sb-2026-art25"
+    },
+    {
+     "id": "evotes-2026-12-21"
+    }
+   ]
+  },
+  {
+   "id": "j-pato",
+   "name": "Joe Pato",
+   "seats": [
+    {
+     "body": "select-board",
+     "role": "Member"
+    }
+   ],
+   "sources": [
+    {
+     "id": "sb-2026-art25"
+    },
+    {
+     "id": "evotes-2026-12-21"
+    }
+   ]
+  },
+  {
+   "id": "d-lucente",
+   "name": "Doug Lucente",
+   "seats": [
+    {
+     "body": "select-board",
+     "role": "Member"
+    }
+   ],
+   "sources": [
+    {
+     "id": "sb-2026-art25"
+    },
+    {
+     "id": "evotes-2026-12-21"
+    }
+   ]
+  },
+  {
+   "id": "m-sandeen",
+   "name": "Mark Sandeen",
+   "seats": [
+    {
+     "body": "select-board",
+     "role": "Member"
+    }
+   ],
+   "sources": [
+    {
+     "id": "sb-2026-art25"
+    },
+    {
+     "id": "evotes-2026-12-21"
+    }
+   ]
+  },
+  {
+   "id": "v-kumar",
+   "name": "Vineeta Kumar",
+   "seats": [
+    {
+     "body": "select-board",
+     "role": "Member"
+    }
+   ],
+   "sources": [
+    {
+     "id": "sb-2026-art25"
+    },
+    {
+     "id": "evotes-2026-12-21"
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "id": "d-2026-12-21-sb2",
+   "date": "2026-12-21",
+   "body": "select-board",
+   "title": "Advice: tax break for 440 Bedford Street",
+   "plain": "The fifth member was not at the meeting.",
+   "kind": "other",
+   "topic": "taxes",
+   "outcome": "recommended",
+   "voteType": "tally",
+   "tally": {
+    "yes": 4,
+    "no": 0
+   },
+   "sources": [
+    {
+     "id": "sb-2026-stm2-art2",
+     "quote": "The Select Board supports passage of Article 2 by a vote of 4–0."
+    }
+   ],
+   "project": "p-440"
+  }
+ ]
+}

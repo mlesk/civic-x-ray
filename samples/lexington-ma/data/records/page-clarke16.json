@@ -1,0 +1,42 @@
+{
+ "date": "2026-07-02",
+ "source": "page-clarke16",
+ "decisions": [
+  {
+   "id": "d-2026-07-02-clarke16-h",
+   "date": "2026-07-02",
+   "body": "historic",
+   "title": "Approve the outside of the building at 16 Clarke Street",
+   "plain": "After ten months of hearings, because the site is in the Battle Green Historic District.",
+   "kind": "zoning",
+   "topic": "housing",
+   "outcome": "passed",
+   "voteType": "unknown",
+   "project": "p-clarke16",
+   "sources": [
+    {
+     "id": "page-clarke16",
+     "quote": "external renovations were approved by the Historic Districts Commission (HDC) on July 2, 2026"
+    }
+   ]
+  },
+  {
+   "id": "d-2026-07-15-clarke16",
+   "date": "2026-07-15",
+   "body": "planning-board",
+   "title": "Approve 49 homes at 16 Clarke Street",
+   "plain": "",
+   "kind": "zoning",
+   "topic": "housing",
+   "outcome": "passed",
+   "voteType": "unknown",
+   "project": "p-clarke16",
+   "sources": [
+    {
+     "id": "page-clarke16",
+     "quote": "On July 15, 2026, the Planning Board voted to close the public hearing and approved the project"
+    }
+   ]
+  }
+ ]
+}

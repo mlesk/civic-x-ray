@@ -1,0 +1,24 @@
+{
+ "date": "2026-06-10",
+ "source": "page-piper",
+ "decisions": [
+  {
+   "id": "d-2026-06-10-piper",
+   "date": "2026-06-10",
+   "body": "planning-board",
+   "title": "Approve a changed plan at 5 to 7 Piper Road",
+   "plain": "",
+   "kind": "zoning",
+   "topic": "housing",
+   "outcome": "passed",
+   "voteType": "unknown",
+   "project": "p-piper",
+   "sources": [
+    {
+     "id": "page-piper",
+     "quote": "On June 10, 2026, the Board closed the public hearing and voted to approve the modification request"
+    }
+   ]
+  }
+ ]
+}
