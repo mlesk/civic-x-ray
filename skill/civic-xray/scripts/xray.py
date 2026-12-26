@@ -25,7 +25,8 @@ A whole state, or a few chosen towns (references/states.md):
   xray.py state-run DIR [--limit N]       the scripted steps for each town, one after another
   xray.py state-add DIR TOWN FOLDER       use a town X-ray that was made before
   xray.py state-status DIR                how far each town is
-  xray.py state-build DIR                 averages, the state page, and comparisons on every town page
+  xray.py state-load DIR                  bring new town data into xray.db, under its collection date
+  xray.py state-build DIR [--as-of DATE]  averages, the state page and every town page, from xray.db
   xray.py state-export DIR REPO           all of it into a folder to put on GitHub
 """
 import argparse, base64, collections, datetime as dt, html, json, math, os, re, shutil
@@ -959,7 +960,9 @@ def main():
     cmd("state-run", state.cmd_run, only, o("--limit", type=int, help="stop after this many towns"), o("--again", action="store_true", help="also towns already run for this edition"))
     cmd("state-add", state.cmd_add, o("town"), o("folder"), o("--url", help="where that town's page is published"))
     cmd("state-status", state.cmd_status)
-    cmd("state-build", state.cmd_build, o("--local", action="store_true", help="link to the pages built here, also for towns published elsewhere"))
+    cmd("state-build", state.cmd_build, o("--local", action="store_true", help="link to the pages built here, also for towns published elsewhere"),
+        o("--as-of", help="YYYY-MM-DD: the pages as they stood on that day, from the database"))
+    cmd("state-load", state.cmd_load, o("--town"), o("--page", help="load this built page, such as an older one, for --town"))
     cmd("state-export", state.cmd_export, o("repo"))
     a = p.parse_args()
     a.fn(a)

@@ -266,16 +266,16 @@ function nowLine(x) {
 }
 /* ---------- next to the average of the state this town was collected with ---------- */
 const num = (v, u) => u === 'money' ? full(v, u) : u === 'count' ? v.toFixed(1) : bare(v, u);
-const apart = m => { const r = (m.value / m.average - 1) * 100; return Math.abs(r) < 1 ? 'about the same as' : `${Math.abs(r).toFixed(0)}% ${r > 0 ? 'above' : 'below'}`; };
-const place = m => m.n < 2 ? '' : m.place === 1 ? `Highest of ${m.n}` : m.place === m.n ? `Lowest of ${m.n}` : `${m.place}${[, 'st', 'nd', 'rd'][m.place % 100 > 10 && m.place % 100 < 14 ? 0 : m.place % 10] || 'th'} highest of ${m.n}`;
+const apart = m => { const r = m.average ? (m.value / m.average - 1) * 100 : 0; return Math.abs(r) < 1 ? 'about the same as' : `${Math.abs(r).toFixed(0)}% ${r > 0 ? 'above' : 'below'}`; };
+const place = m => m.n < 2 ? '' : m.most && m.place > 1 && m.place < m.n ? `Higher than ${Math.round((m.n - m.place) / m.n * 100)}% of ${m.n} towns` : m.place === 1 ? `Highest of ${m.n}` : m.place === m.n ? `Lowest of ${m.n}` : `${m.place}${[, 'st', 'nd', 'rd'][m.place % 100 > 10 && m.place % 100 < 14 ? 0 : m.place % 10] || 'th'} highest of ${m.n}`;
 const whose = c => c.sample ? 'sample average' : `${c.name} average`;
-const beside = x => (D.compare?.metrics || []).filter(m => m.series === x.id).map(m => `<p class="beside">${m.residents ? `${esc(m.name)}, ${esc(m.year)}: ` : `${esc(m.year)}: `}${num(m.value, m.unit)}${m.estimated ? ' (estimate)' : ''} here, ${num(m.average, m.unit)} is the ${esc(whose(D.compare))}. <a href="#home:compare">Compare</a></p>`).join('');
+const beside = x => (D.compare?.metrics || []).filter(m => m.series === x.id).map(m => `<p class="beside">${m.residents ? `${esc(m.name)}, ${esc(m.when || m.year)}: ` : `${esc(m.when || m.year)}: `}${num(m.value, m.unit)}${m.estimated ? ' (estimate)' : ''} here, ${num(m.average, m.unit)} is the ${esc(whose(D.compare))}. <a href="#home:compare">Compare</a></p>`).join('');
 function compared() {
   const c = D.compare, url = c && (/^(https?:|\.\.?\/)/.test(c.url) ? esc(c.url) : ''); if (!c?.metrics.length) return '';
   const about = c.sample ? `${esc(c.sample)} ${esc(D.town.name)} is one of the ${c.towns} towns in the average.` : `Each figure next to the average of the ${esc(c.name)} cities and towns that have it for the same year. Every town counts once, whatever its size.`;
-  return sec('compare', 'Compared', `How ${D.town.name} compares`, about, `<div class="key"><span><i class="here"></i>${esc(D.town.name)}</span><span><i class="avg"></i>${esc(cap(whose(c)))}</span><span><i class="ends"></i>Lowest to highest town</span></div>
-  ${c.metrics.map(m => { const at = v => m.high > m.low ? (v - m.low) / (m.high - m.low) * 100 : 50; return `<div class="vs"><div>${go(m.series, m.name, 'name link')}<div class="small">${esc(m.plain)}</div><div class="small soft">${esc(m.year)}${m.residents ? `, with residents counted in ${esc(m.residents)}` : ''}. ${m.n < c.towns ? `${m.n} of ${c.towns} towns have it. ` : ''}${esc(m.note || '')}</div></div>
-    <div class="range" role="img" aria-label="Lowest ${num(m.low, m.unit)}, average ${num(m.average, m.unit)}, highest ${num(m.high, m.unit)}, ${esc(D.town.name)} ${num(m.value, m.unit)}"><b style="left:${at(m.average)}%"></b><i style="left:${at(m.value)}%"></i><span>${num(m.low, m.unit)}</span><span>${num(m.high, m.unit)}</span></div>
+  return sec('compare', 'Compared', `How ${D.town.name} compares`, about, `<div class="key"><span><i class="here"></i>${esc(D.town.name)}</span><span><i class="avg"></i>${esc(cap(whose(c)))}</span><span><i class="ends"></i>${c.metrics.some(m => m.most) ? 'Where eight in ten towns lie' : 'Lowest to highest town'}</span></div>
+  ${c.metrics.map(m => { const [lo, hi] = m.most || [m.low, m.high], at = v => hi > lo ? Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100)) : 50; return `<div class="vs"><div>${go(m.series, m.name, 'name link')}<div class="small">${esc(m.plain)}</div><div class="small soft">${esc(m.when || m.year)}${m.residents ? `, with residents counted in ${esc(m.residents)}` : ''}. ${m.n < c.towns ? `${m.n} of ${c.towns} towns have it. ` : ''}${esc(m.note || '')}</div></div>
+    <div class="range" role="img" aria-label="${m.most ? 'Eight in ten towns lie from' : 'From'} ${num(lo, m.unit)} to ${num(hi, m.unit)}, average ${num(m.average, m.unit)}, ${esc(D.town.name)} ${num(m.value, m.unit)}"><b style="left:${at(m.average)}%"></b><i style="left:${at(m.value)}%"></i><span>${num(lo, m.unit)}</span><span>${num(hi, m.unit)}</span></div>
     <div class="r"><span class="mid" style="margin:0">${num(m.value, m.unit)}</span><span class="small">${m.estimated ? 'Estimate. ' : ''}${cap(apart(m))} the average of ${num(m.average, m.unit)}</span><span class="small soft">${place(m)}</span></div></div>`; }).join('')}
   ${url ? `<p style="margin-top:18px"><a href="${url}">${c.sample ? `See all ${c.towns} towns side by side` : `See every town in ${esc(c.name)}, or find another one`}</a></p>` : ''}`);
 }
@@ -442,7 +442,7 @@ const R = {
       + (t.length ? sec('taxes', 'Property taxes', 'Property taxes', '', figs(t)) : '') + (h.length ? sec('sales', 'Home sales', 'Home sales', '', figs(h).replace('data-seq="figures"', seq('sales', h.map(x => x.id)))) : '');
   },
   safety() {
-    return service('police-activity', 'Police', 'What the police handle', 'Counts from the town, never names. An arrest is not a conviction, and more calls can mean more reporting or more patrols, not more crime.')
+    return service('police-activity', 'Police', 'What the police handle', 'Counts from the town and the FBI, never names. An arrest is not a conviction, and more calls can mean more reporting or more patrols, not more crime.')
       + service('fire-activity', 'Fire and ambulance', 'What the fire department handles', 'Counts from the town, with no addresses and no names.');
   },
   obituaries() {

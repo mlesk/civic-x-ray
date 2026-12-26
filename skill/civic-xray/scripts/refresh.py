@@ -525,7 +525,10 @@ def cmd_recipe(a):
     town, f = xray.load(root / "town.json"), root / "recipe.json"
     recipe = xray.load(f, {"version": 1, "steps": []})
     have = {s["id"] for s in recipe["steps"]}
-    preset = HERE.parent / "references" / "recipes" / f"{(town.get('state') or 'none').lower()}.json"
+    folder = HERE.parent / "references" / "recipes"
+    preset = folder / f"{(town.get('state') or 'none').lower()}.json"
+    if len(town.get("state") or "") == 2 and town.get("currency", "USD") == "USD":
+        recipe["steps"] += [s for s in json.loads((folder / "any.json").read_text("utf-8")) if s["id"] not in have]
     if preset.exists():
         fill = lambda t: t.replace("{town}", town["name"]).replace("{school}", a.school or town["name"])
         recipe["steps"] += [s for s in json.loads(fill(preset.read_text("utf-8"))) if s["id"] not in have]

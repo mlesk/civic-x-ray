@@ -16,15 +16,22 @@
 .hits{list-style:none;margin:14px 0 0;padding:0}.hits li{border-top:1px solid var(--line)}.hits a,.hits .none{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:2px 16px;padding:12px 4px;color:inherit;text-decoration:none}
 .hits a:hover,.hits a:focus-visible{background:var(--tint)}.hits a .name{color:var(--act);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}.hits .small{grid-column:1/-1;color:var(--soft)}
 .sum4{display:flex;flex-wrap:wrap;gap:14px 52px;margin:0 0 8px}.sum4 span{display:block}
-.towns{border-spacing:0;width:100%}.towns th,.towns td{padding:11px 14px 11px 0;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:top}.towns thead th{white-space:normal;min-width:92px;vertical-align:bottom}
-.towns th:first-child{position:sticky;left:0;background:var(--bg);padding-right:20px;color:var(--ink)}.towns button{background:none;border:0;padding:4px 0;color:var(--act);font-size:14px;text-align:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;line-height:1.3}
-.towns [aria-sort] button::after{content:" \2193"}.towns [aria-sort=ascending] button::after{content:" \2191"}.towns .avg :is(th,td){border-bottom:1px solid var(--rule);background:var(--panel)}.towns .avg th{padding-left:10px}.towns tbody th{padding-left:10px}.towns thead th:first-child{padding-left:10px}
-.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px}
-.cbar{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr) max-content;gap:12px;align-items:center;padding:7px 0;line-height:1.25}.cbar .t{position:relative;height:22px}.cbar .t i{display:block;height:100%;background:var(--go);border-radius:0 4px 4px 0;min-width:2px}
-.cbar .t b{position:absolute;top:-7px;bottom:-7px;width:3px;margin-left:-1.5px;background:var(--open)}.cbar .v{text-align:right;font-variant-numeric:tabular-nums;min-width:82px}
-#trend{height:270px}.key i.avg{width:16px;height:3px;vertical-align:4px}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px 56px;margin-top:22px}.cmp h3:not(:first-child){margin-top:22px}
+.cbar{display:grid;grid-template-columns:minmax(90px,170px) minmax(0,1fr) max-content;gap:12px;align-items:center;padding:5px 0;line-height:1.25}.cbar .t{position:relative;height:20px}.cbar .t i{display:block;height:100%;background:var(--go);border-radius:0 4px 4px 0;min-width:2px}
+.cbar .t b{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;background:var(--open)}.cbar .v{text-align:right;font-variant-numeric:tabular-nums;min-width:82px}
+.trend{height:330px}.key i.avg{width:16px;height:3px;vertical-align:4px}.key i.each{width:16px;height:2px;vertical-align:4px;background:var(--done)}.wayin{display:inline-block;margin-top:14px}
+/* the table of all towns: only the rows in sight exist, 50 at most */
+.vt{overflow:auto;width:fit-content;max-width:100%;max-height:min(72vh,1500px);border:1px solid var(--line);border-radius:6px;background:var(--ground);overscroll-behavior:contain}
+.vt table{table-layout:fixed;border-spacing:0;font-size:15px}.vt th,.vt td{padding:0 12px;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+.vt tbody tr:not(.gap){height:44px}.vt tbody :is(th,td){height:44px}.vt .gap td{padding:0;border:0}.vt tbody tr:hover :is(th,td){background:var(--tint)}
+.vt thead{position:sticky;top:0;z-index:2}.vt thead :is(th,td){background:var(--panel);white-space:normal;vertical-align:bottom;padding-block:8px 6px}.vt thead .f :is(th,td){padding-block:0 9px;border:0}.vt thead .avg :is(th,td){background:var(--ground);border-bottom:2px solid var(--rule);height:42px;padding-block:0;vertical-align:middle;color:var(--ink)}
+.vt th:first-child{position:sticky;left:0;z-index:1;background:var(--ground);color:var(--ink)}.vt thead tr:not(.avg) th:first-child{background:var(--panel)}
+.vt button{background:none;border:0;padding:4px 0;min-height:32px;color:var(--act);font-size:14px;line-height:1.25;text-align:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.vt [aria-sort=descending] button::after{content:"\00a0\2193"}.vt [aria-sort=ascending] button::after{content:"\00a0\2191"}
+.vt :is(select,input){width:100%;min-height:38px;padding:4px 6px;font-size:14px}.vt .set{border-color:var(--act);border-width:2px}
+.under{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;min-height:44px;font-size:14.5px;color:var(--soft)}
 @container(max-width:820px){.cmp{grid-template-columns:minmax(0,1fr)}.lead .say{order:0}}
-@container(max-width:600px){.finder{padding:16px 16px 6px}.cbar{grid-template-columns:86px minmax(0,1fr) max-content;gap:8px;font-size:15px}.sum4{gap:14px 32px}}
+@container(max-width:600px){.finder{padding:16px 16px 6px}.cbar{grid-template-columns:104px minmax(0,1fr) max-content;gap:8px;font-size:15px}.sum4{gap:14px 32px}.vt :is(select,input){font-size:16px}}
 </style></head><body>
 <header><div class="in"><div><h1 id="town"></h1><p id="scope"></p></div><button type="button" id="theme"></button></div></header>
 <nav id="nav" aria-label="On this page"><div class="in"></div></nav>
@@ -35,25 +42,25 @@
 {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const D = JSON.parse($('#data').textContent), town = Object.fromEntries(D.towns.map(t => [t.id, t])), open = D.towns.filter(t => t.url), many = open.length > 25;
+const D = JSON.parse($('#data').textContent), town = Object.fromEntries(D.towns.map(t => [t.id, t])), open = D.towns.filter(t => t.url);
 const web = u => /^https?:\/\//.test(u || '') ? esc(u) : '';
 const day = (s, o) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-US', o || {month: 'long', day: 'numeric', year: 'numeric'}); };
 const today = () => { const n = new Date(); return [n.getFullYear(), String(n.getMonth() + 1).padStart(2, '0'), String(n.getDate()).padStart(2, '0')].join('-'); };
 const cap = s => String(s || '').replace(/^./, c => c.toUpperCase()), n0 = v => v.toLocaleString('en-US');
 const fmt = (v, u) => u === 'money' ? '$' + n0(Math.round(v)) : u === 'rate' ? '$' + v.toFixed(2) : u === 'percent' ? v.toFixed(1) + '%' : v.toFixed(1);
 const short = (v, u) => u === 'money' ? '$' + (v >= 1e6 ? +(v / 1e6).toFixed(2) + 'M' : v >= 1e4 ? +(v / 1e3).toFixed(1) + 'K' : n0(v)) : u === 'rate' ? '$' + v : String(v);
-const st = {sort: 'name', up: true, metric: D.metrics[0]?.id, all: false};
 const label = t => t.name + (new Set(D.towns.map(x => x.state)).size > 1 ? ', ' + t.state : ''), avg = D.sample ? `Average of the ${open.length}` : 'Average town';
 const sec = (id, head, about, body) => `<section class="sec" id="${id}"><div class="in"><div class="sh"><h2>${esc(head)}</h2>${about ? `<p>${about}</p>` : ''}</div>${body}</div></section>`;
+open.forEach(t => t.label = label(t));
 
 /* ---------- find a town by name or ZIP code ---------- */
 const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-function hits(q) {
+function hits(q, among = D.towns) {
   if (/^\d+$/.test(q.trim())) { const z = q.trim().slice(0, 5); // a ZIP code can cross town lines: the town that holds most of it comes first
-    return D.towns.filter(t => t.zips.some(x => x.startsWith(z))).sort((a, b) => a.zips.findIndex(x => x.startsWith(z)) - b.zips.findIndex(x => x.startsWith(z)) || b.pop - a.pop); }
-  const w = plain(q); if (!w) return D.towns.length <= 12 ? D.towns : [];
+    return among.filter(t => t.zips.some(x => x.startsWith(z))).sort((a, b) => a.zips.findIndex(x => x.startsWith(z)) - b.zips.findIndex(x => x.startsWith(z)) || b.pop - a.pop); }
+  const w = plain(q); if (!w) return among.length <= 12 ? among : [];
   const rank = t => { const n = plain(t.name); return n === w ? 0 : n.startsWith(w) ? 1 : (' ' + plain(label(t))).includes(' ' + w) ? 2 : n.includes(w) ? 3 : 9; };
-  return D.towns.filter(t => rank(t) < 9).sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
+  return among.filter(t => rank(t) < 9).sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
 }
 function findOut() {
   const q = $('#find').value, l = hits(q);
@@ -62,78 +69,118 @@ function findOut() {
   $('#said').textContent = l.length > 8 ? `${l.length} towns match. Type more to narrow them down.` : q.trim() && !l.length ? (D.sample ? `No match. This sample has only ${open.map(label).join('; ')}.` : `No match in ${D.name}. ZIP codes that serve only post office boxes are not listed; try the town's name.`) : q.trim() ? `${l.length} ${l.length === 1 ? 'town matches' : 'towns match'}.` : '';
 }
 
-/* ---------- all towns in one table ---------- */
-function table() {
-  const v = (t, k) => k === 'name' ? t.name : k === 'pop' ? t.pop : D.metrics.find(m => m.id === k).values[t.id];
-  const rows = [...open].sort((a, b) => { const x = v(a, st.sort), y = v(b, st.sort); return x == null ? 1 : y == null ? -1 : (typeof x === 'string' ? x.localeCompare(y) : x - y) * (st.up ? 1 : -1); });
-  const head = (k, t, y) => `<th scope="col" class="${k === 'name' ? '' : 'r'}" ${st.sort === k ? `aria-sort="${st.up ? 'ascending' : 'descending'}"` : ''}><button type="button" data-sort="${k}">${esc(t)}</button>${y ? `<div class="small soft">${esc(y)}</div>` : ''}</th>`;
-  $('#tableout').innerHTML = `<div class="scroll"><table class="towns"><thead><tr>${head('name', 'Town')}${head('pop', 'Residents', D.popYear)}${D.metrics.map(m => head(m.id, m.short, m.year)).join('')}</tr></thead><tbody>
-    <tr class="avg"><th scope="row">${esc(avg)}</th><td class="r">${n0(Math.round(open.reduce((s, t) => s + t.pop, 0) / open.length))}</td>${D.metrics.map(m => `<td class="r">${fmt(m.average, m.unit)}</td>`).join('')}</tr>
-    ${rows.map(t => `<tr><th scope="row"><a href="${esc(t.url)}">${esc(label(t))}</a></th><td class="r">${n0(t.pop)}</td>${D.metrics.map(m => `<td class="r">${m.values[t.id] == null ? '<span class="soft">not given</span>' : fmt(m.values[t.id], m.unit) + (m.estimated.includes(t.id) ? '*' : '')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${D.metrics.some(m => m.estimated.length) ? '<p class="small soft">* Our estimate, not a published figure.</p>' : ''}`;
+/* ---------- a table of all towns, for any number of them ----------
+   cols: [{id, label, sub, get(town), show(value, town), wide, text}]. Text columns filter by words, figures by percentile.
+   Percentiles are taken among all towns that have the figure, so filters on several columns can be combined. */
+const ROW = 44, MOST = 50, PARTS = [10, 20, 30, 40, 50];
+function towns(box, cols, sort, up) {
+  const f = {}, cut = {}; let rows = [], from = -1;
+  for (const c of cols) if (!c.text) { const v = open.map(c.get).filter(x => x != null).sort((a, b) => b - a), n = v.length; cut[c.id] = p => n ? p > 0 ? [v[Math.ceil(n * p / 100) - 1], Infinity] : [-Infinity, v[n - Math.ceil(n * -p / 100)]] : [1, 0]; }
+  box.innerHTML = `<div class="under"><span role="status"></span><button type="button" class="link" data-clear hidden>Clear filters</button></div><div class="vt" tabindex="0" role="region" aria-label="All towns, scrolls"><table style="width:${cols.reduce((s, c) => s + (c.wide || 128), 0)}px"><colgroup>${cols.map(c => `<col style="width:${c.wide || 128}px">`).join('')}</colgroup>
+    <thead><tr>${cols.map(c => `<th scope="col" class="${c.text ? '' : 'r'}" data-col="${c.id}"><button type="button" data-sort="${c.id}">${esc(c.label)}</button>${c.sub ? `<div class="small soft">${esc(c.sub)}</div>` : ''}</th>`).join('')}</tr>
+    <tr class="f">${cols.map((c, i) => `<${i ? 'td' : 'th'}>${c.plain ? '' : c.text ? `<input type="search" data-f="${c.id}" aria-label="Filter towns by name or ZIP code" placeholder="Name or ZIP">` : `<select data-f="${c.id}" aria-label="Filter by ${esc(c.label)}"><option value="">All</option>${PARTS.map(p => `<option value="${p}">Top ${p}%</option>`).join('')}${PARTS.map(p => `<option value="${-p}">Bottom ${p}%</option>`).join('')}</select>`}</${i ? 'td' : 'th'}>`).join('')}</tr>
+    <tr class="avg">${cols.map((c, i) => i ? `<td class="r">${c.avg == null ? '' : c.show(c.avg)}</td>` : `<th scope="row">${esc(avg)}</th>`).join('')}</tr></thead><tbody></tbody></table></div>`;
+  const vt = $('.vt', box), body = $('tbody', box), col = id => cols.find(c => c.id === id);
+  function paint() { // draws the rows in sight and a few around them; the rest is empty space of the right height
+    const first = Math.max(0, Math.min(Math.floor(vt.scrollTop / ROW) - 8, rows.length - MOST)); if (first === from) return; if (from >= 0 && Math.abs(first - from) < 6 && first > 0 && first < rows.length - MOST) return;
+    from = first; const held = body.contains(document.activeElement) && document.activeElement.getAttribute('href'), seen = rows.slice(first, first + MOST), gap = n => n > 0 ? `<tr class="gap" aria-hidden="true"><td colspan="${cols.length}" style="height:${n * ROW}px"></td></tr>` : '';
+    body.innerHTML = gap(first) + seen.map((t, i) => `<tr aria-rowindex="${first + i + 4}">${cols.map((c, j) => { const v = c.get(t), h = v == null ? '<span class="soft">not given</span>' : c.show(v, t); return j ? `<td class="${c.text ? '' : 'r'}">${h}</td>` : `<th scope="row"><a href="${esc(t.url)}">${h}</a></th>`; }).join('')}</tr>`).join('') + gap(rows.length - first - seen.length) || `<tr><th scope="row" class="soft">No town fits</th><td colspan="${cols.length - 1}">Try fewer or wider filters.</td></tr>`;
+    if (held) $$('a', body).find(a => a.getAttribute('href') === held)?.focus({preventScroll: true});
+  }
+  function pickRows() {
+    const c = col(sort), on = Object.entries(f).filter(([, v]) => v);
+    rows = open.filter(t => on.every(([id, v]) => { if (col(id).text) return hits(v, open).includes(t); const x = col(id).get(t), [lo, hi] = cut[id](+v); return x != null && x >= lo && x <= hi; }));
+    rows.sort((a, b) => { const x = c.get(a), y = c.get(b); return x == null || y == null ? (x == null) - (y == null) : ((typeof x === 'string' ? x.localeCompare(y) : x - y) || 0) * (up ? 1 : -1) || a.name.localeCompare(b.name); });
+    $$('th[data-col]', box).forEach(h => h.dataset.col === sort ? h.setAttribute('aria-sort', up ? 'ascending' : 'descending') : h.removeAttribute('aria-sort'));
+    $$('[data-f]', box).forEach(e => e.classList.toggle('set', !!e.value));
+    $('[role=status]', box).textContent = on.length ? `${n0(rows.length)} of ${n0(open.length)} towns` : `${n0(open.length)} towns`; $('[data-clear]', box).hidden = !on.length;
+    $('table', box).setAttribute('aria-rowcount', rows.length + 3); from = -1; vt.scrollTop = 0; paint();
+  }
+  vt.addEventListener('scroll', paint, {passive: true});
+  box.addEventListener('click', e => { const t = e.target.closest('[data-sort],[data-clear]'); if (!t) return;
+    if (t.dataset.sort) { up = sort === t.dataset.sort ? !up : !!col(t.dataset.sort).text; sort = t.dataset.sort; } else { for (const k in f) delete f[k]; $$('[data-f]', box).forEach(x => x.value = ''); vt.focus({preventScroll: true}); }
+    pickRows(); });
+  box.addEventListener('input', e => { const k = e.target.dataset.f; if (k) { f[k] = e.target.value.trim(); pickRows(); } });
+  pickRows();
+}
+const star = m => (v, t) => fmt(v, m.unit) + (t && m.estimated.includes(t.id) ? '*' : ''), mark = l => l.some(m => m.estimated.length) ? '<p class="small soft" style="margin-top:10px">* Our estimate, not a published figure.</p>' : '';
+const NAME = {id: 'name', label: 'Town', get: t => t.label, show: v => esc(v), text: true, wide: innerWidth < 700 ? 150 : 210}, DATE = {id: 'asof', label: 'Collected', get: t => t.asOf, show: v => day(v, {month: 'short', day: 'numeric', year: 'numeric'}), text: true, plain: true, wide: 130};
+const POP = {id: 'pop', label: 'Residents', sub: D.popYear, get: t => t.pop, show: n0, avg: Math.round(open.reduce((s, t) => s + t.pop, 0) / open.length)};
+const allCols = () => [NAME, POP, ...D.metrics.map(m => ({id: m.id, label: m.short, sub: m.when || m.year, get: t => m.values[t.id], show: star(m), avg: m.average})), DATE];
+function oneCols(m) {
+  const place = Object.fromEntries(Object.keys(m.values).map((i, k) => [i, 1 + Object.values(m.values).findIndex(v => v === m.values[i])])), last = m.years.length - 1, was = Math.max(0, last - 10), pc = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(0) + '%';
+  return [NAME, {id: 'value', label: m.short, sub: m.when || m.year, get: t => m.values[t.id], show: star(m), avg: m.average, wide: innerWidth < 700 ? 118 : 140}, {id: 'rank', label: 'Place', sub: 'from the highest', get: t => place[t.id], show: n0, plain: true},
+    {id: 'vs', label: 'Next to the average', get: t => m.values[t.id] == null || !m.average ? null : (m.values[t.id] / m.average - 1) * 100, show: pc, wide: 140},
+    ...(last - was >= 3 ? [{id: 'then', label: 'In ' + m.years[was], get: t => m.past[t.id]?.[was], show: v => fmt(v, m.unit), avg: m.trend[was], wide: 130}, {id: 'grew', label: 'Change', sub: `since ${m.years[was]}`, get: t => m.past[t.id]?.[was] ? (m.past[t.id][last] / m.past[t.id][was] - 1) * 100 : null, show: pc, avg: m.trend[was] ? (m.trend[last] / m.trend[was] - 1) * 100 : null}] : []), POP, DATE];
 }
 
-/* ---------- one figure at a time ---------- */
-function figure() {
-  const m = D.metrics.find(x => x.id === st.metric), rows = Object.entries(m.values), max = rows[0][1], cut = rows.length > 24 && !st.all;
-  const bar = ([i, v]) => `<div class="cbar"><a href="${esc(town[i].url)}">${esc(town[i].name)}</a><span class="t"><i style="width:${v / max * 100}%"></i><b style="left:${m.average / max * 100}%"></b></span><span class="v">${fmt(v, m.unit)}${m.estimated.includes(i) ? '*' : ''}</span></div>`;
-  $('#figout').innerHTML = `<p class="now2"><span class="large">${fmt(m.average, m.unit)}</span>average in ${esc(m.year)}, from ${fmt(m.low, m.unit)} to ${fmt(m.high, m.unit)}${m.n > 4 ? `. The town in the middle: ${fmt(m.middle, m.unit)}` : ''}</p><p class="small">${esc(m.plain)}${m.residents ? ` Residents as counted in ${esc(m.residents)}.` : ''}${m.n < open.length ? ` ${m.n} of ${open.length} towns have this figure.` : ''}</p>${m.note ? `<p class="small soft">${esc(m.note)}</p>` : ''}
-  <div class="cmp" style="margin-top:22px"><div><h3>Town by town, ${esc(m.year)}</h3><div class="key"><span><i class="avg" style="width:3px;height:15px;vertical-align:-3px"></i>Average</span></div>${(cut ? rows.slice(0, 10) : rows).map(bar).join('')}${cut ? `<p class="small soft" style="margin:8px 0">${rows.length - 20} towns between</p>${rows.slice(-10).map(bar).join('')}<button type="button" class="more" id="allbars">Show all ${rows.length}</button>` : ''}</div>
-  ${m.trend.length > 1 ? `<div><h3>Since ${esc(m.trend[0][0])}</h3><div class="key"><span><i class="avg"></i>Average</span>${Object.keys(m.past).length ? '<span><i style="width:16px;height:2px;vertical-align:4px;background:var(--done)"></i>Each town</span>' : ''}</div><div class="plot" id="trend"></div><details class="small"><summary>Every year</summary><div class="scroll"><table class="facts"><thead><tr><th>Year</th><th class="r">Average</th>${Object.keys(m.past).map(i => `<th class="r">${esc(town[i].name)}</th>`).join('')}</tr></thead><tbody>${[...m.trend].reverse().map(([y, v]) => `<tr><td>${esc(y)}</td><td class="r">${fmt(v, m.unit)}</td>${Object.values(m.past).map(p => `<td class="r">${p[y] == null ? '' : fmt(p[y], m.unit)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details></div>` : ''}</div>`;
-  draw();
+/* ---------- one section per figure ---------- */
+const about = m => `<p class="now2"><span class="large">${fmt(m.average, m.unit)}</span>average in ${esc(m.when || m.year)}, from ${fmt(m.low, m.unit)} to ${fmt(m.high, m.unit)}${m.n > 4 ? `. The town in the middle: ${fmt(m.middle, m.unit)}` : ''}</p><p class="small">${esc(m.plain)}${m.residents ? ` Residents as counted in ${esc(m.residents)}.` : ''}${m.n < open.length ? ` ${n0(m.n)} of ${n0(open.length)} towns have this figure.` : ''}</p>${m.note ? `<p class="small soft">${esc(m.note)}</p>` : ''}`;
+function statSec(m) {
+  const all = Object.keys(m.values), max = m.values[all[0]] || 1, bar = i => `<div class="cbar" data-town="${esc(i)}"><a href="${esc(town[i].url)}">${esc(town[i].name)}</a><span class="t"><i style="width:${m.values[i] / max * 100}%"></i><b style="left:${m.average / max * 100}%"></b></span><span class="v">${star(m)(m.values[i], town[i])}</span></div>`;
+  const list = all.length <= 10 ? `<h3>Town by town, ${esc(m.when || m.year)}</h3>${all.map(bar).join('')}` : `<h3>Five highest, ${esc(m.when || m.year)}</h3>${all.slice(0, 5).map(bar).join('')}<h3>Five lowest</h3>${all.slice(-5).map(bar).join('')}`;
+  return sec('stat-' + m.id, m.name, '', `${about(m)}<div class="cmp"><div>${list}<a class="wayin" href="#all-${esc(m.id)}">${all.length > 10 ? `See all ${n0(all.length)} towns` : 'Open the full table'}</a></div>
+    ${m.years.length > 1 ? `<div><h3>Every town since ${esc(m.years[0])}</h3><div class="key"><span><i class="avg"></i>Average</span><span><i class="each"></i>Each town</span></div><div class="plot trend" data-m="${esc(m.id)}"></div></div>` : ''}</div>`);
 }
-function draw() {
-  const el = $('#trend'); if (!el) return; const m = D.metrics.find(x => x.id === st.metric), W = el.clientWidth, H = el.clientHeight, years = m.trend.map(t => t[0]), n = years.length, past = Object.entries(m.past); if (!W) return;
-  const top0 = Math.max(...m.trend.map(t => t[1]), ...past.flatMap(([, p]) => years.map(y => p[y] || 0))), raw = top0 / 4, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].find(k => k * mag >= raw) * mag, top = Math.ceil(top0 / step) * step, ticks = []; for (let v = 0; v <= top + step / 9; v += step) ticks.push(+v.toPrecision(8));
-  const L = Math.max(...ticks.map(v => short(v, m.unit).length)) * 7 + 10, R = past.length ? Math.max(...past.map(([i]) => town[i].name.length)) * 7 + 12 : 8, T = 10, B = 24, X = i => L + (W - L - R) * (n < 2 ? .5 : i / (n - 1)), Y = v => T + (H - T - B) * (1 - v / top);
-  const path = f => { let d = '', pen = false; years.forEach((y, i) => { const v = f(y, i); if (v == null) { pen = false; return; } d += `${pen ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`; pen = true; }); return d; }, every = Math.ceil(46 / ((W - L - R) / Math.max(1, n - 1)));
-  const ends = [...past.map(([i, p]) => ({t: town[i].name, y: Y(p[years[n - 1]])}))].sort((a, b) => a.y - b.y); ends.forEach((e, i) => { if (i && e.y - ends[i - 1].y < 15) e.y = ends[i - 1].y + 15; });
+function draw(el) {
+  const m = D.metrics.find(x => x.id === el.dataset.m), W = el.clientWidth, H = el.clientHeight, n = m.years.length, past = Object.entries(m.past), few = past.length <= 6; if (!W) return;
+  const flat = past.flatMap(([, p]) => p.filter(v => v != null)).sort((a, b) => a - b), high = flat.at(-1), usual = flat[Math.floor(flat.length * .98)] * 1.25, off = past.length > 20 && high > usual * 1.6, top0 = (off ? usual : high) || 1;
+  const raw = top0 / 4, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].find(k => k * mag >= raw * .999) * mag, top = Math.ceil(top0 / step - 1e-9) * step, ticks = []; for (let v = 0; v <= top + step / 9; v += step) ticks.push(+v.toPrecision(8));
+  const L = Math.max(...ticks.map(v => short(v, m.unit).length)) * 7 + 10, R = few ? Math.max(...past.map(([i]) => town[i].name.length)) * 7 + 12 : 8, T = 10, B = 24, X = i => L + (W - L - R) * i / (n - 1), Y = v => T + (H - T - B) * (1 - v / top);
+  const path = p => { let d = '', pen = false; p.forEach((v, i) => { if (v == null) { pen = false; return; } d += `${pen ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`; pen = true; }); return d; }, every = Math.ceil(46 / ((W - L - R) / (n - 1)));
+  const ends = few ? past.map(([i, p]) => ({t: town[i].name, y: Y(p[n - 1])})).sort((a, b) => a.y - b.y) : []; ends.forEach((e, i) => { if (i && e.y - ends[i - 1].y < 15) e.y = ends[i - 1].y + 15; });
   const over = ends.length ? ends.at(-1).y - (H - B) : 0; if (over > 0) for (let i = ends.length - 1, lim = H - B; i >= 0; i--, lim -= 15) ends[i].y = Math.min(ends[i].y, lim);
-  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" tabindex="0" aria-label="${esc(m.name)}, ${years[0]} to ${years[n - 1]}. Use the arrow keys to read each year.">${ticks.map(v => `<path d="M${L} ${Y(v)}H${W - R}" stroke="var(--${v ? 'line' : 'soft'})"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${short(v, m.unit)}</text>`).join('')}${years.map((y, i) => (n - 1 - i) % every ? '' : `<text x="${X(i)}" y="${H - 5}" text-anchor="middle">${y}</text>`).join('')}
-    ${past.map(([, p]) => `<path d="${path(y => p[y])}" fill="none" stroke="var(--done)" stroke-width="1.75"/>`).join('')}${ends.map(e => `<text x="${W - R + 7}" y="${e.y + 4}">${esc(e.t)}</text>`).join('')}
-    <path d="${path((y, i) => m.trend[i][1])}" fill="none" stroke="var(--open)" stroke-width="3" stroke-linejoin="round"/><circle cx="${X(n - 1)}" cy="${Y(m.trend[n - 1][1])}" r="4.5" fill="var(--open)"/><path class="at" stroke="var(--ink)" d=""/><rect class="hit" x="${L}" y="0" width="${W - L}" height="${H}"/></svg>`;
-  const svg = el.firstChild, at = $('.at', svg); let cur = n - 1;
-  const say = i => { cur = i; at.setAttribute('d', `M${X(i)} ${T}V${H - B}`); let tip = $('#tip'); if (!tip) { tip = document.createElement('div'); tip.id = 'tip'; tip.setAttribute('role', 'status'); document.body.append(tip); } tip.hidden = false;
-    tip.innerHTML = `${years[i]}<br>Average: ${fmt(m.trend[i][1], m.unit)}${past.filter(([, p]) => p[years[i]] != null).sort((a, b) => b[1][years[i]] - a[1][years[i]]).map(([k, p]) => `<br>${esc(town[k].name)}: ${fmt(p[years[i]], m.unit)}`).join('')}`;
+  const beyond = off ? past.filter(([, p]) => p.some(v => v > top)).length : 0, faint = few ? 1 : Math.max(.12, Math.min(.7, 25 / past.length)), clip = 'c-' + m.id;
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" tabindex="0" aria-label="${esc(m.name)}, every town, ${m.years[0]} to ${m.years[n - 1]}. Use the arrow keys to read the average of each year."><clipPath id="${clip}"><rect x="${L - 2}" y="${T - 4}" width="${W - L - R + 6}" height="${H - T - B + 6}"/></clipPath>${ticks.map(v => `<path d="M${L} ${Y(v)}H${W - R}" stroke="var(--${v ? 'line' : 'soft'})"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${short(v, m.unit)}</text>`).join('')}${m.years.map((y, i) => (n - 1 - i) % every ? '' : `<text x="${i === n - 1 && !few ? W - R : X(i)}" y="${H - 5}" text-anchor="${i === n - 1 && !few ? 'end' : 'middle'}">${y}</text>`).join('')}
+    <g clip-path="url(#${clip})"><g fill="none" stroke="var(--done)" stroke-width="${few ? 1.75 : 1}" stroke-opacity="${faint}">${past.map(([, p]) => `<path d="${path(p)}"/>`).join('')}</g><path class="one" fill="none" stroke="var(--go)" stroke-width="2.5" d=""/><path d="${path(m.trend)}" fill="none" stroke="var(--open)" stroke-width="3" stroke-linejoin="round"/></g>${ends.map(e => `<text x="${W - R + 7}" y="${e.y + 4}">${esc(e.t)}</text>`).join('')}
+    <circle cx="${X(n - 1)}" cy="${Y(m.trend[n - 1])}" r="4.5" fill="var(--open)"/><path class="at" stroke="var(--ink)" d=""/><rect class="hit" x="${L}" y="0" width="${W - L}" height="${H}"/></svg>`;
+  el.nextElementSibling?.remove(); if (beyond) el.insertAdjacentHTML('afterend', `<p class="small soft">${beyond === 1 ? 'One town rises' : `${beyond} towns rise`} above the top of this graph. The full table has every figure.</p>`);
+  const svg = el.firstChild, at = $('.at', svg), one = $('.one', svg); let cur = n - 1;
+  el.light = i => one.setAttribute('d', i && m.past[i] ? path(m.past[i]) : '');
+  const say = (i, y) => { cur = i; at.setAttribute('d', `M${X(i)} ${T}V${H - B}`); let tip = $('#tip'); if (!tip) { tip = document.createElement('div'); tip.id = 'tip'; tip.setAttribute('role', 'status'); document.body.append(tip); } tip.hidden = false;
+    let near = null; if (y != null && !few) { let d = 1e9; for (const [k, p] of past) if (p[i] != null && Math.abs(Y(p[i]) - y) < d) { d = Math.abs(Y(p[i]) - y); near = [k, p]; } } el.light(near?.[0]);
+    tip.innerHTML = `${m.years[i]}<br>Average: ${fmt(m.trend[i], m.unit)}${(few ? past.filter(([, p]) => p[i] != null).sort((a, b) => b[1][i] - a[1][i]) : near ? [near] : []).map(([k, p]) => `<br>${esc(town[k].label)}: ${fmt(p[i], m.unit)}`).join('')}`;
     const r = svg.getBoundingClientRect(), b = tip.getBoundingClientRect(), px = r.left + X(i); tip.style.left = Math.max(6, Math.min(innerWidth - b.width - 6, px + (px > innerWidth / 2 ? -b.width - 12 : 12))) + 'px'; tip.style.top = Math.max(6, r.top + 4) + 'px'; };
-  const hide = () => { at.setAttribute('d', ''); if ($('#tip')) $('#tip').hidden = true; };
-  svg.onpointermove = svg.onpointerdown = e => say(Math.max(0, Math.min(n - 1, Math.round((e.clientX - svg.getBoundingClientRect().left - L) / (W - L - R) * (n - 1)))));
+  const hide = () => { at.setAttribute('d', ''); el.light(); if ($('#tip')) $('#tip').hidden = true; };
+  svg.onpointermove = svg.onpointerdown = e => { const r = svg.getBoundingClientRect(); say(Math.max(0, Math.min(n - 1, Math.round((e.clientX - r.left - L) / (W - L - R) * (n - 1)))), e.clientY - r.top); };
   svg.onpointerleave = svg.onblur = hide; svg.onfocus = () => { if (svg.matches(':focus-visible')) say(cur); };
   svg.onkeydown = e => { const k = {ArrowLeft: -1, ArrowRight: 1}[e.key]; if (k) { e.preventDefault(); say(Math.max(0, Math.min(n - 1, cur + k))); } if (e.key === 'Escape') hide(); };
 }
 
 /* ---------- the page ---------- */
-const sum = k => open.reduce((s, t) => s + (t[k] || 0), 0), big = (v, t) => `<div><span class="large">${v}</span>${esc(t)}</div>`, coming = D.coming.filter(x => x.date >= today());
-const total = k => D.plans.reduce((s, p) => s + (p[k] || 0), 0), projects = sum('projects');
+const sum = k => open.reduce((s, t) => s + (t[k] || 0), 0), big = (v, t) => `<div><span class="large">${v}</span>${esc(t)}</div>`, total = k => D.plans.reduce((s, p) => s + (p[k] || 0), 0), projects = sum('projects');
 const scope = D.sample ? esc(D.sample) : `${open.length === D.towns.length ? `All ${n0(open.length)}` : `${n0(open.length)} of ${n0(D.towns.length)}`} cities and towns collected so far. Every town counts once in an average, whatever its size.`;
-$('#town').textContent = D.name; document.title = `${D.name} X-ray`;
-$('#scope').innerHTML = `${day(D.asOf, {month: 'long', year: 'numeric'})} edition. Public records of ${n0(open.length)} towns${web(D.madeWith?.url) ? `. <a href="${web(D.madeWith.url)}" style="color:inherit">Made with ${esc(D.madeWith.name)}</a>` : ''}`;
-$('#main').innerHTML = `<div class="lead" id="find-town"><div class="in"><div class="say"><h2>${esc(D.headline || `Find your town in ${D.name}`)}</h2><p>${scope}</p></div>
+$('#town').textContent = D.name;
+$('#scope').innerHTML = `${day(D.asOf)} edition. Public records of ${n0(open.length)} towns${web(D.madeWith?.url) ? `. <a href="${web(D.madeWith.url)}" style="color:inherit">Made with ${esc(D.madeWith.name)}</a>` : ''}`;
+const groups = [...new Set(D.metrics.map(m => m.group || 'Other'))];
+const mainPage = () => `<div class="lead" id="find-town"><div class="in"><div class="say"><h2>${esc(D.headline || `Find your town in ${D.name}`)}</h2><p>${scope}</p></div>
   <form class="finder" role="search"><label for="find">Find a town by name or ZIP code<input id="find" type="search" autocomplete="off" spellcheck="false" placeholder="${esc(open[0].name)} or ${esc(open[0].zips[0] || '')}"></label><ul class="hits" id="hits"></ul><p class="small soft" id="said" role="status" style="margin:10px 0"></p></form></div></div>`
   + (D.findings?.length ? sec('findings', 'What stands out', '', `<ul class="find">${D.findings.map(f => `<li><p>${esc(f.text)}</p></li>`).join('')}</ul>`) : '')
-  + (D.metrics.length ? sec('towns', 'All towns side by side', 'Choose a column to sort by it, or a name to open that town.', '<div id="tableout"></div>')
-  + sec('figures', 'One figure at a time', '', `<div class="row"><label>Compare<select id="metric">${D.metrics.map(m => `<option value="${esc(m.id)}">${esc(m.name)}</option>`).join('')}</select></label></div><div id="figout" aria-live="polite"></div>`) : '')
-  + sec('together', 'Everything added together', 'What the records of all these towns hold, taken together.', `<div class="sum4">${big(n0(sum('pop')), 'residents')}${big(n0(projects), 'projects')}${big(n0(sum('decisions')), 'decisions')}${big(n0(sum('documents')), 'documents listed')}</div>
-    ${projects ? `<h3>Projects by type and stage</h3><div class="scroll"><table class="facts"><thead><tr><th>Type</th><th class="r">Proposed or under review</th><th class="r">Approved or being built</th><th class="r">Finished, denied or withdrawn</th><th class="r">All</th></tr></thead><tbody>${D.plans.map(p => `<tr><td>${esc(cap(p.kind))}</td>${['open', 'go', 'done'].map(k => `<td class="r">${p[k] || '–'}</td>`).join('')}<td class="r">${(p.open || 0) + (p.go || 0) + (p.done || 0)}</td></tr>`).join('')}<tr><td><b>All types</b></td>${['open', 'go', 'done'].map(k => `<td class="r">${total(k)}</td>`).join('')}<td class="r">${projects}</td></tr></tbody></table></div><p class="small soft">Projects and decisions are added up but not averaged, because not every town's records reach equally far.</p>` : ''}`)
-  + sec('coming', 'Coming up in every town', 'Hearings, meetings and deadlines still ahead, soonest first.', '<div id="comingout"></div>')
-  + sec('about', 'Information Qualifications', 'What to know before relying on a comparison.', `<ul class="notes">${[...(D.gaps || []), ...Object.values(D.leaveOut || {}), ...D.metrics.filter(m => m.note).map(m => `${m.name}: ${m.note}`), `Residents are the Census Bureau's estimates for July 1, ${D.popYear}. ZIP codes come from the Census Bureau's 2020 map of areas that share one, so codes used only for post office boxes are missing.`].map(x => `<li>${esc(x)}</li>`).join('')}</ul>${web(D.populationSource) ? `<p class="src">Source for residents: <a href="${web(D.populationSource)}">Census Bureau population estimates</a>. Every other figure comes from the town's own page, where each year has its source.</p>` : ''}`);
-let shown = 12;
-function comingOut() { $('#comingout').innerHTML = `<ul class="list">${coming.slice(0, shown).map(x => { const t = town[x.town]; return `<li class="dated"><div class="when">${day(x.date, {weekday: 'short', month: 'short', day: 'numeric'})}</div><div><a class="name" href="${esc(t.url)}#home/${encodeURIComponent(x.id)}">${esc(x.name)}</a><div>${esc(x.what)}</div><div class="small soft">${esc(label(t))}</div></div></li>`; }).join('') || '<li>Nothing dated is ahead in the records read so far.</li>'}</ul>${coming.length > shown ? `<button type="button" class="more" id="more">Show ${Math.min(20, coming.length - shown)} more of ${coming.length - shown} left</button>` : ''}`; }
-$('#foot').innerHTML = `<p>${D.sample ? esc(D.sample) + ' ' : ''}Written with AI from public records. Not made or checked by any government. Open the linked documents before you rely on a detail.${D.contact ? ` Corrections: ${esc(D.contact)}` : ''}</p>${web(D.madeWith?.url) ? `<p>Made with <a href="${web(D.madeWith.url)}">${esc(D.madeWith.name)}</a>${D.madeWith.does ? `, ${esc(D.madeWith.does)}` : ''}.</p>` : ''}`;
-const TABS = [['find-town', 'Find a town'], ['findings', 'What stands out'], ['towns', 'Side by side'], ['figures', 'One figure'], ['together', 'Added together'], ['coming', 'Coming up'], ['about', 'Qualifications']].filter(([k]) => $('#' + k));
-$('#nav .in').innerHTML = TABS.map(([k, n]) => `<a href="#${k}">${n}</a>`).join(''); $$('#main .sec').forEach((s, i) => s.classList.toggle('alt', i % 2 === 1));
-function spy() { const line = $('#nav').getBoundingClientRect().bottom + 90, end = scrollY + innerHeight > document.documentElement.scrollHeight - 4; let at = 0; TABS.forEach(([k], i) => { if ($('#' + k).getBoundingClientRect().top < line) at = i; }); if (end) at = TABS.length - 1;
-  $$('#nav a').forEach((a, i) => { if (i !== at) return a.removeAttribute('aria-current'); if (a.hasAttribute('aria-current')) return; a.setAttribute('aria-current', 'true'); const b = a.parentNode; b.scrollLeft = a.offsetLeft - b.offsetLeft - 60; }); }
+  + (D.metrics.length ? sec('towns', 'All towns side by side', 'Sort by any column, or keep only the towns at the top or bottom of it. Filters on several columns work together.', `<div id="alltowns"></div>${mark(D.metrics)}`) : '')
+  + groups.flatMap(g => D.metrics.filter(m => (m.group || 'Other') === g)).map(statSec).join('')
+  + sec('together', 'Everything added together', 'What the records of all these towns hold, taken together.', `<div class="sum4">${big(n0(sum('pop')), 'residents')}${big(n0(projects), 'projects')}${big(n0(sum('decisions')), 'decisions')}${big(n0(sum('sources')), 'documents listed')}</div>
+    ${projects ? `<h3>Projects by type and stage</h3><div class="scroll"><table class="facts"><thead><tr><th>Type</th><th class="r">Proposed or under review</th><th class="r">Approved or being built</th><th class="r">Finished, denied or withdrawn</th><th class="r">All</th></tr></thead><tbody>${D.plans.map(p => `<tr><td>${esc(cap(p.kind))}</td>${['open', 'go', 'done'].map(k => `<td class="r">${p[k] ? n0(p[k]) : '–'}</td>`).join('')}<td class="r">${n0((p.open || 0) + (p.go || 0) + (p.done || 0))}</td></tr>`).join('')}<tr><td><b>All types</b></td>${['open', 'go', 'done'].map(k => `<td class="r">${n0(total(k))}</td>`).join('')}<td class="r">${n0(projects)}</td></tr></tbody></table></div>` : ''}`);
+const onePage = m => `<section class="sec" id="all-${esc(m.id)}"><div class="in"><p><a href="#stat-${esc(m.id)}">Back to all figures</a></p><div class="sh"><h2>${esc(m.name)}, every town</h2></div>${about(m)}<div id="onetable" style="margin-top:20px"></div>${mark([m])}</div></section>`;
+$('#foot').innerHTML = `<p>${D.sample ? esc(D.sample) + ' ' : ''}Written with AI from public records. Not made or checked by any government. Every figure and its source is on the town's own page.${web(D.populationSource) ? ` Residents: <a href="${web(D.populationSource)}">Census Bureau estimates</a> for July 1, ${D.popYear}.` : ''}${D.contact ? ` Corrections: ${esc(D.contact)}` : ''}</p>${web(D.madeWith?.url) ? `<p>Made with <a href="${web(D.madeWith.url)}">${esc(D.madeWith.name)}</a>${D.madeWith.does ? `, ${esc(D.madeWith.does)}` : ''}.</p>` : ''}`;
+const TABS = [['find-town', 'Find a town'], ...(D.findings?.length ? [['findings', 'What stands out']] : []), ...(D.metrics.length ? [['towns', 'All towns']] : []), ...groups.map(g => ['stat-' + D.metrics.find(m => (m.group || 'Other') === g).id, g]), ['together', 'Added together']];
+$('#nav .in').innerHTML = TABS.map(([k, n]) => `<a href="#${k}">${n}</a>`).join('');
+function light(at) { $$('#nav a').forEach((a, i) => { if (i !== at) return a.removeAttribute('aria-current'); if (a.hasAttribute('aria-current')) return; a.setAttribute('aria-current', 'true'); const b = a.parentNode; b.scrollLeft = a.offsetLeft - b.offsetLeft - 60; }); }
+function spy() { if (seen !== 'main') return; const line = $('#nav').getBoundingClientRect().bottom + 90, end = scrollY + innerHeight > document.documentElement.scrollHeight - 4; let at = 0; TABS.forEach(([k], i) => { if ($('#' + k).getBoundingClientRect().top < line) at = i; }); light(end ? TABS.length - 1 : at); }
+let seen = ''; const sizes = new ResizeObserver(l => l.forEach(e => e.target.dataset.on && draw(e.target)));
+const sight = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting && !e.target.dataset.on) { e.target.dataset.on = 1; draw(e.target); sizes.observe(e.target); } }), {rootMargin: '400px'}); // a graph is drawn when it comes near
+function route() {
+  const id = location.hash.slice(1), m = D.metrics.find(x => 'all-' + x.id === id), want = m ? id : 'main', fresh = want !== seen;
+  if (fresh) { sizes.disconnect(); sight.disconnect(); if ($('#tip')) $('#tip').hidden = true; seen = want; document.title = m ? `${m.name}, ${D.name} X-ray` : `${D.name} X-ray`; $('#main').innerHTML = m ? onePage(m) : mainPage();
+    if (m) { towns($('#onetable'), oneCols(m), 'value', false); scrollTo(0, 0); light(TABS.findIndex(t => t[1] === (m.group || 'Other'))); }
+    else { $$('#main .sec').forEach((s, i) => s.classList.toggle('alt', i % 2 === 1)); $('#find').addEventListener('input', findOut); $('.finder').addEventListener('submit', e => { e.preventDefault(); if (!$('#find').value.trim()) return; const a = $('#hits a'); if (a) location.href = a.href; }); findOut();
+      if (D.metrics.length) towns($('#alltowns'), allCols(), 'name', true); $$('.trend').forEach(e => sight.observe(e)); } }
+  if (!m && id) document.getElementById(id)?.scrollIntoView(); spy();
+}
 function theme() { const dark = document.documentElement.dataset.mode === 'dark', to = dark ? 'Light' : 'Dark';
   $('#theme').innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${dark ? 'M12 7a5 5 0 100 10 5 5 0 000-10zM11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4z' : 'M20.5 14.5A9 9 0 019.5 3.5a9 9 0 1011 11z'}"/></svg><span>${to}</span>`; $('#theme').setAttribute('aria-label', `Switch to ${to.toLowerCase()} mode`); return to.toLowerCase(); }
-document.addEventListener('click', e => { const t = e.target.closest('[data-sort],#theme,#more,#allbars'); if (!t) return;
-  if (t.id === 'theme') { const to = theme(); document.documentElement.dataset.mode = to; try { localStorage.setItem('xray-theme', to); } catch {} theme(); }
-  else if (t.id === 'more') { shown += 20; comingOut(); } else if (t.id === 'allbars') { st.all = true; figure(); }
-  else { const k = t.dataset.sort; st.up = st.sort === k ? !st.up : k === 'name'; st.sort = k; const x = $('#tableout .scroll').scrollLeft; table(); $('#tableout .scroll').scrollLeft = x; $(`[data-sort="${k}"]`).focus({preventScroll: true}); } });
-$('#find').addEventListener('input', findOut);
-$('.finder').addEventListener('submit', e => { e.preventDefault(); if (!$('#find').value.trim()) return; const a = $('#hits a'); if (a) location.href = a.href; });
-findOut(); comingOut(); theme();
-if (D.metrics.length) { table(); $('#metric').addEventListener('change', e => { st.metric = e.target.value; st.all = false; figure(); }); figure(); new ResizeObserver(draw).observe($('#figout')); }
-addEventListener('scroll', () => { if ($('#tip')) $('#tip').hidden = true; spy(); }, {passive: true}); spy();
-if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+$('#theme').addEventListener('click', () => { const to = theme(); document.documentElement.dataset.mode = to; try { localStorage.setItem('xray-theme', to); } catch {} theme(); });
+document.addEventListener('pointerover', e => { const r = e.target.closest?.('.cbar'); $$('.trend[data-on]').forEach(g => g.light?.(r && g.closest('.sec') === r.closest('.sec') ? r.dataset.town : null)); });
+addEventListener('scroll', () => { if ($('#tip')) $('#tip').hidden = true; spy(); }, {passive: true}); addEventListener('hashchange', route);
+theme(); route();
 }
 </script></body></html>

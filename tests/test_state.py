@@ -11,6 +11,8 @@ from unittest import mock
 
 SCRIPTS = Path(__file__).resolve().parent.parent / "skill" / "civic-xray" / "scripts"
 sys.path.insert(0, str(SCRIPTS))
+import collectors as C  # noqa: E402
+import db  # noqa: E402
 import state as S  # noqa: E402
 import xray  # noqa: E402
 
@@ -68,25 +70,100 @@ class List(unittest.TestCase):
         self.assertEqual(S.websites(text, "MA")["lexington"], "https://lexingtonma.gov")
 
 
+def measure(towns, metrics=METRICS):
+    with contextlib.closing(db.connect(":memory:")) as con:
+        for t, d in towns:
+            db.store(con, t["id"], d)
+        return S.measure([t for t, _ in towns], db.figures(con, sorted({s for m in metrics for s in m["series"]})), metrics)
+
+
 class Average(unittest.TestCase):
     def test_each_town_counts_once(self):
-        m = {k["id"]: k for k in S.measure([town("A", 100), town("B", 200), town("C", 600)], METRICS)}
+        m = {k["id"]: k for k in measure([town("A", 100), town("B", 200), town("C", 600)])}
         self.assertEqual((m["tax-bill"]["year"], m["tax-bill"]["average"], m["tax-bill"]["middle"]), ("2025", 301, 201))
         self.assertEqual(m["homes-sold"]["average"], 5.0)  # 10 homes, 2,000 residents, per 1,000
 
     def test_two_towns_are_no_average(self):
-        self.assertEqual(S.measure([town("A", 100), town("B", 200)], METRICS), [])
+        self.assertEqual(measure([town("A", 100), town("B", 200)]), [])
 
     def test_a_year_most_towns_lack_is_not_used(self):
         l = [town(n, 100) for n in "ABCDE"]
         l[0][1]["series"][0]["points"].append({"year": "2026", "value": 900})
-        self.assertEqual(S.measure(l, METRICS)[0]["year"], "2025")
+        self.assertEqual(measure(l)[0]["year"], "2025")
 
     def test_a_town_without_the_figure_is_left_out(self):
         l = [town(n, 100) for n in "ABCD"]
         del l[0][1]["series"][0]
-        k = S.measure(l, METRICS)[0]
+        k = measure(l)[0]
         self.assertEqual((k["n"], "a" in k["values"]), (3, False))
+
+
+    def test_average_over_years(self):
+        m = [{"id": "x", "name": "X", "unit": "count", "series": ["s-x"], "mean": 3}]
+        l = [town(n, 1) for n in "ABC"]
+        for i, (_, d) in enumerate(l):
+            d["series"].append({"id": "s-x", "topic": "police-activity", "unit": "count", "points": [{"year": str(y), "value": v * i} for y, v in ((2020, 5), (2022, 0), (2023, 3), (2024, 6))]})
+        k = measure(l, m)[0]
+        self.assertEqual((k["year"], k["when"], k["values"]), ("2024", "2022 to 2024", {"c": 6.0, "b": 3.0, "a": 0.0}))  # zero counts; 2020 has gaps around it
+
+    def test_many_towns(self):
+        l = [town(f"T{i}", 100 + i) for i in range(30)]
+        k = measure(l)[0]
+        self.assertEqual((k["most"], len(k["past"])), ([104, 128], 30))
+
+
+class Database(unittest.TestCase):
+    def setUp(self):
+        self.con = db.connect(":memory:")
+        self.addCleanup(self.con.close)
+        self.day1 = {**town("A", 100)[1], "projects": [{"id": "p-1", "name": "Hall", "kind": "housing", "status": "proposed"}, {"id": "p-2", "name": "Gone", "kind": "road", "status": "approved"}]}
+        self.day2 = json.loads(json.dumps(self.day1))
+        self.day2["town"]["asOf"] = "2027-03-01"
+        self.day2["projects"] = [{**self.day1["projects"][0], "status": "approved"}]
+        self.day2["series"][0]["points"][1]["value"] = 150
+        db.store(self.con, "a", self.day1)
+
+    def test_every_date_is_kept(self):
+        self.assertEqual(db.store(self.con, "a", self.day2), 3)  # two projects and one figure: only what changed
+        for day, want in (("2026-12-31", self.day1), (db.NOW, self.day2)):
+            got = db.town_data(self.con, "a", day)
+            for k in ("town", "projects", "series"):
+                self.assertEqual(got[k], want[k])
+        self.assertEqual([db.figures(self.con, ["s-tax-bill"], d)["a"]["s-tax-bill"][1]["2025"] for d in ("2026-12-31", db.NOW)], [101, 150])
+        self.assertEqual(db.counts(self.con)[0]["a"]["projects"], 1)
+        self.assertIsNone(db.town_data(self.con, "a", "2026-01-01"))
+
+    def test_loading_again(self):
+        self.assertIsNone(db.store(self.con, "a", self.day1))
+        db.store(self.con, "a", self.day2)
+        with self.assertRaises(ValueError):
+            db.store(self.con, "a", self.day1)
+
+
+class Police(unittest.TestCase):
+    def ask(self, name, months=12):
+        def answer(url):
+            year = lambda v, n=12: {f"{m:02d}-2024": v for m in range(1, n + 1)}
+            if "byStateAbbr" in url:
+                return {"MIDDLESEX": [{"ori": "MA0092300", "agency_name": "Elm Police Department"}]}
+            if "summarized" in url:
+                return {"offenses": {"actuals": {"Elm Police Department Offenses": year(2, months), "United States Offenses": year(9)}},
+                        "populations": {"participated_population": {"Elm Police Department": year(500), "United States": year(9)}}}
+            if "arrest" in url:
+                return {"actuals": {"Elm Police Department Arrests": year(0), "United States Arrests": year(9)}}
+            return {"actuals": {"Male Officers": {"2023": None, "2024": 8}, "Female Officers": {"2023": None, "2024": 2}}}
+        ctx = mock.Mock(town={"name": name, "state": "MA"}, learned={}, sources=[], json=answer)
+        ctx.today.year = 2025
+        got = C.fbi_police(ctx)
+        return {s["id"]: {p["year"]: p["value"] for p in s["points"]} for s in got.get("series", [])}, got
+
+    def test_years(self):
+        self.assertEqual(self.ask("Elm")[0], {"s-fbi-property": {"2024": 24}, "s-fbi-violent": {"2024": 24}, "s-fbi-arrests": {"2024": 0}, "s-fbi-officers": {"2024": 10}})
+        self.assertNotIn("s-fbi-violent", self.ask("Elm", months=11)[0])  # a year with a month missing is no year
+
+    def test_no_department(self):
+        figures, got = self.ask("Oak")
+        self.assertEqual((figures, len(got["notes"])), ({}, 1))
 
 
 class Pages(unittest.TestCase):
@@ -118,10 +195,26 @@ class Pages(unittest.TestCase):
         self.assertEqual([bool(t.get("url")) for t in st["towns"]], [True, True, True, False])
         self.assertTrue((repo / "towns" / "a" / "data" / "records" / "figures.json").exists())
         self.assertFalse((repo / "towns" / "a" / "data" / "docs").exists())
+        self.assertNotIn("gaps", st)
+        self.assertTrue((repo / "data" / "xray.db").exists())
+        with mock.patch.object(S, "TOO_BIG", 1):
+            self.assertIn("100 MB", quiet(S.cmd_export, dir=str(self.root), repo=str(Path(self.dir.name) / "other")))
         # the next edition starts from the repository alone
         self.assertIn("3 figures only", quiet(S.cmd_status, dir=str(repo / "data")))
         quiet(S.cmd_export, dir=str(repo / "data"), repo=str(repo))
         self.assertEqual(S.read_page(repo / "index.html"), st)
+
+    def test_an_earlier_day(self):
+        quiet(S.cmd_build, dir=str(self.root), local=True)
+        home = self.root / "towns" / "a" / "site" / "index.html"
+        d = S.read_page(home)
+        d["town"]["asOf"], d["series"][0]["points"][1]["value"] = "2027-02-01", 401
+        home.write_text(xray.render(d))
+        average = lambda: S.read_page(self.root / "site" / "index.html")["metrics"][0]["average"]
+        quiet(S.cmd_build, dir=str(self.root), local=True)
+        self.assertEqual(average(), 401)
+        quiet(S.cmd_build, dir=str(self.root), local=True, as_of="2026-12-31")
+        self.assertEqual(average(), 301)
 
     def test_a_town_builds_with_and_without_a_state(self):
         home = self.root / "towns" / "a"

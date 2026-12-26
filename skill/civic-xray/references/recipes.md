@@ -77,6 +77,7 @@ From Barrington RI, Lexington MA and Boxborough MA, December 2026. All three run
 | Job | Now |
 | --- | --- |
 | Listing minutes per board and year | `civicplus`, `clerkbase`, `ri-meetings`, `links` |
+| Crimes, arrests and officers per year, from the FBI, for any US town | `fbi-police`, in every recipe |
 | State figures: 21 of 27 series in Lexington, 19 of 22 in Boxborough, 11 of 26 in Barrington | the state recipes |
 | Cutting motions and votes out of minutes | `X digest`: 45% of the text, 444 of 445 recorded quotes still in it |
 | Searching documents and finding the page of a quote | `X find` |

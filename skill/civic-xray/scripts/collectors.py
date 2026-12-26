@@ -764,6 +764,75 @@ def ma_home_sales(ctx, town=None, first=2013):
     return {"texts": texts, "series": [s for s in out if s["points"]], "remove": remove, "notes": notes}
 
 
+# ------------------------------------------------------- every state: police
+
+FBI = "https://cde.ucr.cjis.gov/LATEST/"
+
+
+def fbi_police(ctx, agency=None, first=2015):
+    """Crimes reported, arrests and officers per year, counted the FBI's way for every police department in the country.
+
+    `agency` is the department's name there if it is not "Town Police Department". Only full years count: a department
+    that skipped months would look safer than it is. A town without a department of its own gets a note and no figures."""
+    want, state = agency or f"{ctx.town['name']} Police Department", ctx.town["state"]
+    code, now = ctx.learned.get("agency"), ctx.today.year
+    if not code:
+        listed = ctx.json(f"{FBI}agency/byStateAbbr/{state}")
+        if not isinstance(listed, dict) or not listed:
+            raise Broken("the list of police departments answers in a new way")
+        hits = {a["ori"] for l in listed.values() for a in l if same(a["agency_name"], want)}
+        if len(hits) > 1:
+            raise Broken(f"{len(hits)} departments are named {want!r}; set `agency` to one of these codes: {', '.join(sorted(hits))}")
+        code = want if re.fullmatch(r"[A-Z]{2}[A-Z0-9]{7}", want) else next(iter(hits), None)
+        if not code:
+            if any(s["id"] == "fbi-police" for s in ctx.sources) or agency:
+                raise Broken(f"no department named {want!r} any more")
+            return {"notes": [f"no {want} reports to the FBI; the town may use the state police, a sheriff or a neighbor"]}
+    ctx.learned["agency"] = code
+    span = f"from=01-{first}&to=12-{now}"
+
+    def ours(d, ending):
+        hit = [v for k, v in d.items() if k.endswith(ending) and not k.startswith("United States")]
+        if len(hit) != 1:
+            raise Broken(f"the FBI's answer has {len(hit)} series ending in {ending!r}")
+        return hit[0]
+
+    def years(actual, took_part):
+        got = {}
+        for month, v in actual.items():
+            if v is not None and took_part.get(month):
+                got.setdefault(month[-4:], []).append(v)
+        return {y: int(sum(v)) for y, v in got.items() if len(v) == 12}
+
+    try:
+        data, part = {}, None
+        for key, offense in (("violent", "V"), ("property", "P")):
+            d = ctx.json(f"{FBI}summarized/agency/{code}/{offense}?{span}")
+            part = ours(d["populations"]["participated_population"], "Department") if want.endswith("Department") else list(d["populations"]["participated_population"].values())[-1]
+            data[key] = years(ours(d["offenses"]["actuals"], "Offenses"), part)
+        d = ctx.json(f"{FBI}arrest/agency/{code}/all?type=counts&{span}")
+        data["arrests"] = years(ours(d["actuals"], "Arrests"), part)
+        d = ctx.json(f"{FBI}pe/{state}/{code}?from={first}&to={now}")["actuals"]
+        men, women = d["Male Officers"], d["Female Officers"]
+        data["officers"] = {y: int((men[y] or 0) + (women.get(y) or 0)) for y in men if (men[y] or 0) + (women.get(y) or 0)}
+    except (KeyError, AttributeError, TypeError) as e:
+        raise Broken(f"the FBI's data has other fields now: {e!r}") from e
+    if not any(data.values()):
+        return {"notes": [f"{want} is on the FBI's list but has no full year since {first}"]}
+    sid = "fbi-police"
+    show = lambda y, k: fmt(data[k][y]) if y in data[k] else "not reported"
+    text = {"id": sid, "url": f"{FBI}webapp/#/pages/explorer/crime/crime-trend", "type": "statistics", "note": "Copied from the FBI's data service, which has no page per town.",
+            "title": f"FBI Crime Data Explorer: {want}, {first} to {max(y for d in data.values() for y in d)}",
+            "text": f"{want} ({code}). Year | Violent crimes | Property crimes | Arrests | Officers\n"
+                    + "\n".join(f"{y} | " + " | ".join(show(y, k) for k in ("violent", "property", "arrests", "officers")) for y in sorted({y for d in data.values() for y in d}))}
+    words = {"property": ("Property crimes reported", "Burglaries, thefts and car thefts reported in the calendar year, counted the FBI's way so that towns can be compared."),
+             "violent": ("Violent crimes reported", "Murders, rapes, robberies and serious assaults reported in the calendar year, counted the FBI's way. In a small town a few cases make a large change."),
+             "arrests": ("Arrests, as the FBI counts them", "Arrests, citations and court summonses in the calendar year, so it can differ from the town's own count. An arrest is not a conviction."),
+             "officers": ("Police officers", "Sworn officers on October 31, as reported to the FBI. Dispatchers and office staff are not counted.")}
+    return {"texts": [text], "series": [series("fbi-" + k, n, "police-activity", "count", [point(y, v, sid) for y, v in sorted(data[k].items())], plain, chart="columns")
+                                        for k, (n, plain) in words.items() if data[k]]}
+
+
 BUILT_IN = {"civicplus": civicplus, "clerkbase": clerkbase, "ri-meetings": ri_meetings, "links": link_list, "legistar": legistar,
             "table-rows": table_rows, "ma-taxes": ma_taxes, "ma-spending": ma_spending, "ma-schools": ma_schools,
-            "ma-home-sales": ma_home_sales}
+            "ma-home-sales": ma_home_sales, "fbi-police": fbi_police}

@@ -11356,6 +11356,20 @@
    },
    "seen": {},
    "feeds": []
+  },
+  "police-fbi": {
+   "ok": "2026-12-26",
+   "via": "built-in",
+   "learned": {
+    "agency": "MA0092300"
+   },
+   "seen": {},
+   "feeds": [
+    "s-fbi-property",
+    "s-fbi-violent",
+    "s-fbi-arrests",
+    "s-fbi-officers"
+   ]
   }
  }
 }

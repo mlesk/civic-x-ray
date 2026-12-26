@@ -15,11 +15,10 @@
   },
   {
    "text": "The smallest town has the highest police budget per resident: $342 in Boxborough, with 5,508 residents, against $280 in Lexington and $226 in Barrington."
+  },
+  {
+   "text": "Police in Barrington record the most property crime for its size: 5.3 burglaries and thefts a year for every 1,000 residents, against 3.7 in Lexington and 3.1 in Boxborough. All three figures are averages over 2023 to 2025, from the FBI."
   }
- ],
- "gaps": [
-  "With only three towns, each one makes up a third of every average. One unusual town moves it a lot.",
-  "The towns are in two states that count some things differently. The notes on each figure say where that matters."
  ],
  "notes": {
   "tax-bill": "Barrington's figure is our estimate: all tax billed on homes divided by all properties billed. Massachusetts publishes the figure for the other two.",
@@ -27,7 +26,9 @@
   "school-cost": "Each state counts this in its own way, so read small differences with care. Boxborough's figure is for the Acton-Boxborough district.",
   "spending": "Barrington's figure is the budget voters adopted. The other two are what the towns reported they spent.",
   "debt": "Barrington's figure is the budget voters adopted. The other two are what the towns reported they spent.",
-  "police": "Dispatch is included in Barrington and Lexington but not in Boxborough, where it is a separate $84,569, or about $15 per resident. Lexington's figure also covers traffic and animal control."
+  "police": "Dispatch is included in Barrington and Lexington but not in Boxborough, where it is a separate $84,569, or about $15 per resident. Lexington's figure also covers traffic and animal control.",
+  "officers": "The year is 2023 because Barrington has reported no count of officers to the FBI since.",
+  "arrests": "These differ from the arrests the towns count themselves, because the FBI also counts citations and court summonses."
  },
  "populationSource": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025.csv",
  "towns": [
@@ -105,7 +106,7 @@
  "leaveOut": {
   "school-share": "School budgets are not compared, because Barrington's includes health insurance and pensions for staff and the other two do not.",
   "tax-share": "The tax bill as a share of income is not compared: it is set against family income in Barrington and against income per resident in the other two.",
-  "police-counts": "Arrests and calls are not compared. The towns count different things over different years.",
+  "police-counts": "The towns' own counts of arrests and calls are not compared, because each counts different things over different years. The police figures compared here are the FBI's.",
   "fire": "Fire budgets are not compared, because the Massachusetts reports put fire, police and building inspection together."
  }
 }

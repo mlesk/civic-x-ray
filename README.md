@@ -38,7 +38,7 @@ The export holds the page and the structured records. It leaves out the download
 
 ## Do a whole state
 
-Ask Claude: "Run the Civic X-ray for every town in Massachusetts." The skill lists all cities and towns, runs the collection for each, and builds a state page where residents find their town by name or ZIP code. Every town page then shows how the town compares with the state average.
+Ask Claude: "Run the Civic X-ray for every town in Massachusetts." The skill lists all cities and towns, runs the collection for each, and builds a state page where residents find their town by name or ZIP code. Every town page then shows how the town compares with the state average. All data goes into one SQLite database, `xray.db`, with the date it was collected. The pages show the latest, and `state-build --as-of DATE` shows any earlier day.
 
 ```
 python3 skill/civic-xray/scripts/xray.py state-init STATE_FOLDER --state MA

@@ -2,7 +2,8 @@
 
 state.json in the state's folder holds the list. Every town keeps a folder of its own that works
 exactly like one made alone, so a town can be redone, or moved to its own repository, at any time.
-Combined figures are read from the towns' built pages: a town counts once its page has passed the checks.
+A town's built page, which has passed the checks, is loaded into xray.db under its collection date. All pages of the
+state are then made from that database (db.py), as of the latest collection of each town or of any earlier day.
 """
 import argparse
 import base64
@@ -21,6 +22,7 @@ import traceback
 import urllib.error
 from pathlib import Path
 
+import db
 import xray
 
 HERE = Path(__file__).resolve().parent
@@ -30,7 +32,9 @@ ZIPS = CENSUS + "geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_{}20_natl
 DOTGOV = "https://raw.githubusercontent.com/cisagov/dotgov-data/main/current-full.csv"
 KINDS = "city|town|village|borough|township|plantation|municipality|corporation"
 FEWEST = 3        # towns behind an average; with fewer, it says more about one town than about the state
+MANY = 20         # from here on a town is placed by percent, not by number
 STEADY = 0.95     # share of the towns a past year needs, so that a trend isn't a change in who is counted
+TOO_BIG = 90_000_000
 STAGES = {"proposed": "open", "under review": "open", "approved": "go", "under construction": "go",
           "complete": "done", "denied": "done", "withdrawn": "done"}
 
@@ -338,40 +342,53 @@ def rounded(v, unit):
     return round(v) if unit == "money" else round(v, 2) if unit == "rate" else round(v, 1)
 
 
-def measure(towns, metrics, notes=None):
-    """The figures every town can be held against. `towns` is a list of (entry, page data).
+def points_of(m, found, pop):
+    """One town's figures for a comparison: (series id, is it an estimate, {year: value}), or None."""
+    x = next((x for x in m["series"] if found.get(x)), None)
+    if not x:
+        return None
+    est, pts = found[x]
+    if m.get("mean"):  # the average of the years up to and including this one
+        n = m["mean"]
+        pts = {y: sum(pts[str(int(y) - i)] for i in range(n)) / n for y in pts if all(str(int(y) - i) in pts for i in range(n))}
+    if m.get("per"):
+        pts = {y: per_resident(v, y, pop, m["per"])[0] for y, v in pts.items() if y >= min(pop)}
+    return (x, est, pts) if pts else None
+
+
+def at(sorted_values, share):
+    return sorted_values[min(len(sorted_values) - 1, int(share * len(sorted_values)))]
+
+
+def measure(towns, held, metrics, notes=None):
+    """The figures every town can be held against. `towns` are the entries of state.json, `held` comes from db.figures.
 
     One year for all, the newest that at least four in five of the towns with the figure have. Every town counts once,
     however large it is, so the average answers "what is a usual town like?"."""
     out = []
     for m in metrics:
-        vals, est = {}, set()
-        for t, d in towns:
-            by = {x["id"]: x for x in d.get("series", [])}
-            x = next((by[s] for s in m["series"] if s in by), None)
-            pts = {p["year"]: p["value"] for p in x["points"] if re.fullmatch(r"\d{4}", p["year"]) and p["value"]} if x else {}
-            if m.get("per"):
-                pts = {y: per_resident(v, y, t["population"], m["per"])[0] for y, v in pts.items() if y >= min(t["population"])}
-            if pts:
-                vals[t["id"]] = (x["id"], pts)
-                if x.get("derived"):
-                    est.add(t["id"])
-        years = sorted({y for _, p in vals.values() for y in p})
-        year = next((y for y in reversed(years) if sum(y in p for _, p in vals.values()) >= max(FEWEST, .8 * len(vals))), None)
+        vals = {t["id"]: v for t in towns for v in [points_of(m, held.get(t["id"], {}), t["population"])] if v}
+        have = collections.Counter(y for _, _, p in vals.values() for y in p)
+        year = next((y for y in sorted(have, reverse=True) if have[y] >= max(FEWEST, .8 * len(vals))), None)
         if not year:
             continue
-        panel = {i: p for i, (_, p) in vals.items() if year in p}
+        panel = {i: p for i, (_, _, p) in vals.items() if year in p}
+        n, u = len(panel), m["unit"]
+        years = [y for y in sorted(have) if y <= year and sum(y in p for p in panel.values()) >= STEADY * n]
         mean = lambda y: sum(p[y] for p in panel.values() if y in p) / sum(y in p for p in panel.values())
-        now = sorted(((p[year], i) for i, p in panel.items()), reverse=True)
-        mid = [v for v, _ in now]
-        k = {**{k: m[k] for k in ("id", "name", "short", "unit", "topic", "plain")}, "year": year, "n": len(now),
-             "average": rounded(mean(year), m["unit"]), "middle": rounded((mid[len(mid) // 2] + mid[(len(mid) - 1) // 2]) / 2, m["unit"]),
-             "high": rounded(now[0][0], m["unit"]), "low": rounded(now[-1][0], m["unit"]),
-             "values": {i: rounded(v, m["unit"]) for v, i in now}, "series": {i: vals[i][0] for i in panel}, "estimated": sorted(est & set(panel)),
-             "trend": [[y, rounded(mean(y), m["unit"])] for y in years if y <= year and sum(y in p for p in panel.values()) >= STEADY * len(panel)],
-             "past": {i: {y: rounded(v, m["unit"]) for y, v in sorted(p.items()) if y <= year} for i, p in panel.items()} if len(panel) <= 8 else {}}
+        now = sorted(panel, key=lambda i: (-panel[i][year], i))
+        up = [panel[i][year] for i in reversed(now)]
+        k = {**{x: m[x] for x in ("id", "name", "short", "unit", "topic", "group", "plain") if x in m}, "year": year, "n": n,
+             "average": rounded(mean(year), u), "middle": rounded((up[n // 2] + up[(n - 1) // 2]) / 2, u), "high": rounded(up[-1], u), "low": rounded(up[0], u),
+             "values": {i: rounded(panel[i][year], u) for i in now}, "series": {i: vals[i][0] for i in panel}, "estimated": sorted(i for i in panel if vals[i][1]),
+             "years": years, "trend": [rounded(mean(y), u) for y in years],
+             "past": {i: [rounded(panel[i][y], u) if y in panel[i] else None for y in years] for i in now}}
+        if n > MANY:  # one resort town must not flatten the line on which every other town stands
+            k["most"] = [rounded(at(up, .1), u), rounded(at(up, .9), u)]
+        if m.get("mean"):
+            k["when"] = f"{int(year) - m['mean'] + 1} to {year}"
         if m.get("per"):
-            k["residents"] = per_resident(1, year, towns[0][0]["population"], 1)[1]
+            k["residents"] = per_resident(1, year, towns[0]["population"], 1)[1]
         if (notes or {}).get(m["id"]):
             k["note"] = notes[m["id"]]
         out.append(k)
@@ -385,10 +402,10 @@ def for_town(st, t, measures, n, url):
         if t["id"] not in k["values"]:
             continue
         v = k["values"][t["id"]]
-        rows.append({**{x: k[x] for x in ("id", "name", "unit", "topic", "plain", "year", "n", "average", "low", "high", "residents", "note") if x in k},
+        rows.append({**{x: k[x] for x in ("id", "name", "unit", "topic", "plain", "year", "when", "n", "average", "low", "high", "most", "residents", "note") if x in k},
                      "value": v, "series": k["series"][t["id"]], "place": 1 + sum(o > v for o in k["values"].values()),
                      **({"estimated": True} if t["id"] in k["estimated"] else {})})
-    return {"name": st["name"], "towns": n, "asOf": st["asOf"], "url": url, "metrics": rows, **({"sample": st["sample"]} if st.get("sample") else {})}
+    return {"name": st["name"], "towns": n, "asOf": st["latest"], "url": url, "metrics": rows, **({"sample": st["sample"]} if st.get("sample") else {})}
 
 
 # ----------------------------------------------------------------- the pages
@@ -397,58 +414,97 @@ def link(t, local):
     return t["url"] if t.get("url") and not local else f"towns/{t['id']}/index.html"
 
 
+def load_towns(root, st, con):
+    """Bring every town page that is new or changed into the database, under its collection date."""
+    done, refused = 0, []
+    for t in st["towns"]:
+        f = page_of(root, t)
+        if not f:
+            continue
+        data = read_page(f)
+        data.pop("compare", None)  # made from the database, so it has no place in it
+        try:
+            done += db.store(con, t["id"], data) is not None
+        except ValueError as e:
+            refused.append(str(e))
+    return done, refused
+
+
+def cmd_load(a):
+    root, st = load_state(a)
+    con = db.connect(root / "xray.db")
+    if a.page:
+        t = next((t for t in st["towns"] if t["id"] == a.town), None) or xray.die("give the town's id with --town")
+        data = read_page(Path(a.page))
+        data.pop("compare", None)
+        try:
+            db.store(con, t["id"], data)
+        except ValueError as e:
+            xray.die(str(e))
+        done, refused = 1, []
+    else:
+        done, refused = load_towns(root, st, con)
+    db.places(con, st["towns"], st["asOf"])
+    for r in refused:
+        print("  not loaded:", r)
+    days = con.execute("SELECT count(DISTINCT place), count(*), min(as_of), max(as_of) FROM collections").fetchone()
+    print(f"{done} loaded. {root / 'xray.db'} holds {days[1]} collections of {days[0]} towns, {days[2]} to {days[3]}")
+
+
 def cmd_build(a):
     root, st = load_state(a)
+    con, day = db.connect(root / "xray.db"), getattr(a, "as_of", None) or db.NOW
+    if day != db.NOW and not xray.is_date(day):
+        xray.die("--as-of must be YYYY-MM-DD")
+    done, refused = load_towns(root, st, con)
+    for r in refused:
+        print("  not loaded:", r)
+    db.places(con, st["towns"], st["asOf"])
     metrics = xray.load(HERE.parent / "references" / "comparisons.json") + st.get("metrics", [])
     metrics = [m for m in metrics if m["id"] not in st.get("leaveOut", {})]
-    ready = [(t, read_page(p)) for t in st["towns"] for p in [page_of(root, t)] if p]
+    when = dict(con.execute("SELECT place, max(as_of) FROM collections WHERE as_of <= ? GROUP BY place", (day,)))
+    ready = [t for t in st["towns"] if t["id"] in when]
     if not ready:
-        xray.die("no town has a built page yet")
-    measures = measure(ready, metrics, st.get("notes"))
+        xray.die("no town was collected by then" if when or day != db.NOW else "no town has a built page yet")
+    st["latest"] = max(when.values())
+    measures = measure(ready, db.figures(con, sorted({s for m in metrics for s in m["series"]}), day), metrics, st.get("notes"))
     if not measures:
         print(f"note: fewer than {FEWEST} towns share a figure, so there are no averages yet")
-    site, today = root / "site", dt.date.today().isoformat()
+    site = root / "site"
     shutil.rmtree(site, ignore_errors=True)
     site.mkdir(parents=True)
-    towns, coming, plans = [], [], collections.defaultdict(collections.Counter)
-    for t, d in ready:
+    held, kinds = db.counts(con, day)
+    for t in ready:
         own = t.get("url") and not a.local
         up = st.get("url") if own else "../../index.html"
         if own and not up:
             xray.die(f"{t['name']} has a page of its own, so state.json needs the \"url\" where this state page will be")
         c = for_town(st, t, measures, len(ready), up)
-        xray.save(home_of(root, t) / "compare.json", {**c, "url": st.get("url") or up})
+        if day == db.NOW and folder(root, t).exists():
+            xray.save(home_of(root, t) / "compare.json", {**c, "url": st.get("url") or up})
         out = site / "towns" / t["id"]
         out.mkdir(parents=True)
-        (out / "index.html").write_text(xray.render({**d, "compare": c}), encoding="utf-8")
-        name = {b["id"]: b["name"] for b in d["bodies"]}
-        for m in d["meetings"]:
-            if m.get("status") == "upcoming" and m["date"] >= today:
-                coming.append({"date": m["date"], "town": t["id"], "id": m["id"], "name": name.get(m.get("body"), "Meeting"), "what": "; ".join(m.get("items") or [])})
-        held = {m["date"] for m in d["meetings"] if m.get("items")}
-        coming += [{"date": p["nextDate"], "town": t["id"], "id": p["id"], "name": p["name"], "what": p.get("nextStep") or ""}
-                   for p in d["projects"] if (p.get("nextDate") or "") >= today and p["nextDate"] not in held]
-        for p in d["projects"]:
-            plans[{"planning": "plan"}.get(p.get("kind"), p.get("kind")) or "other"][STAGES.get(p["status"], "open")] += 1
-        towns.append({"decisions": len(d["decisions"]), "projects": len(d["projects"]), "edition": d["town"]["asOf"], "documents": len(d["sources"]), "id": t["id"]})
-    have = {x["id"]: x for x in towns}
+        (out / "index.html").write_text(xray.render({**db.town_data(con, t["id"], day), "compare": c}), encoding="utf-8")
+    plans = collections.defaultdict(collections.Counter)
+    for kind, status, n in kinds:
+        plans[{"planning": "plan"}.get(kind, kind) or "other"][STAGES.get(status, "open")] += n
     listed = [{**{k: t[k] for k in ("id", "name", "state", "kind") if k in t}, "zips": t.get("zips", []), "pop": max(t["population"].items())[1],
-               **({"url": link(t, a.local), **have[t["id"]]} if t["id"] in have else {})} for t in st["towns"]]
-    data = {**{k: st[k] for k in ("name", "sample", "asOf", "headline", "findings", "gaps", "leaveOut", "madeWith", "contact", "populationSource") if st.get(k)},
-            "popYear": max(st["towns"][0]["population"]), "towns": listed, "metrics": measures, "coming": sorted(coming, key=lambda x: x["date"]),
+               **({"url": link(t, a.local), "asOf": when[t["id"]], **held.get(t["id"], {})} if t["id"] in when else {})} for t in st["towns"]]
+    data = {**{k: st[k] for k in ("name", "sample", "headline", "findings", "madeWith", "contact", "populationSource") if st.get(k)}, "asOf": st["latest"],
+            "popYear": max(st["towns"][0]["population"]), "towns": listed, "metrics": measures,
             "plans": [{"kind": k, **c} for k, c in sorted(plans.items(), key=lambda x: -sum(x[1].values()))]}
     (site / "index.html").write_text(page(data), encoding="utf-8")
     (site / ".nojekyll").write_text("")
-    print(f"{site}/index.html: {len(ready)} of {len(st['towns'])} towns, {len(measures)} comparisons")
+    print(f"{site}/index.html: {len(ready)} of {len(st['towns'])} towns, {len(measures)} comparisons, as of {st['latest']}. {done} new collections loaded")
     for m in metrics:
         if m["id"] not in {k["id"] for k in measures}:
             print(f"  not compared: {m['name']} (fewer than {FEWEST} towns have it for one year)")
     for k in measures:
-        far = [i for i, v in k["values"].items() if not .2 < v / k["average"] < 5]
+        far = [i for i, v in k["values"].items() if k["average"] and not .2 < v / k["average"] < 5]
         if far:
-            print(f"  check {k['name']}: {', '.join(far)} is far from the average")
+            print(f"  check {k['name']}: {', '.join(far[:12])}{f' and {len(far) - 12} more' if len(far) > 12 else ''} far from the average")
         if k["estimated"] and "note" not in k:
-            print(f"  note missing for {k['name']}: {', '.join(k['estimated'])} is an estimate; say so in state.json, notes")
+            print(f"  note missing for {k['name']}: {', '.join(k['estimated'][:12])} is an estimate; say so in state.json, notes")
 
 
 def page(data):
@@ -464,7 +520,7 @@ def page(data):
 def cmd_export(a):
     """The state page on top, the towns under towns/, the list in data/. Towns with an address of their own are updated in their own folder."""
     root, st = load_state(a)
-    a.local = False
+    a.local, a.as_of = False, None  # what is published is always the latest
     cmd_build(a)
     repo = Path(a.repo)
     (repo / "data").mkdir(parents=True, exist_ok=True)
@@ -473,6 +529,11 @@ def cmd_export(a):
     if (repo / "data").resolve() != root.resolve():
         xray.save(repo / "data" / "state.json", {**st, "towns": [{**t, "folder": near(folder(root, t), repo / "data")} if t.get("url") and page_of(root, t) else
                                                                  {k: v for k, v in t.items() if k != "folder"} for t in st["towns"]]})
+        size = (root / "xray.db").stat().st_size
+        if size < TOO_BIG:
+            shutil.copy(root / "xray.db", repo / "data" / "xray.db")
+        else:
+            print(f"  xray.db is {size // 1_000_000} MB and GitHub takes no file over 100 MB. Keep {root / 'xray.db'} safe elsewhere: it is the only copy of the history.")
     for t in st["towns"]:
         new, old = root / "site" / "towns" / t["id"] / "index.html", page_of(root, t)
         if not new.exists():

@@ -1467,5 +1467,14 @@
   "title": "Annual Report, 2023 (Town Clerk's statistics)",
   "type": "statistics",
   "date": "2023-12-31"
+ },
+ {
+  "id": "fbi-police",
+  "status": "figures",
+  "url": "https://cde.ucr.cjis.gov/LATEST/webapp/#/pages/explorer/crime/crime-trend",
+  "title": "FBI Crime Data Explorer: Lexington Police Department, 2015 to 2025",
+  "type": "statistics",
+  "note": "Copied from the FBI's data service, which has no page per town.",
+  "pages": 1
  }
 ]

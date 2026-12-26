@@ -1,12 +1,13 @@
 # A whole state
 
-Contents: What it makes · Before you start · 1 List · 2 Collect · 3 Read · 4 Combine · 5 Publish · Next edition · When the averages mislead
+Contents: What it makes · Before you start · 1 List · 2 Collect · 3 Read · 4 Combine · 5 Publish · The database · Next edition · When the averages mislead
 
 ## What it makes
 
 - `state.json`: every city and town, with residents, ZIP codes, official site and how far it is.
 - `towns/<id>/`: one ordinary X-ray folder per town. Everything in SKILL.md works on it.
-- `site/index.html`: the state page. Search by name or ZIP code, all towns side by side, one figure at a time with its trend, projects and hearings of all towns together.
+- `xray.db`: a SQLite database with all data of all towns, from every collection. All pages are made from it.
+- `site/index.html`: the state page, built to hold up with a thousand towns. Search by name or ZIP code, one table of all towns that sorts and filters by percentile, and a section per figure: the average, the five highest and five lowest, a graph with every town, and a full table. It has no list of hearings and no list of gaps: those are on the town pages.
 - `site/towns/<id>/index.html`: a page per town. Its Overview has "How ... compares", and the charts for tax, home prices, schools and spending carry the average.
 
 It also works for a few chosen towns: a county, a school region, or a made-up group for a test.
@@ -56,18 +57,21 @@ Town by town as in SKILL.md, stages 2 and 3, largest towns first unless the pers
 X state-build DIR [--local]
 ```
 
-Facts come from the towns' built pages, so only what has passed the checks counts. What is compared is in `references/comparisons.json`; add your own under `metrics` in `state.json` in the same form. The rules:
+This loads every new or changed town page into `xray.db`, then makes all pages from the database. Only built pages are loaded, so only what has passed the checks counts. What is compared is in `references/comparisons.json`; add your own under `metrics` in `state.json` in the same form. The rules:
 
 - One year for all towns: the newest that at least four in five of them have.
 - Every town counts once, whatever its size. The page also gives the middle value when there are more than four.
 - Totals of large and small towns are never compared. They are divided by residents first (`per`).
 - Fewer than three towns with a figure: no average.
-- Projects, votes and police counts are added up or left out, not averaged. Records don't reach equally far in every town.
+- Small yearly counts, such as violent crimes, are averaged over three years first (`mean`).
+- Projects and votes are added up, not averaged. Records don't reach equally far in every town.
+- Police figures are the FBI's (step `fbi-police`), which counts every department the same way. A town's own police counts stay on its own page. A town without a department is left out, not counted as zero.
+- With more than 20 towns, a town's place is given in percent and its range is where eight in ten towns lie.
 
-Then write in `state.json`: `headline`, three to six `findings` with `text`, `gaps`, and
+Then write in `state.json`: `headline`, three to six `findings` with `text`, and
 
 - `notes`, by the id of a comparison: every difference in how towns or states count it, and every figure that is an estimate. It appears with that comparison on all pages.
-- `leaveOut`, by id: a sentence on why it is not compared. For an id in `comparisons.json` this also removes it.
+- `leaveOut`, by id: why it is not compared, for whoever makes the next edition. An id in `comparisons.json` is then left out of the pages.
 
 `state-build` prints figures far from the average. Look at each: it is a real difference, a wrong unit, or another definition.
 
@@ -82,6 +86,32 @@ X state-export DIR REPO
 The state page is at the top, the towns under `towns/`, the lists and records under `data/`. A town with a `url` gets its new page in its own folder instead; that repository has to be published too. Set `url` in `state.json` to the address of the state page, for the link back. A town page is about half a megabyte, and a GitHub Pages site may hold 1 GB, which is enough for any state's towns.
 
 If town pages are public already, show the person the result before you replace them.
+
+## The database
+
+```
+X state-load DIR                              what is new or changed, without making pages
+X state-load DIR --town ID --page FILE.html   one page, such as an older edition; load editions oldest first
+X state-build DIR --as-of 2026-12-25          all pages as they stood on that day
+```
+
+Every row carries `as_of`, the date the town was last collected (`asOf` in its `town.json`). Pages show the latest collection of each town, whatever its date, so towns can be collected on different days. A later collection adds only the rows that changed. A row with an empty body or value means the fact was gone from that day on. Loading the same day again replaces that day, and an earlier day than the last is refused.
+
+| Table or view | Holds |
+| --- | --- |
+| `places`, `residents` | the list of towns, and residents per year |
+| `collections` | each town and date collected |
+| `figures` | every number: `place`, `series`, `year`, `as_of`, `value` |
+| `records` | everything else as JSON in `body`: `kind` is `decisions`, `projects`, `sources`, `meetings` and so on |
+| `latest_figures`, `latest_records` | the same as of today, without what is gone |
+| `decisions`, `votes`, `projects` | today's records in ordinary columns |
+
+```
+sqlite3 xray.db "SELECT place, value FROM latest_figures WHERE series = 's-tax-bill' AND year = '2025' ORDER BY value DESC LIMIT 10"
+sqlite3 xray.db "SELECT as_of, value FROM figures WHERE place = 'lexington' AND series = 's-tax-bill' AND year = '2025' ORDER BY as_of"
+```
+
+A town takes roughly half a megabyte. `state-export` puts the database in the repository's `data/` folder while it is under 90 MB, since GitHub refuses files over 100 MB. Above that, about 150 towns, it says so: keep the file somewhere safe, because it is the only copy of the history.
 
 ## Next edition
 
