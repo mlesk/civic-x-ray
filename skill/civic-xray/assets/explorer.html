@@ -6,7 +6,7 @@
 <meta property="og:description" content="__ABOUT__">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffd21f'/%3E%3Cpath d='M6 26V14l10-8 10 8v12h-7v-8h-6v8z' fill='%2317181c'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>try { const t = localStorage.getItem('xray-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}</script>
+<script>try { const t = localStorage.getItem('xray-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.mode = t; } catch {}</script>
 <style>
 @font-face{font-family:"Public Sans";font-weight:100 900;font-display:swap;src:url(data:font/woff2;base64,__FONT:public-sans-latin.woff2__) format("woff2")}
 @font-face{font-family:"Source Serif 4";font-weight:200 900;font-display:swap;src:url(data:font/woff2;base64,__FONT:source-serif-4-latin.woff2__) format("woff2")}
@@ -17,7 +17,8 @@
 --ink:light-dark(#1c1e23,#e9e9e6);--soft:light-dark(#575b65,#a7abb4);--line:light-dark(#dcdee3,#363a41);--rule:light-dark(#1c1e23,#8b9099);
 --road:light-dark(#d3d5da,#4a4d55);--act:light-dark(#1757ac,#8abcf7);
 --open:light-dark(#f47230,#e76624);--go:light-dark(#257de0,#338ced);--done:light-dark(#8b8e97,#7d808a);--water:light-dark(#cfe3f3,#24394b);--no:var(--open);--yes:var(--go);--side:clamp(400px,36vw,540px);--head:0px;--tabs:49px;--nav:calc(var(--head) + var(--tabs))}
-:root[data-theme=dark]{color-scheme:dark}
+/* !important and an attribute of our own: a viewer that shows this page in a frame may set data-theme and an inline color-scheme */
+:root{color-scheme:light!important}:root[data-mode=dark]{color-scheme:dark!important}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--ground);color:var(--ink);font:400 16px/1.55 var(--sans);overflow-x:clip}
@@ -124,11 +125,11 @@ details.part>summary{cursor:pointer}details.part>summary::-webkit-details-marker
 
 /* the reader: one record beside the page, not on top of it */
 #side{position:fixed;z-index:8;inset:0 0 0 auto;width:var(--side);background:var(--ground);border-left:1px solid var(--rule);display:flex;flex-direction:column;container-type:inline-size}
-:is(#side,#notice) .top{flex:none;display:flex;align-items:center;gap:4px;background:var(--signink);color:#fff;padding:6px 8px 6px 20px;font-size:14.5px}
-:root[data-theme=dark] :is(#side,#notice) .top{background:#2c3036}
-:is(#side,#notice) .top span{margin-right:auto}:is(#side,#notice) .top :is(button,a){flex:none;min-width:44px;height:44px;border:0;border-radius:6px;background:none;color:inherit;display:grid;place-items:center}
-:is(#side,#notice) .top :is(button,a):hover:not(:disabled){background:rgb(255 255 255/.16)}:is(#side,#notice) .top :is(button,a):disabled{opacity:.35;cursor:default}:is(#side,#notice) .top :focus-visible{outline-color:var(--sign);outline-offset:-3px}
-:is(#side,#notice) .top svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#side .top{flex:none;display:flex;align-items:center;gap:4px;background:var(--signink);color:#fff;padding:6px 8px 6px 20px;font-size:14.5px}
+:root[data-mode=dark] #side .top{background:#2c3036}
+#side .top span{margin-right:auto}#side .top button{flex:none;min-width:44px;height:44px;border:0;border-radius:6px;background:none;color:inherit;display:grid;place-items:center}
+#side .top button:hover:enabled{background:rgb(255 255 255/.16)}#side .top button:disabled{opacity:.35;cursor:default}#side .top :focus-visible{outline-color:var(--sign);outline-offset:-3px}
+#side .top svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #side .body{overflow-y:auto;overscroll-behavior:contain;padding:22px 24px 32px;flex:1}
 #side h2{font-size:27px;margin:0 0 12px;outline:none}#side h3{font-size:19px;margin:28px 0 8px}
 #side .back{margin:0 0 14px;font-size:14.5px;min-height:32px}
@@ -136,14 +137,6 @@ details.part>summary{cursor:pointer}details.part>summary::-webkit-details-marker
 .roll{width:100%;border-spacing:0}.roll td{border-top:1px solid var(--line);padding:7px 0}.roll td+td{text-align:right}.roll .n td+td{font-weight:600}
 .src{font-size:14px;margin-top:14px}blockquote{margin:8px 0 0;padding:2px 0 2px 14px;border-left:2px solid var(--line);font:italic 400 15.5px/1.5 var(--serif);color:var(--soft)}
 .onward{display:block;width:100%;margin-top:32px;border:0;border-top:1px solid var(--rule);background:none;padding:14px 0 0;text-align:left;color:var(--soft);font-size:14px}.onward .name{display:block}.onward:hover .name{text-decoration:underline;text-decoration-thickness:1px}
-/* a published notice opens over the page, in its publisher's own words and layout */
-#notice{width:min(980px,100vw - 48px);max-width:none;height:min(1000px,100dvh - 48px);max-height:none;margin:auto;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--ground);color:var(--ink);box-shadow:0 12px 60px rgb(0 0 0/.45)}
-#notice[open]{display:flex;flex-direction:column}#notice::backdrop{background:rgb(0 0 0/.6)}body:has(#notice[open]){overflow:hidden}
-#notice .who{flex:none;padding:14px 20px 12px;border-bottom:1px solid var(--rule)}#notice h2{font-size:25px;margin:0;outline:none}#notice .who p{margin:2px 0 0}
-#notice iframe{flex:1;width:100%;min-height:0;border:0;background:#fff;color-scheme:light}#notice .hint{flex:none;margin:0;padding:8px 20px;border-top:1px solid var(--line)}
-#notice .refused{flex:1;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center}#notice .refused p{margin:0;max-width:46ch}
-#notice.small{height:340px;width:min(640px,100vw - 48px)}
-@media(max-width:700px){#notice:not(.small){width:100vw;height:100dvh;border-radius:0}#notice.small{width:calc(100vw - 24px)}#notice .who,#notice .hint{padding-inline:16px}}
 footer{border-top:3px solid var(--ink);padding-block:20px 44px;font-size:14px;color:var(--soft)}footer p{max-width:90ch}
 
 @media(min-width:1000px){body.reading{padding-right:var(--side)}}
@@ -169,7 +162,6 @@ details.part>summary,.partrow{grid-template-columns:20px minmax(0,1fr) max-conte
 <main id="main"><div class="in"><noscript>This page needs JavaScript to show the records.</noscript></div></main>
 <footer><div class="in" id="foot"></div></footer>
 <aside id="side" aria-labelledby="sidet" hidden></aside>
-<dialog id="notice" aria-labelledby="noticet"></dialog>
 <script type="application/json" id="data">__DATA__</script>
 <script>
 {
@@ -431,7 +423,7 @@ const R = {
   },
   obituaries() {
     const l = D.obituaries, place = D.town.name;
-    return (l.length ? sec('notices', 'Recent notices', 'Recent obituaries', `People whose published notice says they lived in ${esc(place)}, latest first. Choose a name to read the notice its publisher posted. The list is not complete: many families publish elsewhere or not at all.`, `<ul class="list" ${seq('notices', l.map(x => x.id))}>${l.map(x => `<li class="dated"><div class="when">${day(x.date)}</div><div>${go(x.id, x.name, plain)}<div class="small soft">Notice from ${esc(x.publisher)}</div></div></li>`).join('')}</ul>`) : '')
+    return (l.length ? sec('notices', 'Recent notices', 'Recent obituaries', `People whose published notice says they lived in ${esc(place)}, latest first. Each name opens the notice its publisher posted. The list is not complete: many families publish elsewhere or not at all.`, `<ul class="list">${l.map(x => `<li class="dated"><div class="when">${day(x.date)}</div><div><a class="name" href="${safeUrl(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a><div class="small soft">Notice from ${esc(x.publisher)}</div></div></li>`).join('')}</ul>`) : '')
       + (about('deaths').length ? sec('deaths', 'Deaths by year', 'Deaths recorded each year', '', figs(about('deaths')).replace('data-seq="figures"', seq('deaths', about('deaths').map(x => x.id)))) : '');
   },
   sources() {
@@ -465,7 +457,7 @@ function listOut() {
 function srcOut() { const t = $('#f-src').value, l = D.sources.filter(s => !t || has(s, t)); $('#srcout').innerHTML = l.slice(0, 150).map(s => `<li>${safeUrl(s.url) ? `<a href="${safeUrl(s.url)}" target="_blank" rel="noopener">${esc(s.title || s.id)}</a>` : esc(s.title || s.id)} <span class="tag ${/read|summ|motions|figures/.test(s.status) ? '' : 'warn'}">${esc(s.status)}</span>${s.note ? `<div class="small soft">${esc(s.note)}</div>` : ''}</li>`).join('') + (l.length > 150 ? `<li>${l.length - 150} more. Search to narrow the list.</li>` : ''); }
 
 /* ---------- one record ---------- */
-const KIND = {decisions: 'Decision', projects: 'Project', people: 'Member', bodies: 'Board', meetings: 'Meeting', budget: 'Budget line', series: 'Figures over time', breakdowns: 'Budget split', pathways: 'How it is decided', sources: 'Document', obituaries: 'Obituary'};
+const KIND = {decisions: 'Decision', projects: 'Project', people: 'Member', bodies: 'Board', meetings: 'Meeting', budget: 'Budget line', series: 'Figures over time', breakdowns: 'Budget split', pathways: 'How it is decided', sources: 'Document'};
 const nameOf = id => kind[id] === 'meetings' ? nm(by[id].body) : title(by[id]);
 function detail(id) {
   const x = by[id], k = kind[id]; let b = '';
@@ -490,29 +482,12 @@ function detail(id) {
 let trail = [], seen = '', opener = null;
 const here = () => trail.at(-1), sheet = () => innerWidth < 1000;
 const icon = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-const stepper = (i, n) => n > 1 ? `<button type="button" data-step="-1" aria-label="Previous" title="Previous (left arrow)" ${i ? '' : 'disabled'}>${icon('M15 5l-7 7 7 7')}</button><button type="button" data-step="1" aria-label="Next" title="Next (right arrow)" ${i < n - 1 ? '' : 'disabled'}>${icon('M9 5l7 7-7 7')}</button>` : '';
-const CLOSE = `<button type="button" data-close aria-label="Close" title="Close (Esc)">${icon('M6 6l12 12M18 6L6 18')}</button>`;
 function mark() { // show on the page which record is open
   const id = here()?.id; $$('#main .on').forEach(e => e.classList.remove('on')); if (!id) return;
   const at = $$(`#main [data-open="${CSS.escape(id)}"]`); at.forEach(e => { const pin = e.matches('.pin'); (pin ? e : e.closest('li,tbody tr'))?.classList.add('on'); if (pin && e.nextSibling) e.parentNode.append(e); });
 }
-/* An obituary opens in an overlay that shows the publisher's own page. Each notice gets a new frame, because
-   pointing the old one elsewhere would add a stop to the Back button. The sandbox keeps a notice from replacing this page. */
-let loads = 0;
-const outside = (x, text) => `<a href="${safeUrl(x.url)}" target="_blank" rel="noopener"${text ? `>${text}` : ` aria-label="Open in a new tab" title="Open in a new tab">${icon('M14 4h6v6M20 4l-9 9M18 14v6H4V6h6')}`}</a>`;
-const refused = x => `<div class="refused"><p>This notice can only be read on its publisher's own site.</p>${outside(x, 'Read the notice in a new tab')}</div>`;
-function drawNotice(e) {
-  const d = $('#notice'); if (!e) { if (d.innerHTML) { const id = d.dataset.id; if (d.open) d.close(); d.innerHTML = ''; $(`#main [data-open="${CSS.escape(id)}"]`)?.focus(); } return; }
-  const x = by[e.id], i = e.ids.indexOf(e.id), kept = d.contains(document.activeElement) && document.activeElement.dataset.step; if (d.open && d.dataset.id === e.id) return;
-  d.dataset.id = e.id; loads = 0; d.classList.toggle('small', D.obituaries.every(o => o.inline === false));
-  d.innerHTML = `<div class="top"><span role="status">Obituary${e.ids.length > 1 ? ` ${i + 1} of ${e.ids.length}` : ''}</span>${stepper(i, e.ids.length)}${outside(x)}${CLOSE}</div>
-    <div class="who"><h2 id="noticet" tabindex="-1">${esc(x.name)}</h2><p class="small soft">Died ${day(x.date)}. Notice from ${esc(x.publisher)}</p></div>
-    ${x.inline === false ? refused(x) : `<iframe title="Notice for ${esc(x.name)}" src="${safeUrl(x.url)}" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe><p class="hint small soft">Nothing here? ${outside(x, 'Open the notice in a new tab')}</p>`}`;
-  $('iframe', d)?.addEventListener('load', () => loads++);
-  if (!d.open) d.showModal(); (kept && $(`[data-step="${kept}"]:enabled`, d) || $('#noticet')).focus({preventScroll: true});
-}
 function drawSide(focus) {
-  const s = $('#side'), was = !s.hidden, at = here(), notice = at && kind[at.id] === 'obituaries', e = notice ? null : at, body = document.body; drawNotice(notice ? at : null);
+  const s = $('#side'), was = !s.hidden, e = here(), body = document.body;
   // Whatever the reader was looking at keeps its place when the page gets narrower or wider
   const hold = opener?.isConnected ? opener : !e && $('#main li.on, #main tr.on') || null, top = hold?.getBoundingClientRect().top;
   if (!e) {
@@ -521,7 +496,7 @@ function drawSide(focus) {
     return mark();
   }
   const i = e.ids.indexOf(e.id), n = e.ids.length, next = e.ids[i + 1], kept = s.contains(document.activeElement) && document.activeElement.dataset.step, k = kind[e.id];
-  s.innerHTML = `<div class="top"><span role="status">${KIND[k]}${n > 1 ? ` ${i + 1} of ${n}` : ''}</span>${stepper(i, n)}${CLOSE}</div>
+  s.innerHTML = `<div class="top"><span role="status">${KIND[k]}${n > 1 ? ` ${i + 1} of ${n}` : ''}</span>${n > 1 ? `<button type="button" data-step="-1" aria-label="Previous" title="Previous (left arrow)" ${i ? '' : 'disabled'}>${icon('M15 5l-7 7 7 7')}</button><button type="button" data-step="1" aria-label="Next" title="Next (right arrow)" ${next ? '' : 'disabled'}>${icon('M9 5l7 7-7 7')}</button>` : ''}<button type="button" data-close aria-label="Close" title="Close (Esc)">${icon('M6 6l12 12M18 6L6 18')}</button></div>
     <div class="body">${trail.length > 1 ? `<button type="button" class="link back" data-back>Back to ${esc(nameOf(trail.at(-2).id))}</button>` : ''}<h2 id="sidet" tabindex="-1">${esc(nameOf(e.id))}</h2>${detail(e.id)}${next ? `<button type="button" class="onward" data-step="1">Next<span class="name">${esc(nameOf(next))}</span></button>` : ''}</div>`;
   s.hidden = false; s.classList.toggle('in-now', !was); body.classList.add('reading');
   const map = $('#main .map'), root = trail[0]; body.classList.toggle('mapped', !!map && kind[root.id] === 'projects' && (seen === 'plans' || !!opener?.closest?.('.map') || body.classList.contains('mapped')));
@@ -540,8 +515,7 @@ function open(id, from) {
 }
 function step(n) { const e = here(), to = e?.ids[e.ids.indexOf(e.id) + n]; if (!to) return; trail = [...trail.slice(0, -1), {...e, id: to}]; save(false); drawSide(); }
 function back(all) {
-  if (!trail.length) return; if (loads > 1) { loads = 0; trail = []; save(false); return drawSide(); } // links followed inside a notice are stops of their own
-  if (history.state?.pushed && (!all || trail.length === 1)) return history.back();
+  if (!trail.length) return; if (history.state?.pushed && (!all || trail.length === 1)) return history.back();
   trail = all ? [] : trail.slice(0, -1); save(all); drawSide();
 }
 
@@ -568,17 +542,17 @@ function show(v) {
 }
 function route() { // #page, #page/record or #page:section
   const [, page, rec, part] = decodeURIComponent(location.hash).match(/^#([\w-]*)(?:\/(.+)|:(.+))?$/) || [], want = OLD[page] || page, v = views().some(x => x[0] === want) ? want : 'home', fresh = v !== seen;
-  trail = (history.state?.trail || (by[rec] ? [{id: rec, ids: {projects: plans, obituaries: () => D.obituaries}[kind[rec]]?.().map(p => p.id) || [rec]}] : [])).filter(e => by[e.id]);
+  trail = (history.state?.trail || (by[rec] ? [{id: rec, ids: kind[rec] === 'projects' ? plans().map(p => p.id) : [rec]}] : [])).filter(e => by[e.id]);
   if (fresh) { opener = null; document.body.classList.remove('mapped'); show(v); scrollTo(0, history.state?.y || 0); }
   drawSide(); const s = part && $('#s-' + CSS.escape(part)); if (s) s.scrollIntoView();
 }
 function theme() {
-  const root = document.documentElement, dark = root.dataset.theme === 'dark', to = dark ? 'Light' : 'Dark';
+  const root = document.documentElement, dark = root.dataset.mode === 'dark', to = dark ? 'Light' : 'Dark';
   $('#theme').innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${dark ? 'M12 7a5 5 0 100 10 5 5 0 000-10zM11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4zM3.5 4.9l1.4-1.4 2.8 2.8-1.4 1.4zM16.3 17.7l1.4-1.4 2.8 2.8-1.4 1.4zM3.5 19.1l2.8-2.8 1.4 1.4-2.8 2.8zM16.3 6.3l2.8-2.8 1.4 1.4-2.8 2.8z' : 'M20.5 14.5A9 9 0 019.5 3.5a9 9 0 1011 11z'}"/></svg><span>${to}</span>`;
   $('#theme').setAttribute('aria-label', `Switch to ${to.toLowerCase()} mode`); return to.toLowerCase();
 }
 function start(data) {
-  D = data; D.activity ||= []; D.obituaries = (D.obituaries || []).filter(x => safeUrl(x.url)).sort((a, b) => b.date.localeCompare(a.date)); for (const c of ['bodies', 'people', 'meetings', 'decisions', 'projects', 'budget', 'series', 'breakdowns', 'pathways', 'sources', 'obituaries']) (D[c] ||= []).forEach(x => { by[x.id] = x; kind[x.id] = c; });
+  D = data; D.activity ||= []; D.obituaries = (D.obituaries || []).filter(x => safeUrl(x.url)).sort((a, b) => b.date.localeCompare(a.date)); for (const c of ['bodies', 'people', 'meetings', 'decisions', 'projects', 'budget', 'series', 'breakdowns', 'pathways', 'sources']) (D[c] ||= []).forEach(x => { by[x.id] = x; kind[x.id] = c; });
   $('#town').textContent = D.town.name + (D.town.state ? ', ' + D.town.state : '');
   $('#scope').textContent = `${D.town.sample ? 'Sample data for a made-up town. ' : ''}${day(D.town.asOf, {month: 'long', year: 'numeric'})} edition. Public records, ${day(D.town.period.from, {month: 'short', year: 'numeric'})} to ${day(D.town.period.to, {month: 'short', year: 'numeric'})}`;
   $('#foot').innerHTML = `<p>${esc(`${D.town.sample ? D.town.sample + ' ' : ''}Collected ${day(D.town.asOf)}. ${D.town.sample ? '' : `Written with AI from public records. Not made or checked by the government of ${D.town.name}. `}Open the linked document before you rely on a detail.${D.town.contact ? ` Corrections: ${D.town.contact}` : ''}`)}${D.town.gaps?.length ? ' <a href="#sources:qualifications">Information Qualifications</a>' : ''}</p>`;
@@ -590,18 +564,15 @@ function start(data) {
   document.addEventListener('click', e => {
     const t = e.target.closest('[data-open],[data-close],[data-back],[data-step],[data-show],#more,#theme'); if (e.target.closest('a[href^="#"]')) keepY(); if (!t || t.disabled) return; const s = t.dataset;
     if (s.open) open(s.open, t); else if (s.step) step(+s.step); else if ('close' in s) back(true); else if ('back' in s) back();
-    else if (t.id === 'theme') { const to = theme(); document.documentElement.dataset.theme = to; try { localStorage.setItem('xray-theme', to); } catch {} theme(); }
+    else if (t.id === 'theme') { const to = theme(); document.documentElement.dataset.mode = to; try { localStorage.setItem('xray-theme', to); } catch {} theme(); }
     else if (t.id === 'more') { const n = pick.shown; pick.shown += 40; listOut(); $$('#listout .name')[n]?.focus({preventScroll: true}); }
     else if ('show' in s) { pick.show = s.show; pick.sort = s.show === 'money' ? 'big' : 'new'; pick.shown = 40; $('#d-sort').value = pick.sort; $$('[data-show]').forEach(b => b.setAttribute('aria-pressed', b === t)); listOut(); }
   });
   document.addEventListener('keydown', e => {
     if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('.pin')) { e.preventDefault(); open(e.target.dataset.open, e.target); return; }
     if (!trail.length || e.altKey || e.ctrlKey || e.metaKey || e.target.closest?.('input,select,.plot')) return;
-    if (e.key === 'Escape' && !$('#notice').open) back(true); const n = {ArrowLeft: -1, ArrowRight: 1}[e.key]; if (n) { e.preventDefault(); step(n); }
+    if (e.key === 'Escape') back(true); const n = {ArrowLeft: -1, ArrowRight: 1}[e.key]; if (n) { e.preventDefault(); step(n); }
   });
-  const notice = $('#notice'); notice.addEventListener('close', () => { if (!notice.open && kind[here()?.id] === 'obituaries') back(true); }); // Esc, or Back on a phone
-  notice.addEventListener('click', e => { if (e.target === notice) back(true); });
-  document.addEventListener('securitypolicyviolation', e => { const f = $('iframe', notice); if (f && /^(frame|child|default)-src/.test(e.effectiveDirective)) { f.nextElementSibling.remove(); f.outerHTML = `<div class="refused"><p>Notices cannot be shown inside this copy of the page.</p>${outside(by[here().id], 'Read the notice in a new tab')}</div>`; } });
   // A row under the pointer lights up its pin
   document.addEventListener('pointerover', e => { const id = e.target.closest?.('.plist li')?.querySelector('[data-open]').dataset.open; $$('.pin.hot').forEach(p => p.classList.remove('hot')); if (id) $(`.pin[data-open="${CSS.escape(id)}"]`)?.classList.add('hot'); });
   document.addEventListener('input', e => { if (e.target.id === 'd-words') { pick.words = e.target.value; pick.shown = 40; listOut(); } if (e.target.id === 'f-src') srcOut(); if (e.target.id === 'f-home') { pick.home = e.target.value; billFor(); } });

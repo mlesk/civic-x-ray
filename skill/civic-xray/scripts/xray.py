@@ -738,7 +738,7 @@ def validate(root):
                 err.append(f"{i}: no {k}" + ("; open the notice itself before listing anyone" if k in ("residence", "checked") else ""))
         if x.get("url") and not str(x["url"]).startswith("https://"):
             err.append(f"{i}: url must be the published notice, https")
-        if set(x) - {"id", "name", "date", "url", "publisher", "residence", "checked", "inline"}:
+        if set(x) - {"id", "name", "date", "url", "publisher", "residence", "checked"}:
             err.append(f"{i}: list only the name, date, publisher and link, nothing else from the notice")
         if is_date(x.get("date")) and x["date"] > d["town"]["asOf"]:
             err.append(f"{i}: died after the edition's date")
