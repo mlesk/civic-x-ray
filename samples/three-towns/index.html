@@ -185,7 +185,7 @@ details.part>summary,.partrow{grid-template-columns:20px minmax(0,1fr) max-conte
 .vt th:first-child{position:sticky;left:0;z-index:1;background:var(--ground);color:var(--ink)}.vt thead tr:not(.avg) th:first-child{background:var(--panel)}
 .vt button{background:none;border:0;padding:4px 0;min-height:32px;color:var(--act);font-size:14px;line-height:1.25;text-align:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .vt [aria-sort=descending] button::after{content:"\00a0\2193"}.vt [aria-sort=ascending] button::after{content:"\00a0\2191"}
-.vt :is(select,input){width:100%;min-height:38px;padding:4px 6px;font-size:14px}.vt .set{border-color:var(--act);border-width:2px}
+.vt :is(select,input){width:100%;min-height:38px;padding:4px 6px;font-size:14px}.vt select{padding-inline:4px 0}.vt .set{border-color:var(--act);border-width:2px}
 .under{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;min-height:44px;font-size:14.5px;color:var(--soft)}
 @container(max-width:820px){.cmp{grid-template-columns:minmax(0,1fr)}.lead .say{order:0}}
 @container(max-width:600px){.finder{padding:16px 16px 6px}.cbar{grid-template-columns:104px minmax(0,1fr) max-content;gap:8px;font-size:15px}.sum4{gap:14px 32px}.vt :is(select,input){font-size:16px}}
@@ -233,7 +233,7 @@ const ROW = 44, MOST = 50, PARTS = [10, 20, 30, 40, 50];
 function towns(box, cols, sort, up) {
   const f = {}, cut = {}; let rows = [], from = -1;
   for (const c of cols) if (!c.text) { const v = open.map(c.get).filter(x => x != null).sort((a, b) => b - a), n = v.length; cut[c.id] = p => n ? p > 0 ? [v[Math.ceil(n * p / 100) - 1], Infinity] : [-Infinity, v[n - Math.ceil(n * -p / 100)]] : [1, 0]; }
-  box.innerHTML = `<div class="under"><span role="status"></span><button type="button" class="link" data-clear hidden>Clear filters</button></div><div class="vt" tabindex="0" role="region" aria-label="All towns, scrolls"><table style="width:${cols.reduce((s, c) => s + (c.wide || 128), 0)}px"><colgroup>${cols.map(c => `<col style="width:${c.wide || 128}px">`).join('')}</colgroup>
+  box.innerHTML = `<div class="under"><span role="status"></span><button type="button" class="link" data-clear hidden>Clear filters</button></div><div class="vt" tabindex="0" role="region" aria-label="All towns, scrolls"><table style="width:${cols.reduce((s, c) => s + (c.wide || 136), 0)}px"><colgroup>${cols.map(c => `<col style="width:${c.wide || 136}px">`).join('')}</colgroup>
     <thead><tr>${cols.map(c => `<th scope="col" class="${c.text ? '' : 'r'}" data-col="${c.id}"><button type="button" data-sort="${c.id}">${esc(c.label)}</button>${c.sub ? `<div class="small soft">${esc(c.sub)}</div>` : ''}</th>`).join('')}</tr>
     <tr class="f">${cols.map((c, i) => `<${i ? 'td' : 'th'}>${c.plain ? '' : c.text ? `<input type="search" data-f="${c.id}" aria-label="Filter towns by name or ZIP code" placeholder="Name or ZIP">` : `<select data-f="${c.id}" aria-label="Filter by ${esc(c.label)}"><option value="">All</option>${PARTS.map(p => `<option value="${p}">Top ${p}%</option>`).join('')}${PARTS.map(p => `<option value="${-p}">Bottom ${p}%</option>`).join('')}</select>`}</${i ? 'td' : 'th'}>`).join('')}</tr>
     <tr class="avg">${cols.map((c, i) => i ? `<td class="r">${c.avg == null ? '' : c.show(c.avg)}</td>` : `<th scope="row">${esc(avg)}</th>`).join('')}</tr></thead><tbody></tbody></table></div>`;
