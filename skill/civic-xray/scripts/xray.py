@@ -776,7 +776,7 @@ def cmd_build(a):
     fill = {
         "__TITLE__": html.escape(f"{town['name']} X-ray"),
         "__ABOUT__": html.escape(f"What is planned in {place}, who decides, how they vote and where the money goes, from the public record."),
-        "__FONT__": base64.b64encode((assets / "overpass-latin.woff2").read_bytes()).decode(),
+        **{f"__FONT:{f.name}__": base64.b64encode(f.read_bytes()).decode() for f in assets.glob("*.woff2")},
         "__DATA__": json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"),
     }
     # one pass, so that nothing in the records is mistaken for a placeholder

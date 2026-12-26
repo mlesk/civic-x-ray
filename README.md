@@ -38,4 +38,4 @@ The export holds the page and the structured records. It leaves out the download
 
 Python 3 and no extra packages. `pdftotext` or `pypdf` reads PDFs, and `tesseract` reads scans.
 
-The page uses the Overpass font, under the license in `skill/civic-xray/assets/OFL.txt`.
+The page uses the Public Sans and Source Serif 4 fonts, under the license in `skill/civic-xray/assets/OFL.txt`.
