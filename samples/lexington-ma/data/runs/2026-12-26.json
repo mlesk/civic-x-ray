@@ -1,0 +1,42 @@
+{
+ "date": "2026-12-26",
+ "steps": {
+  "minutes": {
+   "notes": [
+    "42 listed documents are not in the ledger, for example Appropriation Committee agenda, 2026-11-18"
+   ],
+   "changes": [],
+   "new": 0
+  },
+  "taxes": {
+   "notes": [],
+   "changes": [],
+   "new": 0
+  },
+  "spending": {
+   "notes": [],
+   "changes": [],
+   "new": 0
+  },
+  "schools": {
+   "notes": [],
+   "changes": [],
+   "new": 0
+  },
+  "home-sales": {
+   "notes": [],
+   "changes": [],
+   "new": 0
+  },
+  "town-meeting-votes": {
+   "notes": [],
+   "changes": [],
+   "new": 0
+  }
+ },
+ "new": [],
+ "words": [],
+ "pages": [
+  "agenda-zba-2027-01-14"
+ ]
+}

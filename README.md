@@ -8,7 +8,8 @@ It finds the minutes, agendas, budgets and zoning cases, records each fact with 
 
 | Folder | What it holds |
 | --- | --- |
-| `skill/civic-xray/` | The skill: instructions in `SKILL.md`, reference notes, the page template and two Python scripts |
+| `skill/civic-xray/` | The skill: instructions in `SKILL.md`, reference notes, the page template and the Python scripts |
+| `tests/` | What must happen when a source changes under a script. `python3 -m unittest discover tests` |
 | `sample-town/` | A finished run for Alder Falls, a made-up town. Open `sample-town/site/index.html` to see the result |
 | `samples/lexington-ma/` | A finished run for a real town, Lexington, Massachusetts: [see the page](https://mlesk.github.io/civic-x-ray/samples/lexington-ma/) |
 
@@ -33,6 +34,16 @@ python3 skill/civic-xray/scripts/xray.py export WORK_FOLDER ../x-ray-oh-milltown
 ```
 
 The export holds the page and the structured records. It leaves out the downloaded documents, because minutes contain the names and addresses of residents who only spoke at a meeting.
+
+## Make the next edition
+
+Each town keeps a `recipe.json`: the steps a script can repeat, such as finding new minutes and adding the latest tax rate.
+
+```
+python3 skill/civic-xray/scripts/xray.py refresh data
+```
+
+This runs the steps, checks what comes back, and lists what is left for Claude to read. When a town or state changes its website, a step first runs again as if for the first time. If that isn't enough, it leaves the last good figures in place and writes a note from which Claude rebuilds it.
 
 ## Needs
 

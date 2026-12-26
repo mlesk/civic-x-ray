@@ -66,6 +66,8 @@ One file per document: `records/<source-id>.json`. All keys are optional except 
 }
 ```
 
+A step in a pathway may carry `"final": true` or `false`. Without it, the page marks the last step taken by a body with power `final`, and earlier steps too when every later step says "too if". Set the field when that guess is wrong.
+
 ## Allowed values
 
 - body `kind`: elected, appointed, staff, regional, state. `power`: final, advisory, administrative
@@ -80,7 +82,7 @@ One file per document: `records/<source-id>.json`. All keys are optional except 
 
 ## Figures over time and split budgets
 
-`series` feed the charts on Money and on Homes and taxes; a topic with nothing in it does not show. `year` is text, `"2025"` or `"2026 Q1"`, in rising order, and each point names the document it came from.
+`series` feed the charts on Money and on Property; a topic with nothing in it does not show. `year` is text, `"2025"` or `"2026 Q1"`, in rising order, and each point names the document it came from.
 
 - `with` draws a second series on the same chart, such as the state average. Give that one `hidden: true` so it isn't charted twice.
 - In `budget`, mark the whole budget `total: true` and each part `group: true`. Together they make the history picker and the growth table. Keep the parts the same in every year, and end with an "everything else" that closes the gap to the total. `also: "schools"` shows a series in a second place.

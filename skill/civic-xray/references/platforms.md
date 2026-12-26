@@ -2,6 +2,8 @@
 
 Contents: recognise the system · per system · when access is refused · scans · budgets · zoning · where things are
 
+Many of these are scripted. Look in `recipes.md` for a step before collecting by hand.
+
 ## Recognise the system
 
 Open the town's "Agendas & Minutes" page and look at where the links go.
@@ -53,7 +55,7 @@ Keep to public pages, one request at a time, with the default delay. Don't work 
 
 ## Scans
 
-`needs-ocr` means the PDF is pictures of pages. If the session can look at images, render pages (`pdftoppm -r 150 -png`) and read them; or use `ocrmypdf` or `tesseract`. Write the text to `text/<source-id>.txt` with `=== page N ===` marks, then mark the source `read`, or `figures` if you took only its tables. Names and numbers in OCR text need a second look.
+Scans are read with `tesseract` when they are downloaded, if it is installed (`X ocr DIR` does the ones that waited). `needs-ocr` means that it is not installed or found no text. If the session can look at images, render pages (`pdftoppm -r 150 -png`) and read them; or use `ocrmypdf` or `tesseract`. Write the text to `text/<source-id>.txt` with `=== page N ===` marks, then mark the source `read`, or `figures` if you took only its tables. Names and numbers in OCR text need a second look.
 
 ## Budgets
 

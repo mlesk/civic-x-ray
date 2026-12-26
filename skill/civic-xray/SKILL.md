@@ -9,7 +9,9 @@ Turn a town's public records into something a resident can explore, and that you
 
 People will use this to decide whether to show up at a hearing or how to vote. A wrong vote attributed to a real person does harm, and a gap that looks like "nothing happened" misleads just as much. That is why every fact carries a source, quotes are matched against the document by a script, and the explorer shows what was *not* read.
 
-`X` below means `python3 <skill folder>/scripts/xray.py`. It needs only Python; `pdftotext` or `pypdf` for PDFs.
+`X` below means `python3 <skill folder>/scripts/xray.py`. It needs only Python; `pdftotext` or `pypdf` for PDFs, `tesseract` for scans.
+
+**Scripts collect, you read.** Finding new documents, state money tables, downloads, scans and checks are the same every time, so a town keeps them as *steps* in `recipe.json` and `X refresh` runs them. Spend your tokens on what needs judgement: what a vote was about, who it affects, what it means. Don't write a throwaway script for something a step does, and when you do write one that would be needed again, save it as a step.
 
 ## 0. Which case is this?
 
@@ -24,6 +26,15 @@ Default scope: the last 24 months of the council, the planning and zoning boards
 ```
 X init DIR --name "Town" --state ST --from YYYY-MM-DD --to YYYY-MM-DD
 ```
+
+Then let the scripts take what they can:
+
+```
+X recipe DIR --site https://www.town.gov [--school "District name"]
+X refresh DIR
+```
+
+`recipe` writes `recipe.json`: ready-made money steps for the state if `references/recipes/` has them, and the minutes if it recognises the town's document system. Correct its list of boards and their ids before the refresh. **Read `references/recipes.md`** for the kinds of step, and what to do when one fails. What no step covers, collect as follows, and turn it into a step if the next edition will need it again.
 
 1. Find the official site, then the list of boards. Decisions are often spread out: council, planning board, zoning board of appeals, finance committee, school board, county, water district. Record which of them has the *final* say; residents often lobby a board that only advises.
 2. Work out which records system the town uses and collect from it. **Read `references/platforms.md`** for how to recognise and reach each one. In short:
@@ -42,6 +53,8 @@ List documents that ought to exist but can't be found, too: `X add` them, then `
 
 Read each document in `text/` and write `records/<source-id>.json`, then `X mark DIR <source-id> read`. If you took in every motion and vote but only skimmed the debate, mark it `motions` instead: the explorer then says so to the reader. Use `figures` for a document read only for its numbers. One record file per document means nothing is lost if the work stops, and reading can be split between helpers if the person wants that. Order: budgets, then council minutes newest first, then planning and zoning, then agendas for upcoming items.
 
+- For minutes, start with `X digest DIR ID ...`. It prints every passage with a motion, vote or decision and its page, at under half the length; on 445 quotes from three towns it left out one. Open the full text in `text/` when a passage needs its context, and for split votes and anything a finding will rest on. Mark a document read this way `motions`, not `read`.
+- `X find DIR REGEX` looks through all documents and prints the passages with their page. Use it to follow one project or to find the page of a quote.
 - Read the document, not just search hits. Votes hide in "motion carried, Smith opposed" at the end of a paragraph.
 - Write `plain` as you would explain it to a neighbor: what changes, where, for whom. Leave out motives and praise.
 - Quote the sentence that proves the outcome, word for word, with its page. The checker looks for it in the text.
@@ -73,6 +86,8 @@ It refuses to build while there are errors. It writes `site/index.html`, the who
 - **GitHub Pages:** keep each town in a repository of its own, apart from this skill, named like `x-ray-ri-barrington`. `X export DIR REPO` puts the page at the top of that folder and the records in `data/`; then, under Settings, Pages, choose the main branch and the root folder. All links inside are relative, so a project address such as `name.github.io/x-ray-ri-barrington/` works. The export leaves out `docs/` and `text/`, since those are full documents with residents' names in them. Don't add them. A Pages site is open to everyone, so creating one is the person's decision.
 - **An artifact**, if you can make them: the same `index.html`. It starts private; leave sharing to the person.
 
+The tabs are Overview, What is planned, Votes, Money, Property, Who decides and Sources. The `gaps` appear on Sources under "Information Qualifications". Each record and section has an address of its own, such as `#plans/p-belton` or `#money:schools`, so you can link to one. The page has a light and a dark setting: look at both when you check a build.
+
 The page doesn't answer free-form questions. Answer those in the chat, from `dataset.json`.
 
 Look at the result once on a narrow and a wide screen. Before it goes to residents, check that it is fit for the public:
@@ -84,16 +99,34 @@ Look at the result once on a narrow and a wide screen. Before it goes to residen
 
 Making the page public is the person's step. Then tell the person, in this order: the most useful finding, anything they can still act on and by when, how much was read out of what was found, and what is missing.
 
+## 5. Review how it was made
+
+Do this at the end of every new town, and of any edition where a step broke. It is part of the job, not an extra: it is what makes the next run cheaper and the next town easier.
+
+```
+X review DIR
+```
+
+It lists what was collected by hand, groups that look like a step, figures no step feeds, and steps that broke. For each line decide, and do it now while you still know how the source works:
+
+- **The same job again next edition:** add a step to `recipe.json`, or write `recipe/<id>.py` for this town. Run `X refresh DIR --only ID --baseline` to confirm that it gives what is already in the records.
+- **Useful to other towns** (a document system, a state table): move it into `scripts/collectors.py` or `references/recipes/<state>.json`, with a test in the skill's repository if you have it.
+- **Needs reading or happens once:** leave it by hand.
+
+Tell the person in two or three sentences what is scripted now, what still needs reading and about how many tokens (`refresh` prints that), and what you left by hand.
+
 ## Editions
 
 For an X-ray that is published regularly:
 
-0. If all you have is the town's repository, work in its `data/` folder: `X fetch data --missing` downloads the documents again so quotes and figures can be checked. Its `.gitignore` keeps them out of the repository. Scans need their text recognized again. When done, `X export data .` from the top of the repository.
-1. `X status DIR` gives the latest document read per board. Keep the `editions/` folder: the build leaves a snapshot there and compares with the last one to make the "New since" list.
-2. Set `asOf` and `period.to` in `town.json`. Collect and read only new documents, and fetch agendas again, since they change until the meeting. Add the new year to each money series, and check whether the source restated earlier years.
-3. Update the status and next step of every open project. Delete upcoming items that have passed and add their result.
+0. If all you have is the town's repository, work in its `data/` folder. `X refresh data` downloads the documents again, so quotes and figures can be checked. Its `.gitignore` keeps them out of the repository. When done, `X export data .` from the top of the repository.
+1. `X refresh DIR`. It sets the dates of the edition, runs every step, adds new years to the money series, reports years the source restated, downloads new documents, reads scans, and looks again at project pages and coming agendas. Then it prints what is left for you: documents to READ, PAGEs that changed and how, items that have PASSED, explanations with figures in them to check.
+2. **If it prints REBUILD, do that first, without asking.** The step already tried again as if it were its first run and the source has really changed. `repair/<id>.md` has what it was for, what it got, and what good output looks like. Find where the information is now, fix `recipe.json` or write `recipe/<id>.py`, and run `X refresh DIR --only <id>` until it passes. The last good data stays in place meanwhile. If the cause would hit other towns too, fix the skill's collector instead of the town's. BLOCKED means that a person has to allow an address: ask for it, and go on with the rest. LATER means that the site did not answer: try once more before you build.
+3. Read the documents listed, and nothing else. Update the status and next step of every open project. Replace items that have passed with their result.
 4. Rewrite `headline`, `findings` and `gaps` for this edition. Old findings read as news if they stay.
-5. Validate, build and check as above. If the page is already public, an update reaches residents at once, so show the person what changed and wait for their go-ahead before you replace it. Keep the same address for every edition.
+5. Validate, build and check as above. Keep the `editions/` folder: the build compares with the last one to make the "New since" list. If the page is already public, an update reaches residents at once, so show the person what changed and wait for their go-ahead before you replace it. Keep the same address for every edition.
+
+An X-ray made before recipes existed has no `recipe.json`: run `X recipe`, add its sources as steps, then `X refresh DIR --baseline`. That learns what is there, changes no record, and says what it would have added.
 
 If a fact in an earlier edition was wrong, correct it and say so in `gaps`.
 

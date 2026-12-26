@@ -1,0 +1,6 @@
+[
+ {"id": "taxes", "use": "ma-taxes"},
+ {"id": "spending", "use": "ma-spending"},
+ {"id": "schools", "use": "ma-schools", "args": {"district": "{school}"}},
+ {"id": "home-sales", "use": "ma-home-sales"}
+]

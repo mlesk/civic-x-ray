@@ -1,0 +1,55 @@
+{
+ "version": 1,
+ "steps": [
+  {
+   "id": "minutes",
+   "use": "civicplus",
+   "args": {
+    "site": "https://www.lexingtonma.gov",
+    "boards": {
+     "Select Board": "select-board",
+     "Planning Board": "planning-board",
+     "Board of Appeals": "zba",
+     "School Committee": "school-committee",
+     "Conservation Commission": "concom",
+     "School Building Committee": "sbc",
+     "School Master Planning Advisory Committee": "smpac",
+     "Appropriation Committee": "appropriation-committee"
+    }
+   }
+  },
+  {
+   "id": "town-meeting-votes",
+   "use": "links",
+   "args": {
+    "pages": [
+     "https://www.lexingtonma.gov/565/Town-Meeting"
+    ],
+    "match": "elec?tronic.?vot",
+    "type": "minutes",
+    "body": "town-meeting",
+    "follow": "/\\d+/[^ ]*(town-meeting-20\\d\\d|20\\d\\d-annual-town-meeting|20\\d\\d-\\d-special-town-meeting)",
+    "depth": 3
+   }
+  },
+  {
+   "id": "taxes",
+   "use": "ma-taxes"
+  },
+  {
+   "id": "spending",
+   "use": "ma-spending"
+  },
+  {
+   "id": "schools",
+   "use": "ma-schools",
+   "args": {
+    "district": "Lexington"
+   }
+  },
+  {
+   "id": "home-sales",
+   "use": "ma-home-sales"
+  }
+ ]
+}

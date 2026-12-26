@@ -1,0 +1,36 @@
+{
+ "date": "2026-12-26",
+ "sources": 139,
+ "bySteps": 64,
+ "byHand": 75,
+ "candidates": [
+  {
+   "host": "www.lexingtonma.gov",
+   "type": "minutes",
+   "count": 68
+  },
+  {
+   "host": "www.lexingtonma.gov",
+   "type": "budget",
+   "count": 3
+  }
+ ],
+ "seriesByHand": [
+  "s-police-budget",
+  "s-school-staff",
+  "s-school-enroll",
+  "s-police-staff",
+  "s-tax-median",
+  "s-lhs-debt"
+ ],
+ "ownSteps": [],
+ "tokens": {
+  "minutes": 303152,
+  "page": 48760,
+  "budget": 210332,
+  "plan": 2732,
+  "agenda": 4959,
+  "statistics": 28174
+ },
+ "trouble": []
+}

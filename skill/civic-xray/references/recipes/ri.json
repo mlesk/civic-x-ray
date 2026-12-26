@@ -1,0 +1,35 @@
+[
+ {"id": "taxes", "use": "table-rows", "args": {"row": "{town}", "sets": [
+  {"id": "tax-rates-{year}", "title": "Rhode Island tax rates, fiscal year {year}", "date": "{prev}-12-31",
+   "index": "https://municipalfinance.ri.gov/financial-tax-data/tax-rates", "link": "FY\\s?(?P<year>20\\d\\d) Tax Rates",
+   "header": "FY ?{year} (Rhode Island )?Tax Rates", "numbers": "\\d[\\d,]*\\.\\d\\d", "columns": {"s-tax-rate": 0},
+   "words": {"s-tax-rate": {"name": "Property tax rate", "topic": "taxes", "unit": "rate", "chart": "line", "plain": "Dollars of tax for each $1,000 of a home's assessed value. When values climb faster than the budget, the rate falls, but the bill still goes up."}}},
+  {"id": "tax-levy-{year}", "title": "Rhode Island tax levy by class of property, fiscal year {year}", "date": "{prev}-12-31",
+   "index": "https://municipalfinance.ri.gov/financial-tax-data/assessed-values-levies", "link": "FY\\s?(?P<year>20\\d\\d) Statewide Tax Lev",
+   "header": "FY ?{year} Statewide Tax Levy", "columns": {"s-levy-total": 4},
+   "words": {"s-levy-total": {"name": "All property tax billed", "topic": "taxes", "unit": "money", "chart": "columns", "plain": "Homes, businesses, equipment and, until 2022, cars."}}}]}},
+ {"id": "schools", "use": "table-rows", "args": {"row": "{school}", "sets": [
+  {"id": "per-pupil-{year}", "title": "Rhode Island Department of Education: spending per pupil, fiscal year {year}", "date": "{year}-06-30",
+   "index": "https://ride.ri.gov/funding-finance/school-district-financial-data/uniform-chart-accounts",
+   "link": "/FY(?P<year>\\d\\d)(?!.*special)[^/]*\\.pdf.*per pupil", "header": "FY ?{year}",
+   "columns": {"s-school-students": 0, "s-school-spend": 1, "s-school-cost": 2, "s-school-cost-state": {"row": "State Totals", "at": 2}},
+   "words": {
+    "s-school-cost": {"name": "{school}", "title": "Cost per student", "topic": "schools", "unit": "money", "chart": "line", "with": "s-school-cost-state", "plain": "What was spent on schools from all sources, state and federal money included, divided by the average number of students. Counted the same way for every town by the state education department."},
+    "s-school-cost-state": {"name": "Rhode Island average", "title": "Cost per student, state average", "topic": "schools", "unit": "money", "chart": "line", "hidden": true, "plain": "The same figure for all public schools in the state."},
+    "s-school-students": {"name": "Students", "topic": "schools", "unit": "count", "chart": "columns", "plain": "Average number of students over the school year, the number the state divides by."},
+    "s-school-spend": {"name": "School spending from all sources", "topic": "schools", "unit": "money", "chart": "columns", "plain": "All school spending the state counts, grants included, so it is higher than the budget line the voters adopt."}}}]}},
+ {"id": "home-sales", "use": "table-rows", "args": {"row": "{town}", "sets": [
+  {"id": "home-sales-{year}", "title": "Rhode Island Association of Realtors: single-family home sales, {year}", "date": "{year}-12-31", "first": 1999,
+   "url": "https://www.rhodeislandliving.com/RealtorResources/SalesStats/Documents/YE{year}Single.pdf", "header": "(?s)Year[- ]End.*{year}",
+   "columns": {"s-home-sales": 0, "s-home-price": 4, "s-home-price-state": {"row": "RHODE ISLAND", "at": 4}},
+   "words": {
+    "s-home-price": {"name": "{town}", "title": "Median sale price of a single-family home", "topic": "homes", "unit": "money", "chart": "line", "with": "s-home-price-state", "plain": "The middle price of single-family homes sold each year. Half sold for more and half for less. It moves with which homes sell, so it is not the change in value of any one home."},
+    "s-home-price-state": {"name": "Rhode Island", "title": "Median sale price, whole state", "topic": "homes", "unit": "money", "chart": "line", "hidden": true, "plain": "The same figure for the whole state."},
+    "s-home-sales": {"name": "Homes sold", "topic": "homes", "unit": "count", "chart": "columns", "plain": "Single-family homes sold each year through the real estate listing service. Private sales and condominiums are not counted."}}},
+  {"id": "home-sales-{year}-q{n}", "title": "Rhode Island Association of Realtors: single-family home sales, Q{n} {year}", "date": "{year}-{month}-{last}",
+   "quarters": ["1st", "2nd", "3rd", "4th"], "url": "https://www.rhodeislandliving.com/RealtorResources/SalesStats/Documents/{q}Q-Single{year}.pdf",
+   "header": "{q} Quarter {year}", "columns": {"s-home-price-quarter": 4, "s-home-sales-quarter": 0},
+   "words": {
+    "s-home-price-quarter": {"name": "Median sale price by quarter", "topic": "homes", "unit": "money", "chart": "columns", "plain": "The latest quarters. With few sales in a quarter, one or two large homes can move it."},
+    "s-home-sales-quarter": {"name": "Homes sold by quarter", "topic": "homes", "unit": "count", "chart": "columns", "plain": "Sales follow the seasons, so compare a quarter with the same quarter a year earlier."}}}]}}
+]

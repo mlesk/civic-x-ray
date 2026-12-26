@@ -6,6 +6,12 @@
   xray.py add DIR --url URL|--file PATH --title T --type minutes [--body B] [--date D]
   xray.py fetch DIR [--limit N]           download pending sources, extract text
   xray.py fetch DIR --missing             download again what a results repository leaves out
+  xray.py ocr DIR                         recognize the text of scans
+  xray.py recipe DIR [--site URL]         write down the steps a script can repeat for this town
+  xray.py refresh DIR                     run those steps, check them, say what is left to read
+  xray.py digest DIR [ID ...]             only the passages with motions, votes and decisions
+  xray.py find DIR REGEX [--source ID]    search the text of all documents
+  xray.py review DIR                      after a run: what was done by hand and could be scripted
   xray.py legistar DIR CLIENT [--token T] pull meetings, members and roll calls
   xray.py mark DIR SOURCE_ID STATUS [--note N]
   xray.py status DIR                      what has been read, what has not
@@ -204,13 +210,15 @@ def cmd_add(a):
             shutil.copyfile(src, dest)
         s["file"] = f"docs/{dest.name}"
         extract(root, s)
+        if s["status"] == "needs-ocr":
+            recognise(root, s)
     save(root / "sources.json", items)
     print(s["id"], s["status"])
 
 
 def extract(root, s):
     """Turn a downloaded file into text with page marks; flags scans."""
-    f, out = root / s["file"], root / "text" / (s["id"] + ".txt")
+    f = root / s["file"]
     pages = None
     if f.suffix == ".pdf":
         if shutil.which("pdftotext"):
@@ -241,13 +249,53 @@ def extract(root, s):
     if chars < 60 * s["pages"]:
         s.update(status="needs-ocr", note="scanned images, little or no text layer")
         return
-    out.parent.mkdir(exist_ok=True)
-    out.write_text("".join(f"=== page {i} ===\n{p}\n" for i, p in enumerate(pages, 1)), encoding="utf-8")
+    write_text(root, s["id"], pages)
     s["status"] = "fetched"
     s.pop("note", None)
 
 
 EXT = {"application/pdf": ".pdf", "text/html": ".html", "text/plain": ".txt", "text/csv": ".csv", "application/json": ".json"}
+
+
+def download(root, s):
+    """Fetch one source and get its text. A scan goes through text recognition when that is installed."""
+    for d in ("docs", "text"):
+        (root / d).mkdir(exist_ok=True)
+    try:
+        raw, ctype, _ = request(s["url"])
+        ext = ".pdf" if raw[:5] == b"%PDF-" else EXT.get(ctype) or Path(urllib.parse.urlparse(s["url"]).path).suffix.lower()
+        s["file"] = f"docs/{s['id']}{ext}"
+        (root / s["file"]).write_bytes(raw)
+        extract(root, s)
+        if s["status"] == "needs-ocr":
+            recognise(root, s)
+    except Exception as e:
+        s.update(status="failed", note=str(e)[:160])
+
+
+def recognise(root, s):
+    import reading
+    pages = reading.recognise(root / s["file"])
+    if pages and sum(len(p.strip()) for p in pages) >= 60 * len(pages):
+        write_text(root, s["id"], pages)
+        s.update(status="fetched", scan=True, pages=len(pages))
+        s.pop("note", None)
+
+
+def write_text(root, sid, pages):
+    (root / "text").mkdir(exist_ok=True)
+    (root / "text" / f"{sid}.txt").write_text("".join(f"=== page {i} ===\n{p}\n" for i, p in enumerate(pages, 1)), encoding="utf-8")
+
+
+def cmd_ocr(a):
+    root, items = Path(a.dir), sources(Path(a.dir))
+    todo = [s for s in items if s["status"] == "needs-ocr" and s.get("file") and (root / s["file"]).exists()]
+    for s in todo:
+        recognise(root, s)
+        print(s["id"], s["status"])
+    save(root / "sources.json", items)
+    if any(s["status"] == "needs-ocr" for s in todo):
+        print("Still without text. This needs tesseract and pdftoppm (packages tesseract-ocr and poppler-utils).")
 
 
 def cmd_fetch(a):
@@ -256,19 +304,10 @@ def cmd_fetch(a):
         todo = [s for s in items if s["status"] in READ and s.get("url") and not (root / "text" / f"{s['id']}.txt").exists()]
     else:
         todo = [s for s in items if s["status"] == "found" and s.get("url")]
-    for d in ("docs", "text"):
-        (root / d).mkdir(exist_ok=True)
     done = collections.Counter()
     for s in todo[:a.limit]:
         was = {k: s[k] for k in ("status", "note") if k in s}
-        try:
-            raw, ctype, _ = request(s["url"])
-            ext = ".pdf" if raw[:5] == b"%PDF-" else EXT.get(ctype) or Path(urllib.parse.urlparse(s["url"]).path).suffix.lower()
-            s["file"] = f"docs/{s['id']}{ext}"
-            (root / s["file"]).write_bytes(raw)
-            extract(root, s)
-        except Exception as e:
-            s.update(status="failed", note=str(e)[:160])
+        download(root, s)
         done[s["status"]] += 1
         if a.missing:  # it was read before; validate says so if the text is still not there
             s.pop("note", None)
@@ -802,17 +841,23 @@ def cmd_export(a):
     inside = data.resolve() == root.resolve()  # working in the repository itself
     for f in () if inside else ("town.json", "sources.json"):
         shutil.copy(root / f, data / f)
-    for d in () if inside else ("records", "editions"):
+    for f in () if inside else ("recipe.json", "recipe-state.json"):
+        if (root / f).exists():
+            shutil.copy(root / f, data / f)
+    for d, kind in () if inside else (("records", "*.json"), ("editions", "*.json"), ("runs", "*.json"), ("recipe", "*.py")):
+        if not (root / d).is_dir():
+            continue
         (data / d).mkdir(exist_ok=True)
-        keep = {f.name for f in (root / d).glob("*.json")}
-        for f in (data / d).glob("*.json"):
+        keep = {f.name for f in (root / d).glob(kind)}
+        for f in (data / d).glob(kind):
             if f.name not in keep:
                 f.unlink()
         for f in keep:
             shutil.copy(root / d / f, data / d / f)
     ignore = repo / ".gitignore"
-    if not ignore.exists():
-        ignore.write_text("data/docs/\ndata/text/\ndata/site/\ndata/dataset.json\n")
+    lines = ignore.read_text().splitlines() if ignore.exists() else []
+    lines += [x for x in ("data/docs/", "data/text/", "data/site/", "data/dataset.json", "data/repair/", "__pycache__/") if x not in lines]
+    ignore.write_text("\n".join(lines) + "\n")
     print(f"{repo}: index.html for GitHub Pages, data/ with {len(list((data / 'records').glob('*.json')))} record files")
 
 
@@ -839,6 +884,14 @@ def main():
     cmd("fetch", cmd_fetch, o("--limit", type=int, default=200), o("--missing", action="store_true"), delay)
     cmd("legistar", cmd_legistar, o("client"), o("--token"), o("--refresh", action="store_true"),
         o("--delay", type=float, default=0.1))
+    import reading, refresh
+    cmd("ocr", cmd_ocr)
+    cmd("recipe", refresh.cmd_recipe, o("--site", help="the town's official website"), o("--school", help="school district, if named differently"))
+    cmd("refresh", refresh.cmd_refresh, o("--only", action="append", help="run just this step"), o("--dry", action="store_true", help="change nothing"),
+        o("--baseline", action="store_true", help="for a town made by hand: learn what is there, add nothing"))
+    cmd("review", refresh.cmd_review)
+    cmd("digest", reading.cmd_digest, o("ids", nargs="*"))
+    cmd("find", reading.cmd_find, o("pattern"), o("--source"), o("--around", type=int, default=120), o("--max", type=int, default=40))
     cmd("mark", cmd_mark, o("source"), o("status"), o("--note"))
     for n, f in (("status", cmd_status), ("merge", cmd_merge), ("validate", cmd_validate), ("build", cmd_build)):
         cmd(n, f)
