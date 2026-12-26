@@ -1,0 +1,18 @@
+[
+ {"id": "tax-bill", "name": "Average tax bill on a single-family home", "short": "Tax bill", "unit": "money", "topic": "taxes", "series": ["s-tax-bill"],
+  "plain": "Yearly property tax on a home of average value. Not adjusted for inflation."},
+ {"id": "tax-rate", "name": "Property tax rate on homes", "short": "Tax rate", "unit": "rate", "topic": "taxes", "series": ["s-tax-rate"],
+  "plain": "Dollars of tax for each $1,000 of assessed value. A low rate does not mean a low bill: where homes are worth more, a lower rate raises the same money."},
+ {"id": "home-price", "name": "Middle price of a house sold", "short": "House price", "unit": "money", "topic": "homes", "series": ["s-home-price"],
+  "plain": "Half of the single-family homes sold that year cost more and half cost less."},
+ {"id": "homes-sold", "name": "Houses sold for every 1,000 residents", "short": "Houses sold per 1,000", "unit": "count", "topic": "homes", "series": ["s-home-sales"], "per": 1000,
+  "plain": "Single-family homes sold through the real estate listing service in the year, set against the size of the town."},
+ {"id": "school-cost", "name": "School spending per student", "short": "Per student", "unit": "money", "topic": "schools", "series": ["s-school-cost"],
+  "plain": "Spending on public school students from all sources, divided by the number of students."},
+ {"id": "spending", "name": "Town spending per resident", "short": "Spending per resident", "unit": "money", "topic": "budget", "series": ["s-budget-total"], "per": 1,
+  "plain": "The whole town budget, schools included, divided by the number of residents."},
+ {"id": "debt", "name": "Debt payments per resident", "short": "Debt per resident", "unit": "money", "topic": "budget", "series": ["s-budget-debt"], "per": 1,
+  "plain": "What the town pays back in the year on money it borrowed, with interest, divided by the number of residents."},
+ {"id": "police", "name": "Police budget per resident", "short": "Police per resident", "unit": "money", "topic": "police", "series": ["s-police-budget", "s-budget-police"], "per": 1,
+  "plain": "The yearly police budget divided by the number of residents. Pensions and health insurance are usually not in it."}
+]

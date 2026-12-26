@@ -19,6 +19,14 @@
   xray.py validate DIR                    check facts against sources
   xray.py build DIR                       site/index.html, the whole explorer in one file
   xray.py export DIR REPO                 page and records into a folder to put on GitHub
+
+A whole state, or a few chosen towns (references/states.md):
+  xray.py state-init DIR --state ST       list every city and town, with residents and ZIP codes
+  xray.py state-run DIR [--limit N]       the scripted steps for each town, one after another
+  xray.py state-add DIR TOWN FOLDER       use a town X-ray that was made before
+  xray.py state-status DIR                how far each town is
+  xray.py state-build DIR                 averages, the state page, and comparisons on every town page
+  xray.py state-export DIR REPO           all of it into a folder to put on GitHub
 """
 import argparse, base64, collections, datetime as dt, html, json, math, os, re, shutil
 import subprocess, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
@@ -825,6 +833,22 @@ def compare(root, d):
     return {"since": old["asOf"], "items": items}
 
 
+def fill_in(template, words, data):
+    fill = {**words, **{f"__FONT:{f.name}__": base64.b64encode(f.read_bytes()).decode() for f in (HERE.parent / "assets").glob("*.woff2")},
+            "__DATA__": json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")}
+    # one pass, so that nothing in the records is mistaken for a placeholder
+    return re.sub("|".join(fill), lambda m: fill[m[0]], template)
+
+
+def render(d):
+    """The town page for data that has passed the checks."""
+    town = d["town"]
+    place = town["name"] + (f", {town['state']}" if town.get("state") else "")
+    return fill_in((HERE.parent / "assets" / "explorer.html").read_text(encoding="utf-8"), {
+        "__TITLE__": html.escape(f"{town['name']} X-ray"),
+        "__ABOUT__": html.escape(f"What is planned in {place}, who decides, how they vote and where the money goes, from the public record.")}, d)
+
+
 def cmd_build(a):
     root = Path(a.dir)
     d, err, warn, *_ = validate(root)
@@ -838,26 +862,40 @@ def cmd_build(a):
     changes = compare(root, d)
     if changes:
         d["changes"] = changes
+    beside = load(root / "compare.json")  # written by state-build when the town is part of a state
+    if beside:
+        d["compare"] = beside
     for s in d["sources"]:
         s.pop("figs", None)
     for x in d["obituaries"]:
         x.pop("residence", None)
         x.pop("checked", None)
-    assets, town = HERE.parent / "assets", d["town"]
-    place = town["name"] + (f", {town['state']}" if town.get("state") else "")
-    fill = {
-        "__TITLE__": html.escape(f"{town['name']} X-ray"),
-        "__ABOUT__": html.escape(f"What is planned in {place}, who decides, how they vote and where the money goes, from the public record."),
-        **{f"__FONT:{f.name}__": base64.b64encode(f.read_bytes()).decode() for f in assets.glob("*.woff2")},
-        "__DATA__": json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"),
-    }
-    # one pass, so that nothing in the records is mistaken for a placeholder
-    page = re.sub("|".join(fill), lambda m: fill[m[0]], (assets / "explorer.html").read_text(encoding="utf-8"))
+    page = render(d)
     site = root / "site"
     site.mkdir(exist_ok=True)
     (site / "index.html").write_text(page, encoding="utf-8")
     (site / ".nojekyll").write_text("")  # tells GitHub Pages to serve the file as it is
     print(f"{site}/index.html is the whole site: one file, {len(page.encode()) // 1024} KB, {len(warn)} warnings")
+
+
+def copy_records(root, data):
+    """All that may be published of a town's folder: the records, not the documents."""
+    inside = data.resolve() == root.resolve()  # working in the repository itself
+    for f in () if inside else ("town.json", "sources.json"):
+        shutil.copy(root / f, data / f)
+    for f in () if inside else ("recipe.json", "recipe-state.json", "compare.json"):
+        if (root / f).exists():
+            shutil.copy(root / f, data / f)
+    for d, kind in () if inside else (("records", "*.json"), ("editions", "*.json"), ("runs", "*.json"), ("recipe", "*.py")):
+        if not (root / d).is_dir():
+            continue
+        (data / d).mkdir(exist_ok=True)
+        keep = {f.name for f in (root / d).glob(kind)}
+        for f in (data / d).glob(kind):
+            if f.name not in keep:
+                f.unlink()
+        for f in keep:
+            shutil.copy(root / d / f, data / d / f)
 
 
 def cmd_export(a):
@@ -871,22 +909,7 @@ def cmd_export(a):
     data.mkdir(parents=True, exist_ok=True)
     for f in ("index.html", ".nojekyll"):
         shutil.copy(root / "site" / f, repo / f)
-    inside = data.resolve() == root.resolve()  # working in the repository itself
-    for f in () if inside else ("town.json", "sources.json"):
-        shutil.copy(root / f, data / f)
-    for f in () if inside else ("recipe.json", "recipe-state.json"):
-        if (root / f).exists():
-            shutil.copy(root / f, data / f)
-    for d, kind in () if inside else (("records", "*.json"), ("editions", "*.json"), ("runs", "*.json"), ("recipe", "*.py")):
-        if not (root / d).is_dir():
-            continue
-        (data / d).mkdir(exist_ok=True)
-        keep = {f.name for f in (root / d).glob(kind)}
-        for f in (data / d).glob(kind):
-            if f.name not in keep:
-                f.unlink()
-        for f in keep:
-            shutil.copy(root / d / f, data / d / f)
+    copy_records(root, data)
     ignore = repo / ".gitignore"
     lines = ignore.read_text().splitlines() if ignore.exists() else []
     lines += [x for x in ("data/docs/", "data/text/", "data/site/", "data/dataset.json", "data/repair/", "__pycache__/") if x not in lines]
@@ -929,6 +952,15 @@ def main():
     for n, f in (("status", cmd_status), ("merge", cmd_merge), ("validate", cmd_validate), ("build", cmd_build)):
         cmd(n, f)
     cmd("export", cmd_export, o("repo"))
+    import state
+    cmd("state-init", state.cmd_init, o("--state", help="two letters: list every city and town"), o("--towns", help='only these: "Name, ST; Name, ST"'),
+        o("--name"), o("--sample", help="one sentence that says why this is not a real state"), o("--kinds", help="keep only these, such as city,town"))
+    only = o("--only", action="append", help="this town's id; repeat for more")
+    cmd("state-run", state.cmd_run, only, o("--limit", type=int, help="stop after this many towns"), o("--again", action="store_true", help="also towns already run for this edition"))
+    cmd("state-add", state.cmd_add, o("town"), o("folder"), o("--url", help="where that town's page is published"))
+    cmd("state-status", state.cmd_status)
+    cmd("state-build", state.cmd_build, o("--local", action="store_true", help="link to the pages built here, also for towns published elsewhere"))
+    cmd("state-export", state.cmd_export, o("repo"))
     a = p.parse_args()
     a.fn(a)
 

@@ -12,6 +12,7 @@ It finds the minutes, agendas, budgets and zoning cases, records each fact with 
 | `tests/` | What must happen when a source changes under a script. `python3 -m unittest discover tests` |
 | `sample-town/` | A finished run for Alder Falls, a made-up town. Open `sample-town/site/index.html` to see the result |
 | `samples/lexington-ma/` | A finished run for a real town, Lexington, Massachusetts: [see the page](https://mlesk.github.io/civic-x-ray/samples/lexington-ma/) |
+| `samples/three-towns/` | Lexington, Boxborough and Barrington treated as one made-up state, to show how a state page and the comparisons work: [see the page](https://mlesk.github.io/civic-x-ray/samples/three-towns/) |
 
 Apart from the Lexington sample, results for real towns live in repositories of their own, such as `x-ray-ri-barrington`. The sample is a snapshot from December 2026 and is not kept up to date.
 
@@ -34,6 +35,18 @@ python3 skill/civic-xray/scripts/xray.py export WORK_FOLDER ../x-ray-oh-milltown
 ```
 
 The export holds the page and the structured records. It leaves out the downloaded documents, because minutes contain the names and addresses of residents who only spoke at a meeting.
+
+## Do a whole state
+
+Ask Claude: "Run the Civic X-ray for every town in Massachusetts." The skill lists all cities and towns, runs the collection for each, and builds a state page where residents find their town by name or ZIP code. Every town page then shows how the town compares with the state average.
+
+```
+python3 skill/civic-xray/scripts/xray.py state-init STATE_FOLDER --state MA
+python3 skill/civic-xray/scripts/xray.py state-run STATE_FOLDER --limit 5
+python3 skill/civic-xray/scripts/xray.py state-build STATE_FOLDER
+```
+
+The scripts bring in the figures for each town. Reading every town's minutes takes Claude far longer, so try a few towns first. `skill/civic-xray/references/states.md` has the details.
 
 ## Make the next edition
 

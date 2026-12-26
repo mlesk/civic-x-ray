@@ -1,0 +1,7 @@
+data/site/
+towns/*/data/docs/
+towns/*/data/text/
+towns/*/data/site/
+towns/*/data/repair/
+towns/*/data/dataset.json
+towns/*/data/run.log

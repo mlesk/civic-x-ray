@@ -1,0 +1,111 @@
+{
+ "name": "Three-Town Sample State",
+ "asOf": "2026-12-26",
+ "sample": "Barrington (Rhode Island), Boxborough and Lexington (both Massachusetts) are treated here as one made-up state, to try out comparisons between towns. The averages are not those of any real state.",
+ "headline": "The average tax bill on a single-family home this year is $21,776 in Lexington, $14,989 in Boxborough and about $11,905 in Barrington.",
+ "findings": [
+  {
+   "text": "The highest tax rate goes with the lowest bill. Barrington charges $16.31 for each $1,000 of value and Lexington $12.66, but homes in Lexington are worth so much more that their average bill is far larger."
+  },
+  {
+   "text": "Lexington spends $29,643 per student, 20% above the average of the three. Boxborough's district and Barrington are both below it."
+  },
+  {
+   "text": "Lexington paid $635 per resident on its debt in fiscal 2026, against $164 in Boxborough. That was before the first payments on its new high school."
+  },
+  {
+   "text": "The smallest town has the highest police budget per resident: $342 in Boxborough, with 5,508 residents, against $280 in Lexington and $226 in Barrington."
+  }
+ ],
+ "gaps": [
+  "With only three towns, each one makes up a third of every average. One unusual town moves it a lot.",
+  "The towns are in two states that count some things differently. The notes on each figure say where that matters."
+ ],
+ "notes": {
+  "tax-bill": "Barrington's figure is our estimate: all tax billed on homes divided by all properties billed. Massachusetts publishes the figure for the other two.",
+  "tax-rate": "Barrington resets property values every third year, Massachusetts towns every year, so the rates are not measured on equally fresh values.",
+  "school-cost": "Each state counts this in its own way, so read small differences with care. Boxborough's figure is for the Acton-Boxborough district.",
+  "spending": "Barrington's figure is the budget voters adopted. The other two are what the towns reported they spent.",
+  "debt": "Barrington's figure is the budget voters adopted. The other two are what the towns reported they spent.",
+  "police": "Dispatch is included in Barrington and Lexington but not in Boxborough, where it is a separate $84,569, or about $15 per resident. Lexington's figure also covers traffic and animal control."
+ },
+ "populationSource": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025.csv",
+ "towns": [
+  {
+   "name": "Boxborough",
+   "kind": "town",
+   "population": {
+    "2020": 5491,
+    "2021": 5440,
+    "2022": 5468,
+    "2023": 5499,
+    "2024": 5524,
+    "2025": 5508
+   },
+   "code": "2501707350",
+   "state": "MA",
+   "id": "boxborough",
+   "site": "https://boxborough-ma.gov",
+   "zips": [
+    "01719"
+   ],
+   "folder": "../../../../x-ray-ma-boxborough",
+   "url": "https://mlesk.github.io/x-ray-ma-boxborough/"
+  },
+  {
+   "name": "Lexington",
+   "kind": "town",
+   "population": {
+    "2020": 34367,
+    "2021": 33976,
+    "2022": 34063,
+    "2023": 34252,
+    "2024": 34602,
+    "2025": 34648
+   },
+   "code": "2501735215",
+   "state": "MA",
+   "id": "lexington",
+   "site": "https://lexingtonma.gov",
+   "zips": [
+    "02421",
+    "02420",
+    "01731"
+   ],
+   "folder": "../../lexington-ma",
+   "url": "https://mlesk.github.io/civic-x-ray/samples/lexington-ma/"
+  },
+  {
+   "name": "Barrington",
+   "kind": "town",
+   "population": {
+    "2020": 17151,
+    "2021": 17220,
+    "2022": 17113,
+    "2023": 17091,
+    "2024": 17019,
+    "2025": 16961
+   },
+   "code": "4400105140",
+   "state": "RI",
+   "id": "barrington",
+   "zips": [
+    "02806"
+   ],
+   "folder": "../../../../x-ray-ri-barrington",
+   "url": "https://mlesk.github.io/x-ray-ri-barrington/"
+  }
+ ],
+ "url": "https://mlesk.github.io/civic-x-ray/samples/three-towns/",
+ "madeWith": {
+  "name": "Civic X-ray",
+  "url": "https://github.com/mlesk/civic-x-ray",
+  "does": "an open skill that does this for any town"
+ },
+ "leaveOut": {
+  "school-share": "School budgets are not compared, because Barrington's includes health insurance and pensions for staff and the other two do not.",
+  "tax-share": "The tax bill as a share of income is not compared: it is set against family income in Barrington and against income per resident in the other two.",
+  "police-counts": "Arrests and calls are not compared. The towns count different things over different years.",
+  "fire": "Fire budgets are not compared, because the Massachusetts reports put fire, police and building inspection together."
+ }
+}
