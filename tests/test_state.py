@@ -123,6 +123,22 @@ class Pages(unittest.TestCase):
         quiet(S.cmd_export, dir=str(repo / "data"), repo=str(repo))
         self.assertEqual(S.read_page(repo / "index.html"), st)
 
+    def test_a_town_builds_with_and_without_a_state(self):
+        home = self.root / "towns" / "a"
+        xray.save(home / "town.json", {**json.loads((home / "town.json").read_text()), "headline": "x"})
+        home.joinpath("text").mkdir()
+        (home / "text" / "bills.txt").write_text("Bill 100 and 101. Sold 10")
+        xray.save(home / "sources.json", [{"id": "bills", "title": "Bills", "type": "statistics", "status": "figures", "url": "https://example.gov"}])
+        figures = json.loads((home / "records" / "figures.json").read_text())
+        for x in figures["series"]:
+            x["sources"] = [{"id": "bills"}]
+        xray.save(home / "records" / "figures.json", figures)
+        quiet(xray.cmd_build, dir=str(home))
+        self.assertNotIn("compare", S.read_page(home / "site" / "index.html"))
+        quiet(S.cmd_build, dir=str(self.root), local=False)
+        quiet(xray.cmd_build, dir=str(home))
+        self.assertEqual(S.read_page(home / "site" / "index.html")["compare"]["towns"], 3)
+
     def test_run_goes_on_after_a_town_fails(self):
         import refresh
         def fake(a):

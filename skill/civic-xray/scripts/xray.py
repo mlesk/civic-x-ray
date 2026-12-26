@@ -862,7 +862,7 @@ def cmd_build(a):
     changes = compare(root, d)
     if changes:
         d["changes"] = changes
-    beside = load(root / "compare.json")  # written by state-build when the town is part of a state
+    beside = load(root / "compare.json", {})  # written by state-build when the town is part of a state
     if beside:
         d["compare"] = beside
     for s in d["sources"]:
