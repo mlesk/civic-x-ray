@@ -26,9 +26,12 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 UA = "civic-xray/1.0 (public records research)"
-COLLECTIONS = ["bodies", "people", "meetings", "decisions", "projects", "budget", "series", "breakdowns", "pathways"]
+COLLECTIONS = ["bodies", "people", "meetings", "decisions", "projects", "budget", "series", "breakdowns", "pathways",
+               "activity", "obituaries"]
+ACTIVITY = {"police-activity", "fire-activity"}
 TOPICS_MONEY = {"budget", "schools", "police", "taxes", "homes", "other"}
 ENUMS = {
+    ("activity", "topic"): ACTIVITY,
     ("bodies", "power"): {"final", "advisory", "administrative"},
     ("bodies", "kind"): {"elected", "appointed", "staff", "regional", "state"},
     ("meetings", "status"): {"held", "upcoming", "cancelled"},
@@ -41,7 +44,7 @@ ENUMS = {
                              "complete", "denied", "withdrawn"},
     ("budget", "stage"): {"proposed", "adopted", "amended", "actual"},
     ("budget", "flow"): {"spending", "revenue"},
-    ("series", "topic"): TOPICS_MONEY,
+    ("series", "topic"): TOPICS_MONEY | ACTIVITY | {"deaths"},
     ("series", "unit"): {"money", "rate", "count", "percent"},
     ("series", "chart"): {"line", "columns"},
     ("breakdowns", "topic"): TOPICS_MONEY,
@@ -567,6 +570,22 @@ def figures(d, src, texts, text, err, warn):
             if last and not (q.get("note") or q.get("mark")) and x["unit"] != "percent" and not 0.6 < v / last < 1.67:
                 warn.append(f"{i} {q['year']}: jumps from {last:,} to {v:,}; check it, then explain it in a note")
             last = v or None
+    for x in d["activity"]:
+        i, sids, years = x["id"], [s["id"] for s in x.get("sources", []) if s["id"] in src], x.get("years") or []
+        if not x.get("name") or not x.get("topic") or not years or not x.get("rows"):
+            err.append(f"{i}: counts need a name, a topic, years and rows")
+        if x.get("derived") and not x.get("note"):
+            err.append(f"{i}: counts we made ourselves need a note that says how")
+        for q in x.get("rows", []):
+            if len(q.get("values", [])) != len(years):
+                err.append(f"{i}: {q.get('label')!r} has {len(q.get('values', []))} values for {len(years)} years")
+            for v in q.get("values", []):
+                if v is None:
+                    continue
+                if not is_num(v):
+                    err.append(f"{i}: {q.get('label')!r}: {v!r} must be a plain number, or null when not given")
+                elif not x.get("derived"):
+                    found(i, q["label"], v, sids)
     for x in d["breakdowns"]:
         i, sids, parts = x["id"], [s["id"] for s in x.get("sources", [])], x.get("parts", [])
         if not x.get("name") or not x.get("topic") or not is_num(x.get("total")):
@@ -623,8 +642,8 @@ def validate(root):
             for (cc, k), allowed in ENUMS.items():
                 if cc == c and x.get(k) is not None and x[k] not in allowed:
                     err.append(f"{i}: {k} {x[k]!r} is not one of {sorted(allowed)}")
-            if c not in ("people",) and not x.get("sources"):
-                (err if c in ("decisions", "projects", "budget", "series", "breakdowns") else warn).append(f"{i}: no source")
+            if c not in ("people", "obituaries") and not x.get("sources"):
+                (err if c in ("decisions", "projects", "budget", "series", "breakdowns", "activity") else warn).append(f"{i}: no source")
             for s in x.get("sources", []):
                 ref(i, "source", s.get("id"), "sources")
                 if c != "meetings" and s.get("id") in src and src[s["id"]]["status"] not in READ:
@@ -712,6 +731,17 @@ def validate(root):
         elif s and abs(s - t) > max(1, abs(t) * 0.001):
             err.append(f"budget {name}: lines add to {s:,.0f}, the document says {t:,.0f}")
     figures(d, src, texts, text, err, warn)
+    for x in d["obituaries"]:  # a wrong entry here says that a living person has died
+        i = x["id"]
+        for k in ("name", "date", "url", "publisher", "residence", "checked"):
+            if not x.get(k):
+                err.append(f"{i}: no {k}" + ("; open the notice itself before listing anyone" if k in ("residence", "checked") else ""))
+        if x.get("url") and not str(x["url"]).startswith("https://"):
+            err.append(f"{i}: url must be the published notice, https")
+        if set(x) - {"id", "name", "date", "url", "publisher", "residence", "checked"}:
+            err.append(f"{i}: list only the name, date, publisher and link, nothing else from the notice")
+        if is_date(x.get("date")) and x["date"] > d["town"]["asOf"]:
+            err.append(f"{i}: died after the edition's date")
     for x in d["pathways"]:
         for st in x.get("steps", []):
             ref(x["id"], "step body", st.get("body"), "bodies")
@@ -810,6 +840,9 @@ def cmd_build(a):
         d["changes"] = changes
     for s in d["sources"]:
         s.pop("figs", None)
+    for x in d["obituaries"]:
+        x.pop("residence", None)
+        x.pop("checked", None)
     assets, town = HERE.parent / "assets", d["town"]
     place = town["name"] + (f", {town['state']}" if town.get("state") else "")
     fill = {

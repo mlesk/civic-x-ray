@@ -120,7 +120,7 @@ details.part{border-top:1px solid var(--line)}details.part>summary,.partrow{disp
 details.part>summary{cursor:pointer}details.part>summary::-webkit-details-marker{display:none}details.part>summary::before{content:"+";font-size:20px;color:var(--act);text-align:center}details.part[open]>summary::before{content:"\2212"}
 .partrow{border-top:1px solid var(--line)}.partrow::before{content:""}.partrow i,details.part>summary i{display:block;height:14px;background:var(--go);border-radius:0 4px 4px 0;min-width:2px}.partrow .v,details.part .v{text-align:right;font-variant-numeric:tabular-nums}
 .partrow .c,details.part .c{font-size:13px;color:var(--soft);text-align:right}.sub{margin:0 0 14px 30px;font-size:15px}.sub td{padding:3px 18px 3px 0}.r{text-align:right!important;font-variant-numeric:tabular-nums}
-.facts th,.facts td{padding:9px 18px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}.facts{border-spacing:0}.grow td:first-child{min-width:140px}.grow .r{white-space:nowrap}
+.facts th,.facts td{padding:9px 18px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}.facts{border-spacing:0}.counts tbody th{color:var(--ink);line-height:1.4}.counts .r{padding-left:14px}.grow td:first-child{min-width:140px}.grow .r{white-space:nowrap}
 
 /* the reader: one record beside the page, not on top of it */
 #side{position:fixed;z-index:8;inset:0 0 0 auto;width:var(--side);background:var(--ground);border-left:1px solid var(--rule);display:flex;flex-direction:column;container-type:inline-size}
@@ -167,7 +167,7 @@ details.part>summary,.partrow{grid-template-columns:20px minmax(0,1fr) max-conte
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const safeUrl = u => /^https?:\/\//.test(u || '') ? esc(u) : '';
-const VIEWS = [['home', 'Overview'], ['plans', 'What is planned'], ['votes', 'Votes'], ['money', 'Money'], ['property', 'Property'], ['who', 'Who decides'], ['sources', 'Sources']];
+const VIEWS = [['home', 'Overview'], ['plans', 'What is planned'], ['votes', 'Votes'], ['money', 'Money'], ['property', 'Property'], ['safety', 'Safety'], ['who', 'Who decides'], ['obituaries', 'Obituaries'], ['sources', 'Sources']];
 const GROUP = {proposed: 'open', 'under review': 'open', approved: 'go', 'under construction': 'go', complete: 'done', denied: 'done', withdrawn: 'done'};
 const POWER = {final: 'Has the final say', advisory: 'Advises only', administrative: 'Carries out decisions'};
 const OLD = {homes: 'property', records: 'sources'}; // tab addresses used before December 2026
@@ -249,6 +249,7 @@ const about = topic => D.series.filter(x => (x.topic === topic || x.also === top
 const span = x => { const a = x.points[0], z = x.points.at(-1), n = +z.year - +a.year; return {a, z, growth: change(z.value, a.value), yearly: n > 0 && a.value > 0 ? ((z.value / a.value) ** (1 / n) - 1) * 100 : null}; };
 const lead = (v, u) => u === 'money' && Math.abs(v) < 1e7 ? full(v, u) : bare(v, u);
 function nowLine(x) {
+  if (x.topic === 'deaths') { const z = x.points.at(-1); return `<span class="mid">${lead(z.value, x.unit)}</span>in ${esc(z.year)}`; } // no percentages about deaths
   const {a, z} = span(x), prev = x.points.at(-2), pt = x.unit === 'percent', by = (n, o) => pt ? `${Math.abs(n - o).toFixed(1)} points ${n >= o ? 'up' : 'down'}` : n === o ? 'the same as' : `${change(n, o).slice(1)} ${n >= o ? 'up' : 'down'}`;
   // A quarter is only fair to compare with the same quarter a year before
   if (/Q/.test(z.year)) { const [y, q] = z.year.split(' '), was = x.points.find(k => k.year === `${y - 1} ${q}`); return `<span class="mid">${lead(z.value, x.unit)}</span>${esc(z.year)}${was ? `, ${by(z.value, was.value)} from ${esc(was.year)}` : ''}`; }
@@ -310,6 +311,10 @@ function billFor() {
   const r = D.series.find(x => x.topic === 'taxes' && x.unit === 'rate'), v = +String(pick.home).replace(/[^\d.]/g, ''), out = $('#homeout'); if (!r || !out) return; const z = r.points.at(-1), p = r.points.at(-2);
   out.innerHTML = v > 0 ? `<span class="large">${full(v * z.value / 1000, 'money')}</span>a year at the ${esc(z.year)} rate of $${z.value.toFixed(2)}${z.mark ? '' : `, ${full(v * (z.value - p.value) / 1000, 'money').replace('−', '')} ${z.value >= p.value ? 'more' : 'less'} than in ${esc(p.year)}`}. Exemptions are not included.` : '';
 }
+
+// Counts of what a department handled: a row per type, a column per year (or per part of a year)
+const counts = x => `<h3>${esc(x.name)}</h3><p class="small">${esc(x.plain || '')}</p><div class="scroll"><table class="facts counts"><thead><tr><th></th>${x.years.map(y => `<th scope="col" class="r">${esc(y)}</th>`).join('')}</tr></thead><tbody>${x.rows.map(q => `<tr><th scope="row">${esc(q.label)}${q.note ? `<div class="small soft">${esc(q.note)}</div>` : ''}</th>${q.values.map(v => `<td class="r">${v == null ? '<span class="soft">not given</span>' : v.toLocaleString('en-US')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${x.note ? `<p class="small soft">${esc(x.note)}</p>` : ''}${srcs(x)}`;
+const service = (topic, short, head, about2) => { const l = about(topic), c = D.activity.filter(x => x.topic === topic); return l.length + c.length ? sec(topic, short, head, about2, c.map(counts).join('') + (l.length ? `<div ${c.length ? 'style="margin-top:44px"' : ''}>${figs(l).replace('data-seq="figures"', seq(topic, l.map(x => x.id)))}</div>` : '')) : ''; };
 
 /* ---------- map ---------- */
 function drawMap(el) {
@@ -411,6 +416,15 @@ const R = {
     return (rate ? sec('bill', 'Work out a bill', 'What a home pays', 'Type an assessed value to see the yearly tax.', `<div class="row"><label>Assessed value of a home<input id="f-home" inputmode="numeric" autocomplete="off" value="${esc(pick.home)}" placeholder="750,000"></label></div><p id="homeout" aria-live="polite"></p>`) : '')
       + (t.length ? sec('taxes', 'Property taxes', 'Property taxes', '', figs(t)) : '') + (h.length ? sec('sales', 'Home sales', 'Home sales', '', figs(h).replace('data-seq="figures"', seq('sales', h.map(x => x.id)))) : '');
   },
+  safety() {
+    return service('police-activity', 'Police', 'What the police handle', 'Counts from the town, never names. An arrest is not a conviction, and more calls can mean more reporting or more patrols, not more crime.')
+      + service('fire-activity', 'Fire and ambulance', 'What the fire department handles', 'Counts from the town, with no addresses and no names.');
+  },
+  obituaries() {
+    const l = D.obituaries, place = D.town.name;
+    return (l.length ? sec('notices', 'Recent notices', 'Recent obituaries', `People whose published notice says they lived in ${esc(place)}, latest first. Each name opens the notice its publisher posted. The list is not complete: many families publish elsewhere or not at all.`, `<ul class="list">${l.map(x => `<li class="dated"><div class="when">${day(x.date)}</div><div><a class="name" href="${safeUrl(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a><div class="small soft">Notice from ${esc(x.publisher)}</div></div></li>`).join('')}</ul>`) : '')
+      + (about('deaths').length ? sec('deaths', 'Deaths by year', 'Deaths recorded each year', '', figs(about('deaths')).replace('data-seq="figures"', seq('deaths', about('deaths').map(x => x.id)))) : '');
+  },
   sources() {
     const st = {}, g = D.town.gaps || []; D.sources.forEach(s => st[s.status] = (st[s.status] || 0) + 1);
     const got = (st.read || 0) + (st.motions || 0) + (st.figures || 0) + (st.summarized || 0), names = {read: 'read in full', motions: 'read for every motion and vote, not every word of discussion', figures: 'read for its figures only', summarized: 'read through a summary', fetched: 'downloaded, not read yet', found: 'found, not downloaded', 'needs-ocr': 'scans that need text recognition', failed: 'could not be opened', missing: 'not posted by the town', skipped: 'left out on purpose'};
@@ -506,7 +520,8 @@ function back(all) {
 
 /* ---------- wiring ---------- */
 const maps = new ResizeObserver(l => l.forEach(e => e.target.dataset.plot ? drawPlot(e.target) : drawMap(e.target)));
-const views = () => VIEWS.filter(x => x[0] !== 'property' || D.series.some(s => s.topic === 'taxes' || s.topic === 'homes'));
+const NEEDS = {property: () => about('taxes').length + about('homes').length, safety: () => D.activity.length + about('police-activity').length + about('fire-activity').length, obituaries: () => D.obituaries.length + about('deaths').length};
+const views = () => VIEWS.filter(([k]) => !NEEDS[k] || NEEDS[k]());
 function toc() { // the index of a page with several sections, and their alternate tints
   const l = $$('#main .sec').filter(s => !s.hidden), lead = $('.lead'); l.forEach((s, i) => s.classList.toggle('alt', i % 2 === 1)); $('.toc')?.remove(); if (l.length < 2) return;
   const html = `<nav class="toc" aria-label="On this page"><div class="in">${l.map(s => `<a href="#${seen}:${s.id.slice(2)}">${esc(s.dataset.short)}</a>`).join('')}</div></nav>`;
@@ -536,7 +551,7 @@ function theme() {
   $('#theme').setAttribute('aria-label', `Switch to ${to.toLowerCase()} mode`); return to.toLowerCase();
 }
 function start(data) {
-  D = data; for (const c of ['bodies', 'people', 'meetings', 'decisions', 'projects', 'budget', 'series', 'breakdowns', 'pathways', 'sources']) (D[c] ||= []).forEach(x => { by[x.id] = x; kind[x.id] = c; });
+  D = data; D.activity ||= []; D.obituaries = (D.obituaries || []).filter(x => safeUrl(x.url)).sort((a, b) => b.date.localeCompare(a.date)); for (const c of ['bodies', 'people', 'meetings', 'decisions', 'projects', 'budget', 'series', 'breakdowns', 'pathways', 'sources']) (D[c] ||= []).forEach(x => { by[x.id] = x; kind[x.id] = c; });
   $('#town').textContent = D.town.name + (D.town.state ? ', ' + D.town.state : '');
   $('#scope').textContent = `${D.town.sample ? 'Sample data for a made-up town. ' : ''}${day(D.town.asOf, {month: 'long', year: 'numeric'})} edition. Public records, ${day(D.town.period.from, {month: 'short', year: 'numeric'})} to ${day(D.town.period.to, {month: 'short', year: 'numeric'})}`;
   $('#foot').innerHTML = `<p>${esc(`${D.town.sample ? D.town.sample + ' ' : ''}Collected ${day(D.town.asOf)}. ${D.town.sample ? '' : `Written with AI from public records. Not made or checked by the government of ${D.town.name}. `}Open the linked document before you rely on a detail.${D.town.contact ? ` Corrections: ${D.town.contact}` : ''}`)}${D.town.gaps?.length ? ' <a href="#sources:qualifications">Information Qualifications</a>' : ''}</p>`;

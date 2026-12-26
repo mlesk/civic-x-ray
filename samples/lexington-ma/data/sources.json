@@ -1450,5 +1450,22 @@
   "title": "Minutes of the Select Board and other town boards",
   "type": "minutes",
   "note": "The town's records site did not answer when this was made."
+ },
+ {
+  "id": "police-log-counts",
+  "status": "figures",
+  "url": "https://www.lexingtonma.gov/489/Weekly-Police-Logs",
+  "title": "Weekly police call logs, counted by type",
+  "type": "statistics",
+  "date": "2026-10-25",
+  "pages": 1
+ },
+ {
+  "id": "annual-report-2023",
+  "status": "summarized",
+  "url": "https://records.lexingtonma.gov/WebLink/0/edoc/2914055/2023%20Annual%20Report.pdf",
+  "title": "Annual Report, 2023 (Town Clerk's statistics)",
+  "type": "statistics",
+  "date": "2023-12-31"
  }
 ]

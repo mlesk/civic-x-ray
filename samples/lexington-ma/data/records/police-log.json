@@ -1,0 +1,136 @@
+{
+ "date": "2026-10-25",
+ "activity": [
+  {
+   "id": "a-police-log",
+   "name": "Calls in an average week, by type",
+   "topic": "police-activity",
+   "years": [
+    "2025",
+    "2026, to Oct 25"
+   ],
+   "rows": [
+    {
+     "label": "All calls in the log",
+     "values": [
+      284,
+      314
+     ]
+    },
+    {
+     "label": "Checks of businesses, streets, homes and people",
+     "values": [
+      97,
+      116
+     ]
+    },
+    {
+     "label": "Traffic patrols and stops",
+     "values": [
+      43,
+      53
+     ]
+    },
+    {
+     "label": "Help to the fire department and ambulance",
+     "values": [
+      20,
+      20
+     ]
+    },
+    {
+     "label": "Alarms",
+     "values": [
+      17,
+      17
+     ]
+    },
+    {
+     "label": "Crashes",
+     "values": [
+      13,
+      13
+     ]
+    },
+    {
+     "label": "Checks of 911 calls",
+     "values": [
+      6.8,
+      8.8
+     ]
+    },
+    {
+     "label": "Leaf blower complaints",
+     "values": [
+      9.3,
+      2.9
+     ]
+    },
+    {
+     "label": "Fraud",
+     "values": [
+      2.8,
+      2.9
+     ]
+    },
+    {
+     "label": "Suspicious activity",
+     "values": [
+      3.5,
+      2.3
+     ]
+    },
+    {
+     "label": "Break-ins to vehicles",
+     "values": [
+      1.6,
+      0.4
+     ]
+    },
+    {
+     "label": "Theft",
+     "values": [
+      1.9,
+      1.3
+     ]
+    },
+    {
+     "label": "Noise complaints",
+     "values": [
+      1.2,
+      1.0
+     ]
+    },
+    {
+     "label": "Break-ins to buildings",
+     "values": [
+      0.4,
+      0.3
+     ]
+    },
+    {
+     "label": "Vandalism",
+     "values": [
+      0.9,
+      0.5
+     ]
+    },
+    {
+     "label": "Everything else",
+     "values": [
+      64,
+      75
+     ]
+    }
+   ],
+   "derived": true,
+   "plain": "Counted from the call logs that Lexington police post each week. Officers start many of these themselves, such as checks of closed shops.",
+   "note": "Our count, sorted by the type printed in the log, then divided by the weeks we have. 2025: 13,944 calls on 344 of 365 days. 2026: 12,724 calls on 284 of 298 days. For the other days the town's link opens another file. Calls the police leave out of the public log are not in it.",
+   "sources": [
+    {
+     "id": "police-log-counts"
+    }
+   ]
+  }
+ ]
+}

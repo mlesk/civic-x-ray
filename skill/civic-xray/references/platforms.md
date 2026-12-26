@@ -1,6 +1,6 @@
 # Finding and reaching the records
 
-Contents: recognise the system · per system · when access is refused · scans · budgets · zoning · where things are
+Contents: recognise the system · per system · when access is refused · scans · budgets · police, fire and obituaries · zoning · where things are
 
 Many of these are scripted. Look in `recipes.md` for a step before collecting by hand.
 
@@ -73,6 +73,15 @@ Residents ask how the budget, the tax rate and their bill have changed. The town
 - **Household and family income:** Census survey tables, or the state labor department's copy of them. The Census API needs a key. Check whether a figure is for families or households; annual reports mix them up.
 
 Watch for these: a fiscal year named for its first or its last calendar year, a "tax roll year" one behind the fiscal year, a department split in two partway (join them to keep the line comparable), and property values being reset. For a typical tax bill, divide the levy on homes by the number of homes billed, call it an estimate, and give the method. Say on the page that figures are not adjusted for inflation unless you adjusted them.
+
+## Police, fire and obituaries
+
+- **Annual town report** (New England): the police and fire chiefs each print a table of calls by type, and the town clerk prints the number of deaths. Often 20 years are online.
+- **Annual financial report:** the page "Operating indicators by function" has ten years of arrests, service calls, accidents and ambulance responses.
+- **Weekly police logs:** look under the police department's pages. Count them by type with a script; `samples/lexington-ma/data/recipe/police-log.py` in the skill's repository is a working example.
+- **Obituaries:** the local funeral homes' own sites and the town's newspaper. Collection sites such as Legacy help to find names, but the notice itself decides whether the person lived in the town.
+
+See *Police, fire and obituaries* in `records.md` for what may be shown.
 
 ## Zoning
 

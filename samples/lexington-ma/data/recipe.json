@@ -50,6 +50,12 @@
   {
    "id": "home-sales",
    "use": "ma-home-sales"
+  },
+  {
+   "id": "police-log",
+   "args": {
+    "first": 2025
+   }
   }
  ]
 }

@@ -1,0 +1,37 @@
+{
+ "date": "2023-12-31",
+ "series": [
+  {
+   "id": "s-deaths",
+   "name": "Deaths recorded by the Town Clerk",
+   "topic": "deaths",
+   "unit": "count",
+   "chart": "columns",
+   "plain": "Deaths entered in the town's records in the year to June 30.",
+   "points": [
+    {
+     "year": "2020",
+     "value": 377
+    },
+    {
+     "year": "2021",
+     "value": 288
+    },
+    {
+     "year": "2022",
+     "value": 255
+    },
+    {
+     "year": "2023",
+     "value": 312
+    }
+   ],
+   "sources": [
+    {
+     "id": "annual-report-2023"
+    }
+   ],
+   "note": "From the 2023 Annual Report, the latest we could open."
+  }
+ ]
+}

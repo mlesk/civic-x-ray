@@ -59,6 +59,7 @@ Read each document in `text/` and write `records/<source-id>.json`, then `X mark
 - Write `plain` as you would explain it to a neighbor: what changes, where, for whom. Leave out motives and praise.
 - Quote the sentence that proves the outcome, word for word, with its page. The checker looks for it in the text.
 - When the document doesn't say, leave the field out. Never fill in a likely vote; "passed unanimously" with no roll call is `voteType: "voice"` with no named votes.
+- Police and fire records become counts, never cases, and an obituary becomes a name, a date and a link. *Police, fire and obituaries* in `records.md` has the rules.
 - Name officials acting in office. Leave out residents who spoke or applied for something at their own home: write "a resident" or "the homeowner". Public record is not the same as fair game.
 
 If there are more documents than you can read now, finish the newest across all boards first, leave the rest as `fetched`, and tell the person the count. Don't sample silently.
